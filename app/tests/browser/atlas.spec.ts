@@ -25,6 +25,7 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
   await expect(page.locator('.flow-dot')).toHaveCount(80);
   await expect(page.getByTestId('tiles').locator('image').first()).toBeVisible();
   await expect(page.getByTestId('net-fill')).toBeVisible();
+  await page.waitForTimeout(750); // Capture completed curve strokes.
   await page.screenshot({ path: 'test-results/atlas-light.png', fullPage: true });
 
   // Fonts remain screen-sized and labels never collide through all tile levels.
@@ -134,7 +135,8 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
   await page.getByRole('combobox', { name: '日期分组' }).selectOption('holiday');
   await expect(page.locator('.plate-label')).toContainText('元旦');
   await page.getByRole('button', { name: '80×73 热力图', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '80 × 73，城市节律的切片' })).toBeVisible();
+  await expect(page.getByRole('region', { name: '80×73 热力图', exact: true })).toBeVisible();
+  await expect(page.locator('.heatmap .view-heading')).toHaveCount(0);
   await page.getByRole('button', { name: '早晚潮汐对比', exact: true }).click();
   await page.getByRole('button', { name: '晚潮 17–19' }).click();
   await expect(page.locator('.tide-row')).toHaveCount(80);

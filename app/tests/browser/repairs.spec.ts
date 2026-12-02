@@ -69,7 +69,26 @@ test('map controls change the actual viewport; dragging never selects labels', a
       };
     });
   expect(halo.fill).toBe('rgb(226, 232, 240)');
-  expect(halo.stroke).toBe('rgb(11, 15, 20)');
+  expect(halo.stroke).toBe('none');
+  const darkStyle = await page
+    .locator('.station-labels text')
+    .first()
+    .evaluate((n) => ({
+      width: getComputedStyle(n).strokeWidth,
+      shadow: getComputedStyle(n).textShadow,
+    }));
+  expect(darkStyle.width).toBe('0px');
+  expect(darkStyle.shadow).toContain('3px');
+  expect(darkStyle.shadow).toContain('8px');
+  const glow = await page
+    .locator('.flow-dot[data-status="observed"]')
+    .first()
+    .evaluate((n) => ({
+      stroke: getComputedStyle(n).stroke,
+      width: getComputedStyle(n).strokeWidth,
+      opacity: getComputedStyle(n).fillOpacity,
+    }));
+  expect(glow).toEqual({ stroke: 'rgba(226, 232, 240, 0.28)', width: '1px', opacity: '0.9' });
   const darkFill = await page
     .locator('.flow-dot')
     .first()
@@ -167,8 +186,18 @@ test('peak windows aggregate data, spread bubbles, color quadrants and show stat
   const radii = await page
     .locator('.flow-dot')
     .evaluateAll((nodes) => nodes.map((n) => +n.getAttribute('r')!));
-  expect(Math.max(...radii)).toBeCloseTo(24.5);
-  expect(Math.min(...radii)).toBeCloseTo(2.3);
+  const overviewMax = Math.max(...radii);
+  expect(overviewMax).toBeGreaterThanOrEqual(17.5);
+  expect(overviewMax).toBeLessThan(19.5);
+  await page.getByRole('button', { name: '聚焦主城', exact: true }).click();
+  const cityRadii = await page
+    .locator('.flow-dot')
+    .evaluateAll((nodes) => nodes.map((n) => +n.getAttribute('r')!));
+  expect(Math.max(...cityRadii)).toBeCloseTo(25.5, 1);
+  expect(Math.max(...cityRadii) - Math.min(...cityRadii)).toBeGreaterThan(
+    overviewMax - Math.min(...radii),
+  );
+  expect(Math.min(...radii)).toBeCloseTo(2.5);
   await page.getByRole('button', { name: '晚高峰 17:00–19:00', exact: true }).click();
   await expect(page.getByTestId('peak-window')).toHaveAttribute('data-period', 'pm');
   expect(Number(await dot.getAttribute('data-in'))).toBeCloseTo(expected[1], 6);
@@ -240,6 +269,7 @@ test('1440×900 shows both analysis panels without scrolling and chart uses full
   const ys = tags.map((t) => t.y).sort((a, b) => a - b);
   expect(ys[1] - ys[0]).toBeGreaterThanOrEqual(23 - 1e-6);
   expect(ys[2] - ys[1]).toBeGreaterThanOrEqual(23 - 1e-6);
+  await page.waitForTimeout(750); // Capture completed curve strokes.
   await page.screenshot({ path: 'test-results/desktop-1440.png' });
   await page.getByRole('button', { name: '并列对比 10 / 51', exact: true }).click();
   await page.getByRole('button', { name: '相似节律', exact: true }).click();
