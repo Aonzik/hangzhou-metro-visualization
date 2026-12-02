@@ -3,6 +3,21 @@ export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b
 export const bias = (a: Value, b: Value): Value =>
   a === null || b === null || a + b === 0 ? null : (a - b) / (a + b);
 export const sum = (v: Value[]) => v.reduce<number>((s, x) => s + (x ?? 0), 0);
+/** One weighted pass for index sparklines; preserve endpoints and never bridge missing samples. */
+export function smoothSpark(values: Value[]): Value[] {
+  return values.map((value, i) => {
+    if (value === null || i === 0 || i === values.length - 1) return value;
+    let total = value * 0.5,
+      weight = 0.5;
+    for (const neighbor of [values[i - 1], values[i + 1]]) {
+      if (neighbor !== null) {
+        total += neighbor * 0.25;
+        weight += 0.25;
+      }
+    }
+    return total / weight;
+  });
+}
 const numberFormats = new Map<number, Intl.NumberFormat>();
 export const format = (v: Value, digits = 0) => {
   if (v === null) return '—';

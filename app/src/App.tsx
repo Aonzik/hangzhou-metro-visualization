@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { line } from 'd3';
+import { curveMonotoneX, line } from 'd3';
 import { animate } from 'animejs';
 import { json } from './data';
-import { analyzeSlice, createClock, format, sum } from './math';
+import { analyzeSlice, createClock, format, smoothSpark, sum } from './math';
 import { Map } from './Map';
 import { stationRole } from './spatial';
 import { Chart } from './Chart';
@@ -60,12 +60,13 @@ function Spark({ a, b }: { a: Value[]; b: Value[] }) {
   const max = Math.max(1, ...a.map((v) => v ?? 0), ...b.map((v) => v ?? 0));
   const path = line<Value>()
     .defined((v) => v !== null)
+    .curve(curveMonotoneX)
     .x((_, i) => (i / 72) * 85)
     .y((v) => 25 - (v! / max) * 22);
   return (
     <svg viewBox="0 0 86 28" aria-hidden="true">
-      <path d={path(a) ?? ''} className="spark in" />
-      <path d={path(b) ?? ''} className="spark out" />
+      <path d={path(smoothSpark(a)) ?? ''} className="spark in" />
+      <path d={path(smoothSpark(b)) ?? ''} className="spark out" />
     </svg>
   );
 }
