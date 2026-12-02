@@ -1,7 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { interpolateRgb } from 'd3';
 import { useMapCamera } from './useMapCamera';
+import {
+  geographyPathKind,
+  placeGeography,
+  prepareGeoCandidates,
+  prepareGeography,
+} from './geography';
+import type { Box } from './math';
 import { bubbleRadius, maxBubbleRadius, peakTotals, spatialLabels } from './spatial';
 import { bias, clamp, format, gcj02ToWgs84, mercator, monotone, placeLabels } from './math';
 import type { Clock, Dataset, Geometry, Slice, SpatialMode } from './types';
@@ -37,6 +44,8 @@ export function Map({
     svg = useRef<SVGSVGElement>(null),
     drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null);
   const [size, setSize] = useState({ w: 700, h: 600 });
+  const [controlBoxes, setControlBoxes] = useState<Box[]>([]);
+  const geography = useMemo(() => prepareGeography(data.geo), [data.geo]);
   const { view, current, ready, animating, initialize, moveTo, manual, interrupt } = useMapCamera(
     { cx: CENTER[0], cy: CENTER[1], z: 11.2 },
     motion,
@@ -103,6 +112,30 @@ export function Map({
     size.h,
   );
   const tileSet = useMemo(() => new Set(data.manifest.tiles), [data]);
+  const geoCandidates = useMemo(
+    () => prepareGeoCandidates(geography, view, size.w, size.h),
+    [geography, view, size.w, size.h],
+  );
+  useLayoutEffect(() => {
+    const el = host.current!;
+    const controls = [
+      ...el.querySelectorAll('.map-coordinate, .map-zoom, .map-legend, .attribution'),
+    ];
+    const measure = () => {
+      const origin = el.getBoundingClientRect();
+      const boxes = controls.map((control) => {
+        const r = control.getBoundingClientRect();
+        return { x: r.x - origin.x - 3, y: r.y - origin.y - 3, w: r.width + 6, h: r.height + 6 };
+      });
+      setControlBoxes((previous) =>
+        JSON.stringify(previous) === JSON.stringify(boxes) ? previous : boxes,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    controls.forEach((control) => observer.observe(control));
+    return () => observer.disconnect();
+  }, [size.w, size.h]);
   const tiles = [];
   const z = clamp(Math.floor(view.z + 0.3), 10, 14),
     factor = 2 ** (view.z - z),
@@ -167,14 +200,15 @@ export function Map({
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
   }, [manual]);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Reconcile circles and geographic text before camera frames paint, then share the playback clock.
     const circles = svg.current!.querySelectorAll<SVGCircleElement>('.flow-dot');
-    // Resolve theme variables once. Avoid parsing 80 CSS color-mix expressions every frame.
-    const style = getComputedStyle(svg.current!);
-    const neutral = style.getPropertyValue('--balance').trim();
-    const blue = interpolateRgb(neutral, style.getPropertyValue('--in').trim());
-    const red = interpolateRgb(neutral, style.getPropertyValue('--out').trim());
+    // Like the heatmap, resolve colors from props: a child's layout effect precedes the parent's theme update.
+    const neutral = dark ? '#475569' : '#CBD5E1';
+    const blue = interpolateRgb(neutral, dark ? '#38BDF8' : '#0B4F9C');
+    const red = interpolateRgb(neutral, dark ? '#EF4444' : '#D13B24');
     const titles = Array.from(circles, (circle) => circle.querySelector('title')!);
+    const geographicText = [...svg.current!.querySelectorAll<SVGTextElement>('.geo-labels text')];
     const draw = () => {
       const f = clock.current;
       const t = f.continuous ? f.time : Math.round(f.time);
@@ -182,6 +216,7 @@ export function Map({
       const totals = values.filter(([a, b]) => a !== null && b !== null).map(([a, b]) => a! + b!);
       const min = Math.min(...totals),
         max = Math.max(...totals);
+      const circleBoxes: Box[] = [];
       circles.forEach((circle, n) => {
         const [a, b] = values[n],
           v = bias(a, b);
@@ -189,6 +224,12 @@ export function Map({
           total = (a ?? 0) + (b ?? 0),
           zero = !missing && total === 0;
         const r = missing ? 2.5 : bubbleRadius(total, min, max, view.z);
+        circleBoxes.push({
+          x: points[n].x - r - 2,
+          y: points[n].y - r - 2,
+          w: 2 * (r + 2),
+          h: 2 * (r + 2),
+        });
         circle.setAttribute('data-in', String(a));
         circle.setAttribute('data-out', String(b));
         circle.setAttribute('r', String(r));
@@ -204,10 +245,28 @@ export function Map({
         const title = `${data.stations[n].name_2019} #${n} · 进 ${format(a)} / 出 ${format(b)} · ${missing ? 'missing' : zero ? 'observed_zero' : peaks ? 'peak_sum' : slice.status[n][Math.floor(t)]}`;
         if (titles[n].textContent !== title) titles[n].textContent = title;
       });
+      const placed = new globalThis.Map(
+        placeGeography(
+          geography,
+          view,
+          size.w,
+          size.h,
+          [...controlBoxes, ...labels, ...circleBoxes],
+          geoCandidates,
+        ).map((l) => [`${l.kind}:${l.name}`, l]),
+      );
+      for (const text of geographicText) {
+        const label = placed.get(`${text.dataset.geoKind}:${text.dataset.name}`);
+        text.style.display = label ? '' : 'none';
+        if (label) {
+          text.setAttribute('x', String(label.x + 2));
+          text.setAttribute('y', String(label.y + label.font + 1));
+        }
+      }
     };
     draw();
     if (!peaks) return clock.subscribe(draw);
-  }, [clock, samplers, peaks, dark, view.z, data, slice]);
+  }, [clock, samplers, peaks, dark, view, data, slice, geoCandidates, controlBoxes, selected]);
   useEffect(() => {
     if (!motion) return;
     const nodes = svg.current!.querySelectorAll('.pulse');
@@ -311,27 +370,29 @@ export function Map({
       >
         <svg ref={svg} width={size.w} height={size.h} aria-label="杭州地铁潮汐地图">
           <g opacity={opacity}>
-            {data.geo.features.map((f, i) => (
-              <path
-                key={i}
-                d={geometryPath(f.geometry)}
-                className={
-                  f.properties.kind === 'water'
-                    ? `water ${f.geometry.type === 'LineString' ? 'river' : 'water-area'}`
-                    : `district ${mode === 'street' ? 'boundary-only' : ''}`
-                }
-                data-name={f.properties.name}
-                data-geometry={f.geometry.type}
-                style={
-                  f.properties.kind === 'water' && f.geometry.type === 'LineString'
-                    ? { fill: 'none', strokeWidth: clamp(1.5 * 2 ** (view.z - 10), 1.5, 18) }
-                    : undefined
-                }
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fillRule="evenodd"
-              />
-            ))}
+            {data.geo.features
+              .filter((f) => geographyPathKind(f.properties.kind, f.geometry))
+              .map((f, i) => (
+                <path
+                  key={i}
+                  d={geometryPath(f.geometry)}
+                  className={
+                    f.properties.kind === 'water'
+                      ? `water ${f.geometry.type === 'LineString' ? 'river' : 'water-area'}`
+                      : `district ${mode === 'street' ? 'boundary-only' : ''}`
+                  }
+                  data-name={f.properties.name}
+                  data-geometry={f.geometry.type}
+                  style={
+                    f.properties.kind === 'water' && f.geometry.type === 'LineString'
+                      ? { fill: 'none', strokeWidth: clamp(1.5 * 2 ** (view.z - 10), 1.5, 18) }
+                      : undefined
+                  }
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fillRule="evenodd"
+                />
+              ))}
           </g>
           {mode === 'street' && (
             <g opacity={opacity} data-testid="tiles">
@@ -373,6 +434,21 @@ export function Map({
               >
                 <title>{e.line_2019} 号线 · 轨道相邻关系</title>
               </line>
+            ))}
+          </g>
+          <g className="geo-labels" aria-label="离线地理标注" pointerEvents="none">
+            {geoCandidates.map(({ candidates: [l] }) => (
+              <text
+                key={`${l.kind}:${l.name}`}
+                className={`geo-label geo-${l.kind}`}
+                data-geo-kind={l.kind}
+                data-name={l.name}
+                x={l.x + 2}
+                y={l.y + l.font + 1}
+                style={{ fontSize: l.font, letterSpacing: l.spacing, display: 'none' }}
+              >
+                {l.name}
+              </text>
             ))}
           </g>
           {points.map((q) => (

@@ -2447,3 +2447,51 @@ svg,
     text-align: center;
   }
 }
+
+/* Quiet geographic references, beneath the primary station annotations. */
+.geo-labels,
+.geo-labels text {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.geo-label {
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+  font-weight: 400;
+  paint-order: stroke fill;
+  stroke: var(--map);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+.geo-water {
+  fill: #397c99;
+  font-style: italic;
+}
+.geo-district {
+  fill: #74828c;
+}
+.geo-subdistrict {
+  fill: #707a83;
+}
+.geo-road {
+  fill: #8b7968;
+}
+:root[data-theme='dark'] .geo-labels text {
+  stroke: none;
+  stroke-width: 0;
+  text-shadow:
+    0 1px 3px rgba(11, 15, 20, 0.95),
+    0 0 8px rgba(11, 15, 20, 0.85);
+}
+:root[data-theme='dark'] .geo-water {
+  fill: #7eb3c8;
+}
+:root[data-theme='dark'] .geo-district {
+  fill: #9aa8b6;
+}
+:root[data-theme='dark'] .geo-subdistrict {
+  fill: #8d9aa9;
+}
+:root[data-theme='dark'] .geo-road {
+  fill: #baaa95;
+}

@@ -52,7 +52,12 @@ export interface Geometry {
   coordinates: number[] | number[][] | number[][][] | number[][][][];
 }
 export interface Geo {
-  features: { geometry: Geometry; properties: { name: string; kind: string } }[];
+  features: GeoFeature[];
+}
+export type GeoKind = 'water' | 'district' | 'subdistrict' | 'road';
+export interface GeoFeature {
+  geometry: Geometry;
+  properties: { name: string; kind: GeoKind; anchors?: number[][] };
 }
 export interface Manifest {
   tiles: string[];
