@@ -1,0 +1,48 @@
+{
+  "updated_on": "2026-12-02",
+  "preferred_source": "original Tianchi transaction records",
+  "raw_transactions_acquired": false,
+  "original_id_roadmap_acquired": true,
+  "roadmap_crosscheck": "two mirrors identical; contraction of 54 plus self loops equals PVCGN",
+  "raw_aggregation_script": "implemented, synthetic tests only",
+  "tests_passed": 3,
+  "tests_scope": [
+    "15-minute boundary and midnight",
+    "invalid schema, date and station handling",
+    "ZIP to aggregate to synthetic reference end-to-end"
+  ],
+  "real_flow_validation": "NOT_RUN_NO_RAW_TRANSACTIONS",
+  "app": "../../app/",
+  "final_report_and_recording": "NOT_CREATED",
+  "next_action": "Review the implemented offline atlas; acquire original transactions before claiming raw-event or station mapping verification.",
+  "entry_document": "../../app/README.md",
+  "hiam_processed_data": {
+    "acquired": true,
+    "files": 13,
+    "total_bytes": 773259006,
+    "classification": "compressed OD/DO processed tensors, not raw events",
+    "graph_equals_pvcgn": true,
+    "destination_mapping_present": false,
+    "summed_flows_equal_pvcgn": false,
+    "report": "hiam_inspection.json"
+  },
+  "app_data": "../../app/public/data/",
+  "app_verification": {
+    "status": "passed",
+    "date": "2026-12-02",
+    "python_tests": 25,
+    "frontend_unit_tests": 7,
+    "browser_scenarios": 2,
+    "typecheck": "passed",
+    "lint": "passed",
+    "format_check": "passed",
+    "production_build": "passed",
+    "offline_tiles": 1192,
+    "vector_features": 24,
+    "browser_report": "../../app/test-results/results.json",
+    "playback_frames": 120,
+    "playback_mean_ms": 7.7542,
+    "playback_p95_ms": 13.9,
+    "graph_hz_sml": "not present; explicitly disclosed Pearson rhythm fallback"
+  }
+}

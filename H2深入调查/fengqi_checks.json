@@ -1,0 +1,14 @@
+{
+  "graph_invariant_under_swap_10_51": true,
+  "node_10_channel_totals": [
+    705795.0,
+    719304.0
+  ],
+  "node_51_channel_totals": [
+    340780.0,
+    281971.0
+  ],
+  "flow_values_equal": false,
+  "different_scalar_values": 3585,
+  "scalar_values_compared": 3650
+}

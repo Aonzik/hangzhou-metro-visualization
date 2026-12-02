@@ -1,0 +1,44 @@
+{
+  "raw_shape": [
+    81,
+    81
+  ],
+  "mirrors_matrix_equal": true,
+  "raw_nonzero": 170,
+  "raw_54_neighbors": [
+    53,
+    55
+  ],
+  "differences_after_delete54_and_add_self_loops": [
+    {
+      "node_pair": [
+        53,
+        54
+      ],
+      "raw_pair": [
+        53,
+        55
+      ],
+      "roadmap": 0,
+      "pvcgn": 1
+    },
+    {
+      "node_pair": [
+        54,
+        53
+      ],
+      "raw_pair": [
+        55,
+        53
+      ],
+      "roadmap": 0,
+      "pvcgn": 1
+    }
+  ],
+  "equal_after_also_connecting_raw53_55": true,
+  "sha256": {
+    "Metro_roadMap.csv": "d2e3d362551d6fbf3cc6930f2fa9520e91fa0a2ae90b9a2b010eb42b0b128a09",
+    "Metro_roadMap_crosscheck.csv": "d2e3d362551d6fbf3cc6930f2fa9520e91fa0a2ae90b9a2b010eb42b0b128a09"
+  },
+  "limit": "Graph correspondence only; no raw flow or station-name verification."
+}

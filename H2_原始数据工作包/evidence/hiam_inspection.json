@@ -1,0 +1,941 @@
+{
+  "dataset_classification": "HIAM HZMOD processed compressed OD/DO training data; not event-level Tianchi records",
+  "files_count": 13,
+  "total_bytes": 773259006,
+  "manifest": [
+    {
+      "file": "DO\\test_do.pkl",
+      "bytes": 43951198,
+      "sha256": "709f5314547cdc82ddb006350dd280bd54a09513456f2eb0fcde595a30ce8db7"
+    },
+    {
+      "file": "DO\\train_do.pkl",
+      "bytes": 158223070,
+      "sha256": "8e339ae7d313bb70126b0d03829e845629f14b085d3d4856659c7d7d5cc7ee9c"
+    },
+    {
+      "file": "DO\\val_do.pkl",
+      "bytes": 17580762,
+      "sha256": "3a33cd6155233582625dd93586b136a413b8ae115cb45d6d9711e67a3e27e4b0"
+    },
+    {
+      "file": "graph_hz_conn.pkl",
+      "bytes": 51360,
+      "sha256": "27ce96ba46dd820a048185ca7870f66d82868bb0b1d9806a94870668631a7c73"
+    },
+    {
+      "file": "OD\\test.pkl",
+      "bytes": 66760962,
+      "sha256": "10c34486ca2e3c3da3e5f6831478c26a211e40ef245fbda6b62fa776ac642826"
+    },
+    {
+      "file": "OD\\test_history_long.pkl",
+      "bytes": 21964984,
+      "sha256": "581e34cb224a831b9a79abc0f7202df7989564a3cb220739d37ac09d741a78e0"
+    },
+    {
+      "file": "OD\\test_history_short.pkl",
+      "bytes": 21964982,
+      "sha256": "5a087b7e42f3f7f7bf4fa50b6606e4d28e92657fa3db42d80b1a2093c3c442c6"
+    },
+    {
+      "file": "OD\\train.pkl",
+      "bytes": 240337794,
+      "sha256": "c253b6671eec0f70f86061cf79772630feeab7610ca68acf7f6a5001c5ec1f68"
+    },
+    {
+      "file": "OD\\train_history_long.pkl",
+      "bytes": 79073464,
+      "sha256": "a635e88ac1fa939ad737ffeb0cd46607e5df9cea566f9d56eee7df38d6c3ba8c"
+    },
+    {
+      "file": "OD\\train_history_short.pkl",
+      "bytes": 79073462,
+      "sha256": "b6296a31f65e705e87b6eba1ef2d709d9fee73ce268b9852b9c4983637bc0952"
+    },
+    {
+      "file": "OD\\val.pkl",
+      "bytes": 26704764,
+      "sha256": "ac7cc98df0953928ece07b474061869a383e59990203a92ce3d48f674169f08c"
+    },
+    {
+      "file": "OD\\val_history_long.pkl",
+      "bytes": 8786103,
+      "sha256": "5bb2712d1c4d1ab7c47c18e43d98957e184a13381bfdcaa465bf6fe1b3555851"
+    },
+    {
+      "file": "OD\\val_history_short.pkl",
+      "bytes": 8786101,
+      "sha256": "5af4c42695aa15ef40888844551f9d72665ab7b7bea3d8dfa0ad49f739d70e0a"
+    }
+  ],
+  "arrays": {
+    "graph_hz_conn.pkl": {
+      "shape": [
+        80,
+        80
+      ],
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "nan_count": 0,
+      "non_integer_count": 0
+    },
+    "OD/train.pkl": {
+      "finished": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 1654.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "unfinished": {
+        "shape": [
+          1188,
+          4,
+          80,
+          1
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 4652.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1352.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "y": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1790.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          1188,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-01T05:30:00.000000000",
+        "last": "2019-01-18T22:30:00.000000000",
+        "unique_times": 1242
+      },
+      "ytime": {
+        "shape": [
+          1188,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-01T06:30:00.000000000",
+        "last": "2019-01-18T23:30:00.000000000",
+        "unique_times": 1242
+      }
+    },
+    "DO/train_do.pkl": {
+      "do_x": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1352.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do_y": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1352.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          1188,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-01T05:30:00.000000000",
+        "last": "2019-01-18T22:30:00.000000000",
+        "unique_times": 1242
+      },
+      "ytime": {
+        "shape": [
+          1188,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-01T06:30:00.000000000",
+        "last": "2019-01-18T23:30:00.000000000",
+        "unique_times": 1242
+      }
+    },
+    "OD/train_history_long.pkl": {
+      "history": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 2934.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    },
+    "OD/train_history_short.pkl": {
+      "history": {
+        "shape": [
+          1188,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 7995.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    },
+    "OD/val.pkl": {
+      "finished": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 988.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "unfinished": {
+        "shape": [
+          132,
+          4,
+          80,
+          1
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 2491.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 986.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "y": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1057.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          132,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-19T05:30:00.000000000",
+        "last": "2019-01-20T22:30:00.000000000",
+        "unique_times": 138
+      },
+      "ytime": {
+        "shape": [
+          132,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-19T06:30:00.000000000",
+        "last": "2019-01-20T23:30:00.000000000",
+        "unique_times": 138
+      }
+    },
+    "DO/val_do.pkl": {
+      "do_x": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 986.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do_y": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 986.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          132,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-19T05:30:00.000000000",
+        "last": "2019-01-20T22:30:00.000000000",
+        "unique_times": 138
+      },
+      "ytime": {
+        "shape": [
+          132,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-19T06:30:00.000000000",
+        "last": "2019-01-20T23:30:00.000000000",
+        "unique_times": 138
+      }
+    },
+    "OD/val_history_long.pkl": {
+      "history": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 2016.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    },
+    "OD/val_history_short.pkl": {
+      "history": {
+        "shape": [
+          132,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 4288.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    },
+    "OD/test.pkl": {
+      "finished": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 785.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "unfinished": {
+        "shape": [
+          330,
+          4,
+          80,
+          1
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 2040.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1232.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "y": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 849.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          330,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-21T05:30:00.000000000",
+        "last": "2019-01-25T22:30:00.000000000",
+        "unique_times": 345
+      },
+      "ytime": {
+        "shape": [
+          330,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-21T06:30:00.000000000",
+        "last": "2019-01-25T23:30:00.000000000",
+        "unique_times": 345
+      }
+    },
+    "DO/test_do.pkl": {
+      "do_x": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1232.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "do_y": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 1232.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      },
+      "xtime": {
+        "shape": [
+          330,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-21T05:30:00.000000000",
+        "last": "2019-01-25T22:30:00.000000000",
+        "unique_times": 345
+      },
+      "ytime": {
+        "shape": [
+          330,
+          4
+        ],
+        "dtype": "datetime64[ns]",
+        "first": "2019-01-21T06:30:00.000000000",
+        "last": "2019-01-25T23:30:00.000000000",
+        "unique_times": 345
+      }
+    },
+    "OD/test_history_long.pkl": {
+      "history": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 2934.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    },
+    "OD/test_history_short.pkl": {
+      "history": {
+        "shape": [
+          330,
+          4,
+          80,
+          26
+        ],
+        "dtype": "uint64",
+        "min": 0.0,
+        "max": 4011.0,
+        "nan_count": 0,
+        "non_integer_count": 0
+      }
+    }
+  },
+  "pvcgn_comparison": {
+    "graph_equal": true,
+    "train": {
+      "od_xtime_equals_pvcgn": true,
+      "od_ytime_equals_pvcgn": true,
+      "do_xtime_equals_pvcgn": true,
+      "do_ytime_equals_pvcgn": true,
+      "finished_plus_unfinished_vs_pvcgn_x_channel0": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 375668,
+        "max_abs_difference": 3694.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 377753,
+        "max_abs_difference": 3694.0
+      },
+      "do_x_sum_vs_pvcgn_x_channel1": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 377416,
+        "max_abs_difference": 3565.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 378061,
+        "max_abs_difference": 3565.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 372508,
+        "max_abs_difference": 1556.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 380160,
+        "different_values": 374924,
+        "max_abs_difference": 1675.0
+      },
+      "od_do_vs_do_x": {
+        "shape_match": true,
+        "values": 9884160,
+        "different_values": 0,
+        "max_abs_difference": 0.0
+      }
+    },
+    "val": {
+      "od_xtime_equals_pvcgn": true,
+      "od_ytime_equals_pvcgn": true,
+      "do_xtime_equals_pvcgn": true,
+      "do_ytime_equals_pvcgn": true,
+      "finished_plus_unfinished_vs_pvcgn_x_channel0": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 41847,
+        "max_abs_difference": 1743.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 42039,
+        "max_abs_difference": 1743.0
+      },
+      "do_x_sum_vs_pvcgn_x_channel1": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 42006,
+        "max_abs_difference": 1784.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 42073,
+        "max_abs_difference": 1784.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 41307,
+        "max_abs_difference": 933.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 42240,
+        "different_values": 41620,
+        "max_abs_difference": 674.0
+      },
+      "od_do_vs_do_x": {
+        "shape_match": true,
+        "values": 1098240,
+        "different_values": 0,
+        "max_abs_difference": 0.0
+      }
+    },
+    "test": {
+      "od_xtime_equals_pvcgn": true,
+      "od_ytime_equals_pvcgn": true,
+      "do_xtime_equals_pvcgn": true,
+      "do_ytime_equals_pvcgn": true,
+      "finished_plus_unfinished_vs_pvcgn_x_channel0": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 104386,
+        "max_abs_difference": 3035.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 104973,
+        "max_abs_difference": 3035.0
+      },
+      "do_x_sum_vs_pvcgn_x_channel1": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 104860,
+        "max_abs_difference": 3096.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 105014,
+        "max_abs_difference": 3096.0
+      },
+      "complete_od_y_sum_vs_pvcgn_y_channel1": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 103859,
+        "max_abs_difference": 1199.0
+      },
+      "do_y_sum_vs_pvcgn_y_channel0": {
+        "shape_match": true,
+        "values": 105600,
+        "different_values": 104041,
+        "max_abs_difference": 1887.0
+      },
+      "od_do_vs_do_x": {
+        "shape_match": true,
+        "values": 2745600,
+        "different_values": 0,
+        "max_abs_difference": 0.0
+      }
+    }
+  },
+  "overlap_checks": {
+    "train": {
+      "complete_od_y": {
+        "repeated_time_occurrences": 3510,
+        "different_repeated_arrays": 0
+      },
+      "do_x": {
+        "repeated_time_occurrences": 3510,
+        "different_repeated_arrays": 0
+      },
+      "do_y": {
+        "repeated_time_occurrences": 4680,
+        "different_repeated_arrays": 0
+      },
+      "incomplete_finished": {
+        "repeated_time_occurrences": 3510,
+        "different_repeated_arrays": 3510
+      }
+    },
+    "val": {
+      "complete_od_y": {
+        "repeated_time_occurrences": 390,
+        "different_repeated_arrays": 0
+      },
+      "do_x": {
+        "repeated_time_occurrences": 390,
+        "different_repeated_arrays": 0
+      },
+      "do_y": {
+        "repeated_time_occurrences": 520,
+        "different_repeated_arrays": 0
+      },
+      "incomplete_finished": {
+        "repeated_time_occurrences": 390,
+        "different_repeated_arrays": 390
+      }
+    },
+    "test": {
+      "complete_od_y": {
+        "repeated_time_occurrences": 975,
+        "different_repeated_arrays": 0
+      },
+      "do_x": {
+        "repeated_time_occurrences": 975,
+        "different_repeated_arrays": 0
+      },
+      "do_y": {
+        "repeated_time_occurrences": 1300,
+        "different_repeated_arrays": 0
+      },
+      "incomplete_finished": {
+        "repeated_time_occurrences": 975,
+        "different_repeated_arrays": 975
+      }
+    }
+  },
+  "deduplicated_coverage": {
+    "complete_od_y": {
+      "unique_times": 1725,
+      "station_time_rows": 138000,
+      "first": "2019-01-01T06:30:00.000000000",
+      "last": "2019-01-25T23:30:00.000000000",
+      "daily_times": [
+        "06:30:00",
+        "06:45:00",
+        "07:00:00",
+        "07:15:00",
+        "07:30:00",
+        "07:45:00",
+        "08:00:00",
+        "08:15:00",
+        "08:30:00",
+        "08:45:00",
+        "09:00:00",
+        "09:15:00",
+        "09:30:00",
+        "09:45:00",
+        "10:00:00",
+        "10:15:00",
+        "10:30:00",
+        "10:45:00",
+        "11:00:00",
+        "11:15:00",
+        "11:30:00",
+        "11:45:00",
+        "12:00:00",
+        "12:15:00",
+        "12:30:00",
+        "12:45:00",
+        "13:00:00",
+        "13:15:00",
+        "13:30:00",
+        "13:45:00",
+        "14:00:00",
+        "14:15:00",
+        "14:30:00",
+        "14:45:00",
+        "15:00:00",
+        "15:15:00",
+        "15:30:00",
+        "15:45:00",
+        "16:00:00",
+        "16:15:00",
+        "16:30:00",
+        "16:45:00",
+        "17:00:00",
+        "17:15:00",
+        "17:30:00",
+        "17:45:00",
+        "18:00:00",
+        "18:15:00",
+        "18:30:00",
+        "18:45:00",
+        "19:00:00",
+        "19:15:00",
+        "19:30:00",
+        "19:45:00",
+        "20:00:00",
+        "20:15:00",
+        "20:30:00",
+        "20:45:00",
+        "21:00:00",
+        "21:15:00",
+        "21:30:00",
+        "21:45:00",
+        "22:00:00",
+        "22:15:00",
+        "22:30:00",
+        "22:45:00",
+        "23:00:00",
+        "23:15:00",
+        "23:30:00"
+      ]
+    },
+    "do_x_y": {
+      "unique_times": 1825,
+      "station_time_rows": 146000,
+      "first": "2019-01-01T05:30:00.000000000",
+      "last": "2019-01-25T23:30:00.000000000",
+      "daily_times": [
+        "05:30:00",
+        "05:45:00",
+        "06:00:00",
+        "06:15:00",
+        "06:30:00",
+        "06:45:00",
+        "07:00:00",
+        "07:15:00",
+        "07:30:00",
+        "07:45:00",
+        "08:00:00",
+        "08:15:00",
+        "08:30:00",
+        "08:45:00",
+        "09:00:00",
+        "09:15:00",
+        "09:30:00",
+        "09:45:00",
+        "10:00:00",
+        "10:15:00",
+        "10:30:00",
+        "10:45:00",
+        "11:00:00",
+        "11:15:00",
+        "11:30:00",
+        "11:45:00",
+        "12:00:00",
+        "12:15:00",
+        "12:30:00",
+        "12:45:00",
+        "13:00:00",
+        "13:15:00",
+        "13:30:00",
+        "13:45:00",
+        "14:00:00",
+        "14:15:00",
+        "14:30:00",
+        "14:45:00",
+        "15:00:00",
+        "15:15:00",
+        "15:30:00",
+        "15:45:00",
+        "16:00:00",
+        "16:15:00",
+        "16:30:00",
+        "16:45:00",
+        "17:00:00",
+        "17:15:00",
+        "17:30:00",
+        "17:45:00",
+        "18:00:00",
+        "18:15:00",
+        "18:30:00",
+        "18:45:00",
+        "19:00:00",
+        "19:15:00",
+        "19:30:00",
+        "19:45:00",
+        "20:00:00",
+        "20:15:00",
+        "20:30:00",
+        "20:45:00",
+        "21:00:00",
+        "21:15:00",
+        "21:30:00",
+        "21:45:00",
+        "22:00:00",
+        "22:15:00",
+        "22:30:00",
+        "22:45:00",
+        "23:00:00",
+        "23:15:00",
+        "23:30:00"
+      ]
+    }
+  },
+  "unique_station_time_comparison": {
+    "complete_od_y": {
+      "vs_pvcgn_channel0": {
+        "shape_match": true,
+        "values": 138000,
+        "different_values": 137001,
+        "max_abs_difference": 3694.0
+      },
+      "vs_pvcgn_channel1": {
+        "shape_match": true,
+        "values": 138000,
+        "different_values": 134522,
+        "max_abs_difference": 1556.0
+      }
+    },
+    "do_x_y": {
+      "vs_pvcgn_channel0": {
+        "shape_match": true,
+        "values": 146000,
+        "different_values": 140800,
+        "max_abs_difference": 1887.0
+      },
+      "vs_pvcgn_channel1": {
+        "shape_match": true,
+        "values": 146000,
+        "different_values": 144397,
+        "max_abs_difference": 3565.0
+      }
+    }
+  },
+  "station_or_pair_mapping_files_in_supplied_directory": [],
+  "limitations": [
+    "No original transaction records in supplied directory.",
+    "No origin-specific top-25 destination mapping supplied.",
+    "Do not treat 26 columns as global destination station IDs.",
+    "Incomplete finished matrices depend on observation cutoff."
+  ]
+}

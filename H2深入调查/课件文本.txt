@@ -1,0 +1,739 @@
+
+--- PDF PAGE 1 ---
+ School of Computing and Artificial Intelligence, Southwest Jiaotong University
+地理数据可视化
+Xiaobo Zhang （张晓博)
+Associate Professor, Ph.D. Degree in Engineering
+Artificial Intelligence Research Institute
+Cloud Computing and Intelligent Technology Key 
+Laboratory of Sichuan Province
+Email: zhangxb@swjtu.edu.cn
+
+--- PDF PAGE 2 ---
+OUTLINE
+1
+2
+3
+4
+5
+6
+7
+地理数据
+地图投影
+点数据可视化
+线数据可视化
+区域数据可视化
+地理数据集
+城市问题中的应用
+
+--- PDF PAGE 3 ---
+地理数据
+
+--- PDF PAGE 4 ---
+地理数据
+• 地理数据或基于位置的数据，用来描述对象的位置；
+• 地理空间是人类生活的空间，这使得信息载体和地图非常特
+殊和有价值；
+• 由移动设备和传感器等产生；
+
+--- PDF PAGE 5 ---
+基于位置的服务
+微信 高德地图 大众点评
+
+
+--- PDF PAGE 6 ---
+地图投影
+
+--- PDF PAGE 7 ---
+地图投影
+• 表示平面上球体或其他三维实体的曲面；
+• 创建地图所必需的；
+Wikipedia, 地图投影. 
+https://en.wikipedia.org/wiki/Map_projection
+
+--- PDF PAGE 8 ---
+经度—纬度
+Katryn Wiese, 维度 & 经度. 
+https://www.youtube.com/watch?v=2PllX2YOAHo
+
+--- PDF PAGE 9 ---
+地图投影分类
+• 通过保留度量属性 …
+• 等方位角: 保留局部角度；
+• 等面积: 保留面积度量；
+• 等距: 保留从一个（或两个）点的距离；
+• 折中: 在扭曲之间取得平衡；
+• 球心投影: 保持所有大圆为直线；
+• 后方位角: 保持指向某一点的方向；
+
+--- PDF PAGE 10 ---
+等方位角投影
+• 等方位角投影将地球上任何地方恒定大小的无限小圆映射到不同大
+小的无限小圆上；
+• 地图上每一点的相对角度都是正确的；
+• 围绕一个点的每个方向上的局部比例都是恒定的；
+• 例子:
+• 墨卡托: 垂直线是直的；
+• 横向墨卡托；
+• 立体图；
+• …
+垂线
+Wikipedia, 垂线. https://en.wikipedia.org/wiki/Rhumb_line
+
+--- PDF PAGE 11 ---
+墨卡托投影
+圆柱体地图投影
+
+--- PDF PAGE 12 ---
+二维投影生成
+Wikipedia, 墨卡托投影法. 
+https://en.wikipedia.org/wiki/Mercator_projection
+
+--- PDF PAGE 13 ---
+畸变面积大小
+
+
+--- PDF PAGE 14 ---
+
+
+--- PDF PAGE 15 ---
+火星墨卡托投影
+圆形陨石坑映射成圆形
+USGS, 行星指数. 
+https://astrogeology.usgs.gov/search/planetary-index
+
+--- PDF PAGE 16 ---
+等面积投影
+• 扭曲形状以保持面积测量；
+• 例子:
+• 亚尔勃斯圆锥曲线；
+• 正弦曲线；
+• 圆柱形等面积；
+• …
+
+--- PDF PAGE 17 ---
+亚尔勃斯投影
+• 一种使用两条标准平行线的圆锥等面积地图投影；
+MathWorks, 管理地图显示的失真情况.
+https://www.mathworks.com/discovery/map-projection.html
+
+--- PDF PAGE 18 ---
+亚尔勃斯投影
+• 亚尔勃斯投影是国家或地区地图的标准投影，其中必须保留面积；
+Wikipedia, 亚尔勃斯投影. 
+https://en.wikipedia.org/wiki/Albers_projection
+
+--- PDF PAGE 19 ---
+正弦曲线等面积投影
+Snyder, 使地球变平. 
+Based on slide from Hanrahan.
+
+--- PDF PAGE 20 ---
+等距投影
+• 保持与标准点或线的距离；
+• 例子:
+• 方位角等距 – 沿大圆保持距离不变；
+• 等矩形 – 沿子午线保持距离；
+• 正弦曲线 – 沿平行线保持距离；
+• 两点等距；
+• …
+
+--- PDF PAGE 21 ---
+方位角投影
+• 从中心点出发的方向被保留下来；
+• 通过中心点的大圆在地图上用直线表示；
+Wikipedia, 地图投影.
+https://en.wikipedia.org/wiki/Map_projection
+
+--- PDF PAGE 22 ---
+方位角等距投影
+Wikipedia, 方位角等距投影.
+https://en.wikipedia.org/wiki/Azimuthal_equidistant_projection
+
+--- PDF PAGE 23 ---
+Richard Edes Harrison, 《财富》杂志, 1942.
+https://www.fulltable.com/vts/f/fortune/reh/mn.htm
+
+--- PDF PAGE 24 ---
+折中投影
+• 寻求在扭曲之间取得平衡，或仅仅使事情 “看起来正确”；
+• 例子:
+• 多面体投影 (Jack van Wijk, 2008)；
+• 罗宾逊；
+• 范德格林氏投影；
+• 米勒圆柱；
+• 温克尔三重投影；
+• …
+
+--- PDF PAGE 25 ---
+多面体投影
+Jack van Wijk, 展开地球: 多面体投影.
+https://www.win.tue.nl/~vanwijk/myriahedral/
+
+--- PDF PAGE 26 ---
+地图投影
+
+
+--- PDF PAGE 27 ---
+点数据可视化
+
+--- PDF PAGE 28 ---
+点数据
+• 分散在地理空间中的点，带有经度和纬度信息，可选择带权重；
+• 地图上的标志性建筑；
+• 附近的餐馆；
+• 在地图上标记数据是可视化点数据的最直接、最简单的方法；
+• 基于点的可视化被广泛使用；
+
+--- PDF PAGE 29 ---
+成都超市
+
+
+--- PDF PAGE 30 ---
+时间点数据
+Rural West Initiative, 描绘新闻业的西部之旅.
+https://web.stanford.edu/group/ruralwest/cgi-bin/drupal/visualizations/us_newspapers
+
+--- PDF PAGE 31 ---
+矢量点数据
+The New York Times, 民主党人如何占领众议院.
+https://www.nytimes.com/interactive/2018/11/07/us/politics/how-democrats-took-the-house.html
+
+--- PDF PAGE 32 ---
+全球社交网络地图
+Global Web Index, 全球社交网络地图.
+https://blog.globalwebindex.com/chart-of-the-day/new-globalwebindex-infographic/
+
+--- PDF PAGE 33 ---
+华盛顿特区的暴力犯罪
+Cooper Thomas, 华盛顿特区的暴力犯罪.
+https://visual.ly/community/infographic/geography/violent-crime-washington-dc
+
+--- PDF PAGE 34 ---
+通过点可视化进行比赛
+Demographics Research Group, 种族点图.
+https://demographics.coopercenter.org/racial-dot-map
+
+--- PDF PAGE 35 ---
+测量人类的城市足迹
+香港 伦敦
+LSE Cities, 测量人类的城市足迹.
+https://lsecities.net/media/objects/articles/measuring-the-human-urban-footprint/en-gb/
+
+--- PDF PAGE 36 ---
+英国道路上的死亡事件
+BBC, 1999-2010 年英国每条道路上的每一起死亡事件.
+https://www.bbc.co.uk/news/uk-15975724
+
+--- PDF PAGE 37 ---
+英国道路上的死亡事件
+BBC, 1999-2010 年英国每条道路上的每一起死亡事件.
+https://www.bbc.co.uk/news/uk-15975724
+
+--- PDF PAGE 38 ---
+线数据可视化
+
+--- PDF PAGE 39 ---
+线数据
+• 线数据包括位置和它们之间
+的路径；
+• 每条线都有一个长度属性，
+即两个地点之间的距离；
+
+
+--- PDF PAGE 40 ---
+空中交通网络
+Martin Grandjean, 连接世界: 解开空中交通网络的束缚.
+http://www.martingrandjean.ch/connected-world-air-traffic-network/
+
+--- PDF PAGE 41 ---
+Facebook 好友关系
+Facebook, 2013.
+https://bit.ly/2P7WZep
+
+--- PDF PAGE 42 ---
+捆绑线
+Charles Joseph Minard, 法国葡萄酒出口,1864.
+https://en.wikipedia.org/wiki/Flow_map
+
+--- PDF PAGE 43 ---
+流图
+将加利福尼亚与其他州的移民用箭头联系起来； 用流图进行可视化；
+Buchin, Kevin, Bettina Speckmann, and Kevin Verbeek. "通过螺旋树的流图布局." 
+IEEE transactions on visualization and computer graphics 17.12 (2011): 2536-2544.
+
+--- PDF PAGE 44 ---
+流图程序
+• 计算捆绑：
+• 线布局：
+Buchin, Kevin, Bettina Speckmann, and Kevin Verbeek. "通过螺旋树的流图布局." 
+IEEE transactions on visualization and computer graphics 17.12 (2011): 2536-2544.
+
+--- PDF PAGE 45 ---
+区域数据可视化
+
+--- PDF PAGE 46 ---
+销售房地产：男性与女性
+Trulia, 房地产是男人的世界还是女人的世界？.
+https://bit.ly/2KIh9LE
+
+--- PDF PAGE 47 ---
+世界天然气价格
+世界天然气价格
+https://www.bloomberg.com/graphics/gas-prices/#20183:United-States:USD:g
+
+--- PDF PAGE 48 ---
+分级统计图
+• 一种专题地图，其中区域的阴影或图案与地图上显示的统计变量的
+测量值成比例；
+• 假设数据均匀地分布在该地区；
+• 用颜色代表数据的比例；
+
+--- PDF PAGE 49 ---
+分级统计图
+The New York Times, 2016 年美国总统选举结果.
+https://www.nytimes.com/elections/2016/results/president
+
+--- PDF PAGE 50 ---
+分级统计图的误导性
+• 该地图没有考虑到人口分布情况；
+• 没有考虑到红色州的人口平均显著低于蓝色州的事实。蓝色可能面积不大，
+但他们代表着大量选民，这在选举中很重要；
+• 当数据在显示空间较小的地方累积时，就会出现不匹配，反之亦然；
+• 这种不匹配很可能会误导观众；
+
+--- PDF PAGE 51 ---
+分级统计图的误导性
+Mark Newman, 2016 年美国总统选举结果的地图.
+http://www-personal.umich.edu/~mejn/election/2016/
+
+--- PDF PAGE 52 ---
+变形地图
+• 一张地图，其中一些专题地图变量 — 如旅行时间、人口或国民生
+产总值 — 被取代了的土地面积或距离。
+Mark Newman, 2016 年美国总统选举结果的地图.
+http://www-personal.umich.edu/~mejn/election/2016/
+
+
+--- PDF PAGE 53 ---
+变形地图
+Mark Newman, 2016 年美国总统选举结果的地图.
+http://www-personal.umich.edu/~mejn/election/2016/
+
+--- PDF PAGE 54 ---
+其他地图
+
+--- PDF PAGE 55 ---
+常规形状地图
+• 使用简单的形状（如矩形或圆形）将区域可视化，这样用户可以更
+容易地对比数据的大小；
+Christian Panse, R 中的矩形统计制图: 矩形统计
+图库. Journal of Statistical Software
+• 显示了英国脱欧公投的结果；
+• 区域面积代表选民的数量；
+• 颜色表示公投的结果（蓝色：保留/
+红色：离开；颜色强度越低，结果
+越接近于50%：50%）；
+
+--- PDF PAGE 56 ---
+多林制图
+Mike Bostock , 每个州的肥胖人口.
+http://mbostock.github.io/protovis/ex/cartogram.html
+
+--- PDF PAGE 57 ---
+多集映射
+• 代表位置的不同属性；
+• 餐馆, 加油站…
+• 应用多个集合表示；
+• 气泡集合；
+• 线集合；
+
+--- PDF PAGE 58 ---
+气泡集合
+Collins, Christopher, et al. 气泡集合: 用等值线揭示现有可视化的集合关系.
+IEEE Transactions on Visualization & Computer Graphics 6 (2009): 1009-1016.
+
+--- PDF PAGE 59 ---
+线集合
+Alper, Basak, et al. 线组的设计研究, 一种新型的集合可视化技术.
+IEEE Transactions on Visualization & Computer Graphics 12 (2011): 2259-2267.
+
+--- PDF PAGE 60 ---
+地理数据集
+
+--- PDF PAGE 61 ---
+地理数据集
+开放街道地图
+https://www.openstreetmap.org/
+香港政府数据集
+https://data.gov.hk
+
+
+--- PDF PAGE 62 ---
+地理数据集
+• Google/Baidu API
+• OpenStreetMap (http://www.openstreetmap.org)
+• HK government dataset (http://data.gov.hk)
+• NYC Open Data (https://opendata.cityofnewyork.us)
+• Data.gov (https://www.data.gov)
+
+--- PDF PAGE 63 ---
+城市问题中的应用
+
+--- PDF PAGE 64 ---
+大城市的大变化
+
+
+--- PDF PAGE 65 ---
+智慧城市 – 城市大数据
+• 智慧城市: 利用信息技术准确分析和有效解决挑战；
+高维
+全球范围内稀少
+异构
+时空断裂
+动态、不确定
+局部冗余
+
+
+--- PDF PAGE 66 ---
+一个 “理想” 的解决方案？
+帮我分析一下为什么最
+近会有雾霾。 好的，原因是....，我建议...
+用户的主动性 体系-倡议
+
+--- PDF PAGE 67 ---
+面临的问题
+
+--- PDF PAGE 68 ---
+关键问题 (1/3)
+• 如何直观地总结大量复杂的数据；
+• “可视化总结展示”
+
+
+--- PDF PAGE 69 ---
+关键问题 (2/3)
+• 如何利用知识来获得新的见解；
+• “这不是我期望的答案。我想 ... 再做一次”
+太多轨迹, 我想删除 …
+这些数据点是不相关
+的, 我想... …
+这种观点太激进了, 
+我想 …
+结果是错误的, 我想
+尝试 …这种模式是可疑的, 我
+想 … 
+
+
+--- PDF PAGE 70 ---
+关键问题 (3/3)
+• 如何传达和解释所发现的见解；
+• “有趣的洞察力。告诉我为什么 …”
+
+
+--- PDF PAGE 71 ---
+城市数据的可视化分析
+• 城市可视化分析结合先进的数据分析方法和交互式可视化
+• 快速, 简便, 多层次的可视化；
+• 通过交互式可视化进行丰富的分析；
+• 讲故事的经历；
+城市数据
+城市计算 转换后的数据 交互式可视化
+人类知识
+高级数据分析方法
+城市可视化
+
+
+--- PDF PAGE 72 ---
+城市可视
+化
+ 
+  
+安全与保障
+交通运输
+环境
+城市规划
+商业
+
+
+--- PDF PAGE 73 ---
+商业 – 位置选择
+SmartAdP: 用于选择广告牌位置的大规模出租车轨迹的可视化分析
+IEEE VAST 2016 (IEEE TVCG)
+
+--- PDF PAGE 74 ---
+广告牌
+• 广告牌之所以有效，是因为道路上的每个人都能看到它；
+路边的广告牌 路边的广告牌
+
+--- PDF PAGE 75 ---
+广告牌位置
+位置,
+地点,
+场地
+适当的位置 不适当的位置
+
+--- PDF PAGE 76 ---
+选择正确地点的因素
+• 要考虑哪些因素？
+
+
+--- PDF PAGE 77 ---
+广告牌位置选择因素
+交通量 交通速度 交通起 / 终点 环境
+
+
+--- PDF PAGE 78 ---
+广告牌位置选择因素
+交通量 交通速度 交通起 / 终点 环境
+
+
+--- PDF PAGE 79 ---
+广告牌位置选择因素
+目标区域
+交通量 交通速度 交通起 / 终点 环境
+广告牌
+
+--- PDF PAGE 80 ---
+广告牌位置选择因素
+交通量 交通速度 交通起 / 终点 环境
+
+--- PDF PAGE 81 ---
+关键挑战 (1/3)
+• 如何廉价地获得全面的数据；
+• 传统的方法是昂贵和费时的；
+易于收集
+揭示潜在的
+交通模式
+
+--- PDF PAGE 82 ---
+关键挑战 (2/3)
+• 如何快速制定一个好的解决方案?
+• 解决方案的空间大；
+• 某些因素很难建模；
+• 对最优方案有不同意见；
+计算能力
+具有效益的广告计划=
+人类知识
++
+
+--- PDF PAGE 83 ---
+关键挑战 (3/3)
+• 如何直观地比较几个候选方案以找到最佳方案；
+• 哪种广告策略更好…
+• 如果我再花费 $50,000 …
+
+
+--- PDF PAGE 84 ---
+解决
+• 结合先进的数据挖掘方法和交互式可视化技术的系统；
+
+
+--- PDF PAGE 85 ---
+任务分析
+解决方案
+生成器
+位置优化器
+哪里是最佳地点?
+广告牌的位置/解决方案有多好?
+哪些地区适合放置广告牌?
+解决方案
+管理器 有多少个团体存在?
+排名是什么? 哪些是最佳的?
+有什么不同和相同之处?
+
+--- PDF PAGE 86 ---
+解决方案生成器演示
+
+
+--- PDF PAGE 87 ---
+数据结构建设
+• 为了从大规模的轨迹中提取信息并加快挖掘算法的速度，我们建立
+了三个索引；
+??1 ??2 …
+轨
+迹
+边 (路段)
+Tri ??1 ??2 …
+顶点 (道路交叉点)
+Tri
+潜在的广告牌位置
+???1 ???2 …
+轨迹
+vi
+轨
+迹
+顶
+点
+
+--- PDF PAGE 88 ---
+挖掘算法
+• 问题: 确定一组具有最大轨迹覆盖率的地点 (所覆盖轨迹的
+权重之和)；
+• 每条轨迹都有一个权重；
+• 每个地点都有一个代价；
+• K-位置查询；
+• 选择 & 更新；
+• τ-预算约束查询；
+• 利用率: 
+• U v = 当前覆盖值代价
+正常轨迹
+目标轨迹
+地点
+2
+1
+性能保证: 1  − 1/e
+
+--- PDF PAGE 89 ---
+任务分析
+解决方案
+生成器
+位置优化器
+哪里是最佳地点?
+广告牌的位置/解决方案有多好?
+哪些地区适合放置广告牌?
+解决方案
+管理器 有多少个团体存在?
+排名是什么? 哪些是最佳的?
+有什么不同和相同之处?
+
+--- PDF PAGE 90 ---
+解决方案资源管理器演示
+
+
+--- PDF PAGE 91 ---
+案例研究
+• 天津数据集的案例研究；
+• 道路网络数据, 133,726 条路段和 99,007 个顶点；
+• GPS 轨迹数据, 400 万条轨迹；
+• POI 数据, 154,633 个点；
+
+--- PDF PAGE 92 ---
+案例视频
+
+
+--- PDF PAGE 93 ---
+结论
+• 采用一种互动式可视化驱动的挖掘方法，以生成广告牌解决方案；
+• 形成一套新的可视化技术；
+
+
+--- PDF PAGE 94 ---
+商业 – 寻家者
+重新审视 HomeFinder: 以可行性为中心的多标准决策寻找理想家园.
+ACM SIGCHI 2018
+
+--- PDF PAGE 95 ---
+寻找一个理想的家 …
+• 一个困难和费力的过程；
+价格
+ 面积 & 布局
+位置
+还有很多很多 …
+位置是其中最重要的因素之一；
+附近的设施
+(商店, 公园, …)
+与工作/学习地
+点的距离
+
+--- PDF PAGE 96 ---
+位置
+• 给我找一个房子, 这样我就可以 …
+• 8:15 a.m 离开家；
+• 8:30 a.m 之前开车送孩子去学校；
+• 9:00 a.m 到达工作地点；
+
+
+--- PDF PAGE 97 ---
+重新审视寻家者
+• 国内: 链家, 搜房; 国外: Zillow, Hubzu
+✕ 简单的空间搜索功能；
+✕ 空间过滤是基于距离的；
+
+
+--- PDF PAGE 98 ---
+从距离到可行性
+基于可行性的
+历史证据
+推断旅行时间
+基于轨迹
+准确, 但速度慢
+9:30
+9:40
+基于距离的
+欧几里德距离
+忽略了空间背景
+快速, 但非常不准确
+基于道路的
+沿着道路的距离
+忽视了交通状况
+不准确的
+轨迹
+A
+B
+
+--- PDF PAGE 99 ---
+演示
+
+
+--- PDF PAGE 100 ---
+关键挑战
+• 问题: 
+• 根据多种标准确定理想的住宅；
+• 包括满足用户日常生活的可行性；
+可行性计算的效率
+日常工作的表示
+结合个人爱好
+“我没有一整天的时间看鼠标在转动 .”
+“我想在 A 之前访问 B, 为我确定一个 B .”
+“我想要更多的卧室, 你能找到不那么贵的吗?”
+
+--- PDF PAGE 101 ---
+方法
+• 帮助普通用户根据挖掘模型生成的可行性过滤和分析候选房屋；
+
+
+--- PDF PAGE 102 ---
+计算图上的可行性
+• 在哪一天，我可以在 i 和 j 的时间段内从 B 到达 A？
+R2
+R1
+{2}
+{3}
+R2
+R1
+{2}
+{3} R3 R3{2,3} R3{2,3} R4{2,3}
+优先搜索的实时查询
+8:55 9:00 9:05 9:10
+R2
+R1
+{2}
+{3}
+R2
+R1
+{2}
+{3} R3 R3{2,3} R3{2,3} R4{2,3}
+{1,2,3,4}
+{1,2,3,4} ∩ {2}
+20 分钟的可达区域查询:
+3-4 秒；
+以前在 3 个节点的集群上是 20 秒；
+空间复杂度
+时间复杂度
+
+--- PDF PAGE 103 ---
+可视化设计
+时间轴视图
+地图显示
+排名视图
+理想清单
+时间轴视图 地图显示 排名视图 理想清单
+观察 过滤 & 排名 保存
+比较完善
+
+--- PDF PAGE 104 ---
+交互
+自适应缩放 直观的拖动 活动编辑
+
+--- PDF PAGE 105 ---
+Thanks

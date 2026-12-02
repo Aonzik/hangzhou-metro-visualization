@@ -1,0 +1,1608 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta name="keywords"  content="西南交大学报，交大学报，西南交通大学学报，西南交大自科版，西南交大学报自科版；Journal of Southwest Jiaotong University，Journal of SWJTU，翟婉明，土木工程，交通运输，电气工程，机械工程"/>
+<meta name="google-site-verification" content="9TxJOXgg4ulKDZEqLfnDd8j62byPTU_sIQJQU-detzI" /><title>城市轨道交通站点失效修复策略</title>
+
+	<meta name="keywords" content="城市交通, 站点失效, 修复策略, 仿真修复策略, 弹性损失" />
+	<meta name="hw.ad-path" content="https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133" />
+	<meta name="hw.identifier" content="https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133" />
+	<meta name="dc.format" content="text/html" />
+	<meta name="dc.title" content="城市轨道交通站点失效修复策略" />
+	<meta name="dc.identifier" content="10.3969/j.issn.0258-2724.20191133" />
+	<meta name="dc.contributor" content="殷勇" />
+	<meta name="dc.contributor" content="陈锦渠" />
+	<meta name="dc.contributor" content="朱蔓" />
+	<meta name="dc.contributor" content="刘杰" />
+	<meta name="dc.creator" content="殷勇" />
+	<meta name="dc.creator" content="陈锦渠" />
+	<meta name="dc.creator" content="朱蔓" />
+	<meta name="dc.creator" content="刘杰" />
+	<meta name="dc.date" content="2020-08-01" />
+	<meta name="dc.keywords" content="城市交通, 站点失效, 修复策略, 仿真修复策略, 弹性损失" />
+	
+	<meta name="citation_journal_title" content="西南交通大学学报" />
+	<meta name="citation_publisher" content="西南交通大学学报" />
+	<meta name="citation_journal_abbrev" content="xnjtdxxb" />
+	<meta name="citation_issn" content="0258-2724" />
+	<meta name="citation_authors"  content="殷勇, 陈锦渠, 朱蔓, 刘杰" />
+	<meta name="citation_date" content="2020-08-01" />
+	<meta name="citation_online_date" content="2020-08-01"/>
+	
+	<meta name="citation_abstract_html_url" content="https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133?viewType=HTML" />
+	<meta name="citation_pdf_url" content="https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133" />
+	<meta name="citation_public_url" content="https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133" />
+	<meta name="robots" content="noarchive" />
+	
+	<meta name="dc.type" content=" "/>
+	<meta name="dc.source" content="西南交通大学学报, 2020, Vol. 55, Issue 4, Pages: 865-872"/>
+	<meta name="dc.publisher" content="西南交通大学学报"/>
+	<meta name="dc.rights" content="http://creativecommons.org/licenses/by/3.0/"/>
+	<meta name="dc.format" content="application/pdf" />
+	<meta name="dc.language" content="zh" />
+	<meta name="dc.description" content="为提高城市轨道交通（urban rail transit，URT）系统应对突发事件的能力，研究了URT站点在自然灾害及人为破坏情况下的修复策略. 分别运用随机攻击及蓄意攻击模拟URT站点遭受自然灾害及人为破坏的情况，结合仿真思想提出失效URT网络的仿真修复策略，运用平均修复策略、偏好修复策略及仿真修复策略实现受损URT网络的修复，结合全网可达性及未受影响乘客占比，提出全网可达性损失和全网未受影响乘客占比损失两类系统弹性损失指标用于衡量修复策略的有效性. 结果表明：蓄意攻击情况下全网可达性及未受影响乘客占比分别下降了2.54%及64.82%，高于随机攻击的2.34%及55.28%，蓄意攻击对URT网络的损害更大；修复因随机攻击而失效URT网络时，仿真修复策略的两类弹性损失指标分别为0.009及0.182，优于平均修复策略的0.012及0.305和偏好修复策略的0.010及0.197，修复因蓄意攻击而失效URT网络时，仿真修复策略的两类弹性损失指标分别为0.009及0.258，优于平均修复策略的0.012及0.312和偏好修复策略的0.014及0.354，表明仿真修复策略更适用于完成受损URT网络的修复工作；修复全程中仿真修复策略曲线的平均斜率为0.146，大于平均修复策略的0.092及偏好修复策略的0.117，表明相比于常规修复策略，仿真修复策略能达到更高的修复效率；当维修资源受限时，采用仿真修复策略能够达到最优的修复效果." />
+	<meta name="dc.subject" content="城市交通" />
+	<meta name="dc.subject" content="站点失效" />
+	<meta name="dc.subject" content="修复策略" />
+	<meta name="dc.subject" content="仿真修复策略" />
+	<meta name="dc.subject" content="弹性损失" />
+	<!-- SoWise SEO 2019-9-6 -->
+	<meta name="citation_title" content="城市轨道交通站点失效修复策略" />
+	<meta name="citation_author" content="殷勇"/>
+	<meta name="citation_author" content="陈锦渠"/>
+	<meta name="citation_author" content="朱蔓"/>
+	<meta name="citation_author" content="刘杰"/>
+	<meta name="citation_keywords" content="城市交通, 站点失效, 修复策略, 仿真修复策略, 弹性损失" />
+	<meta name="citation_year" content="2020"/>
+	<meta name="citation_volume" content="55"/> 
+	<meta name="citation_issue" content="4"/>
+	<meta name="citation_firstpage" content="865"/>
+	<meta name="citation_lastpage" content="872"/>
+	<meta name="citation_doi" content="10.3969/j.issn.0258-2724.20191133"/>
+	<meta name="citation_id" content="65cff1f6-1f11-40e8-bdcc-ee4beb8063b9"/>
+	<meta name="citation_state" content="" />
+<meta name=renderer  content=webkit>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!-- RhhzPro Link_css -->
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link type="text/css" href="/style/web/images/custom/favicon.ico" rel="shortcut icon" />
+<link type="text/css" href="/style/web/css/public/bootstrap/bootstrap.min.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/public/font-awesome/font-awesome.min.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/public/swiper/swiper.min.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/public/owl-carousel/owl.carousel.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/public/iconfont/iconfont.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/public/base/base.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/custom/media/media.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="/style/web/css/custom/style/style.css?t=1796129085456" rel="stylesheet" />
+<link type="text/css" href="https://xnjdxb.swjtu.edu.cn/style/web/css/public/article/articles/articleFont.css" rel="stylesheet" />
+<link type="text/css" href="https://xnjdxb.swjtu.edu.cn/style/web/css/public/article/articles/article.css" rel="stylesheet" />
+<!-- RhhzPro Link_js -->
+<script type="text/javascript" src="/style/web/js/public/jquery-public.min.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/jquery-public-cookie.min.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/bootstrap.min.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/jquery.validate.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/swiperd.min.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/jquery.nicescroll.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/owl.carousel.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/jquery.colorbox.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/user_validate.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/rhhz.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/base.js?t=1796129085456"></script> 
+<script type="text/javascript" src="/style/web/js/public/index.js?t=1796129085456"></script> 
+<script type="text/javascript" src="/style/web/js/public/respond.js?t=1796129085456"></script>
+<!-- 
+<script type="text/javascript" src="https://cdn.bootcss.com/mathjax/2.7.2-beta.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+-->
+<script type="text/javascript" src="//mathjax.xml-journal.net/platformTools/js/MathJax-master/MathJax.js?config=TeX-AMS-MML_SVG"></script>
+<script type="text/javascript" src="/style/web/js/public/impactFactor.js?t=1796129085456"></script>
+<script type="text/javascript" src="/style/web/js/public/floatwindow.js?t=1796129085456"></script>
+<!--[if lt IE 9]>
+<script type="text/javascript" src="/style/web/js/public/html5.js?t=1796129085456"></script>
+<![endif]-->
+<!-- <script type="text/javascript" src="http://120.27.31.57/platformTools/js/MathJax-master/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>  -->
+<!-- CND -->
+<script type='text/x-mathjax-config'>MathJax.Hub.Config({TeX:{extensions:["AMSmath.js","AMSsymbols.js"],Macros:{Bigggl:['\\Biggl{#1}',2],Bigggr:['\\Biggr{#1}',2]}},tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]},"HTML-CSS": {linebreaks: { automatic: true},scale: 100}});</script>
+<script type="text/javascript" src="https://xnjdxb.swjtu.edu.cn/style/web/js/public/article_cn.js"></script>
+<script type="text/javascript" src="https://xnjdxb.swjtu.edu.cn/style/web/js/public/articles.js"></script>
+<script type="text/javascript" src="https://xnjdxb.swjtu.edu.cn/style/web/js/public/search_cn.js"></script>
+<script type="text/javascript" src="https://xnjdxb.swjtu.edu.cn/style/web/js/public/imgShow.js"></script>
+<script type="text/javascript" src="https://xnjdxb.swjtu.edu.cn/style/web/js/custom/main.js"></script>  
+<script type="text/javascript">
+/**
+ * 网站访问统计jsonp回调
+ * @param data
+ * @return
+ */
+//全局变量存储访问总数
+var totalPv = 1;
+function visitCountjsonpCallback(data){
+	if(!isNull(data)){
+		totalPv = data.history.pv;
+	}
+}
+</script>
+<script src="https://static.contrimetric.com/widget_online/1935235321614594115/1935235368180158769/contrimetric_widget.min.js" defer></script>
+</head>
+
+<body data-spy="scroll" data-target="#myScrollspy" class="articleBody" onload="resetHref();">
+	<input type="hidden" value="qikanzaixian" id="pageViewId" />
+	<input type="hidden" value="65cff1f6-1f11-40e8-bdcc-ee4beb8063b9" id="articleId" />
+	<input type="hidden" value="zh" id="articlelanguage"/>
+	<input type="hidden" value="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/" id="allSrc" />
+		<div class="wcimgwrap" >
+		<div class="wcimgcon">
+			<i class="closecode2 articleFont icon-cuo"></i>
+		</div>
+		
+	</div>
+	
+	<!--头部 开始-->
+	<div id="common-top">
+		
+<div class="top">
+	<!--头部-->
+	<div class="header">
+	    <div class="container clear">
+	    	<div class="row">
+		        <a href="/index.htm" class="logo fl">
+		            <img class="img-responsive" src="/style/web/images/custom/logo.png" alt="">
+		        </a>
+		        <div class="logor fr">
+			        <ul class="fl logorlist">
+			            <li>ISSN 0258-2724</li>
+			            <li style="clear:both" ></li>
+			            <li>CN 51-1277/U</li>
+			            <li class="fontcolor">EI Compendex</li>
+			            <li class="fontcolor">Scopus 收录</li>
+			            <li class="fontcolor">全国中文核心期刊</li>
+			            <li class="fontcolor">中国科技论文统计源期刊</li>
+			            <li class="fontcolor">中国科学引文数据库来源期刊</li>
+			        </ul>
+			        <img class="qrcode"  src="/style/web/images/custom/qrcode.png"/>
+		        </div>
+	        </div>
+	    </div>
+	</div>
+	<!--菜单-->
+	<div class="top-nav nav header-nav">
+	        <ul class="nav-inner clearfix container">
+	            	            	            <li type="shouye">
+	                	                <a href="/" target="_top">首页</a>
+	                	                	            </li>
+	            	            	            	            <li type="qikanjieshao">
+	                	                <a href="/news/qikanjieshao.htm" target="_top">期刊介绍</a>
+	                	                	            </li>
+	            	            	            	            <li type="qikanzaixian">
+	                	                <a href="javascript:void(0);" target="_top">在线期刊<span></span></a>
+	                	                	                <ol class="qk-con nav-second data-show">
+	                    	                    <li type="youxianfabiao">
+	                        	                        <a href="/article/latest" target="_top">优先发表</a>
+	                        	                    </li>
+	                    	                    <li type="dangqimulu">
+	                        	                        <a href="/article/current" target="_top">当期目录</a>
+	                        	                    </li>
+	                    	                    <li type="guokanliulan">
+	                        	                        <a href="/archive_list.htm" target="_top">过刊浏览</a>
+	                        	                    </li>
+	                    	                    <li type="down_list">
+	                        	                        <a href="/article/top_down" target="_top">下载排行</a>
+	                        	                    </li>
+	                    	                    <li type="liulanpaihang">
+	                        	                        <a href="/article/top_view" target="_top">浏览排行</a>
+	                        	                    </li>
+	                    	                    <li type="beiyinpaihang">
+	                        	                        <a href="/article/getTopCitedBy" target="_top">被引排行</a>
+	                        	                    </li>
+	                    	                    <li type="gaojijiansuo">
+	                        	                        <a href="/to_advance_search" target="_top">高级检索</a>
+	                        	                    </li>
+	                    	                </ol>
+	                	            </li>
+	            	            	            	            <li type="shujuji">
+	                	                <a href="/news_list.htm?column=shujuji" target="_top">数据集</a>
+	                	                	            </li>
+	            	            	            	            <li type="zhutizhuankan">
+	                	                <a href="javascript:void(0);" target="_top">主题专刊<span></span></a>
+	                	                	                <ol class="qk-con nav-second data-show">
+	                    	                    <li type="teselanmu">
+	                        	                        <a href="/cn/topics?virtualTopicType=0" target="_blank"><p>     <span style="color: rgb(255, 0, 0);">特色专栏</span> </p></a>
+	                        	                    </li>
+	                    	                    <li type="jiaotongtujian">
+	                        	                        <a href="/news/jiaotongtujian.htm" target="_top">交通土建</a>
+	                        	                    </li>
+	                    	                    <li type="jiaotongyunshu">
+	                        	                        <a href="/news/jiaotongyunshu.htm" target="_top">交通运输</a>
+	                        	                    </li>
+	                    	                    <li type="jixeigongcheng">
+	                        	                        <a href="/news/jixeigongcheng.htm" target="_top">机械工程</a>
+	                        	                    </li>
+	                    	                    <li type="dianqigongcheng">
+	                        	                        <a href="/news/dianqigongcheng.htm" target="_top">电气工程</a>
+	                        	                    </li>
+	                    	                </ol>
+	                	            </li>
+	            	            	            	            <li type="xinwengonggao">
+	                	                <a href="/news_list.htm?column=xinwengonggao" target="_top">新闻公告</a>
+	                	                	            </li>
+	            	            	            	            <li type="tougaozhinan">
+	                	                <a href="/news/tougaozhinan.htm" target="_top">投稿须知</a>
+	                	                	            </li>
+	            	            	            	            <li type="qikandingyue">
+	                	                <a href="/news/qikandingyue.htm" target="_top">期刊订阅</a>
+	                	                	            </li>
+	            	            	            	            	            	            <li type="lianxiwomen">
+	                	                <a href="/news/lianxiwomen.htm" target="_top">联系我们</a>
+	                	                	            </li>
+	            	            	            	            	            	            	            	            	            	            	            	            <li type="english">
+	                	                <a href="/indexen.htm" target="_top">English</a>
+	                	                	            </li>
+	            	            	            	            	            	            	            	            	        </ul>
+	    </div>
+	
+	<!--手机菜单1-->
+	<div class="phone-nav">
+	    <div class="container clearfix">
+	        <div class="navList fl">
+	            <span class="span1"></span>
+	            <span class="span2"></span>
+	            <span class="span3"></span>
+	        </div>
+	        <a href="" class="logo fl">
+	            <img src="/style/web/images/custom/logo.png" alt="">
+	        </a>
+	        <div class="search-app fr"></div>
+	    </div>
+	    <div class="search-app-wrap">
+	        <form action="/search" method="POST" id="appTopSearchForm" onsubmit="return checkSearchNew(this);" class="clear ">
+	            <div class="container clear">
+	            	<!--手机搜索可能用到的id：appSearchType-->
+	                <select name="searchField" class="fl">
+	                    	                		<option value="" selected >所有</option><option value="titleCn">标题</option><option value="authorNameCn">作者</option><option value="keywordCn">关键词</option><option value="abstractinfoCn">摘要</option><option value="doi">Doi</option><option value="categoryNameCn">栏目</option><option value="addressCn">作者地址</option><option value="fundsInfoCn">基金</option><option value="clcNos">中图分类号</option>
+	                		                </select>
+	                <input type="hidden" name="pageType" value="cn">
+	                <input type="text" name="q" placeholder="请输入搜索内容" class="fl text">
+	                <input type="submit" class="sub fl" value="">
+	            </div>
+	        </form>
+	    </div>
+	    <ul class="smallUl">
+	        	        	        <li type="shouye">
+	            	            <a href="/" target="_top">首页</a>
+	            	            	        </li>
+	        	        	        	        <li type="qikanjieshao">
+	            	            <a href="/news/qikanjieshao.htm" target="_top">期刊介绍</a>
+	            	            	        </li>
+	        	        	        	        <li type="qikanzaixian">
+	            	            <a href="javascript:void(0);" target="_top">在线期刊<span></span></a>
+	            	            	            <ol class="data-show">
+	                	                <li type="youxianfabiao">
+	                    	                    <a href="/article/latest" target="_top">优先发表</a>
+	                    	                </li>
+	                	                <li type="dangqimulu">
+	                    	                    <a href="/article/current" target="_top">当期目录</a>
+	                    	                </li>
+	                	                <li type="guokanliulan">
+	                    	                    <a href="/archive_list.htm" target="_top">过刊浏览</a>
+	                    	                </li>
+	                	                <li type="down_list">
+	                    	                    <a href="/article/top_down" target="_top">下载排行</a>
+	                    	                </li>
+	                	                <li type="liulanpaihang">
+	                    	                    <a href="/article/top_view" target="_top">浏览排行</a>
+	                    	                </li>
+	                	                <li type="beiyinpaihang">
+	                    	                    <a href="/article/getTopCitedBy" target="_top">被引排行</a>
+	                    	                </li>
+	                	                <li type="gaojijiansuo">
+	                    	                    <a href="/to_advance_search" target="_top">高级检索</a>
+	                    	                </li>
+	                	            </ol>
+	            	        </li>
+	        	        	        	        <li type="shujuji">
+	            	            <a href="/news_list.htm?column=shujuji" target="_top">数据集</a>
+	            	            	        </li>
+	        	        	        	        <li type="zhutizhuankan">
+	            	            <a href="javascript:void(0);" target="_top">主题专刊<span></span></a>
+	            	            	            <ol class="data-show">
+	                	                <li type="teselanmu">
+	                    	                    <a href="/cn/topics?virtualTopicType=0" target="_blank"><p>     <span style="color: rgb(255, 0, 0);">特色专栏</span> </p></a>
+	                    	                </li>
+	                	                <li type="jiaotongtujian">
+	                    	                    <a href="/news/jiaotongtujian.htm" target="_top">交通土建</a>
+	                    	                </li>
+	                	                <li type="jiaotongyunshu">
+	                    	                    <a href="/news/jiaotongyunshu.htm" target="_top">交通运输</a>
+	                    	                </li>
+	                	                <li type="jixeigongcheng">
+	                    	                    <a href="/news/jixeigongcheng.htm" target="_top">机械工程</a>
+	                    	                </li>
+	                	                <li type="dianqigongcheng">
+	                    	                    <a href="/news/dianqigongcheng.htm" target="_top">电气工程</a>
+	                    	                </li>
+	                	            </ol>
+	            	        </li>
+	        	        	        	        <li type="xinwengonggao">
+	            	            <a href="/news_list.htm?column=xinwengonggao" target="_top">新闻公告</a>
+	            	            	        </li>
+	        	        	        	        <li type="tougaozhinan">
+	            	            <a href="/news/tougaozhinan.htm" target="_top">投稿须知</a>
+	            	            	        </li>
+	        	        	        	        <li type="qikandingyue">
+	            	            <a href="/news/qikandingyue.htm" target="_top">期刊订阅</a>
+	            	            	        </li>
+	        	        	        	        	        	        <li type="lianxiwomen">
+	            	            <a href="/news/lianxiwomen.htm" target="_top">联系我们</a>
+	            	            	        </li>
+	        	        	        	        	        	        	        	        	        	        	        	        <li type="english">
+	            	            <a href="/indexen.htm" target="_top">English</a>
+	            	            	        </li>
+	        	        	        	        	        	        	        	        	    </ul>
+	</div>
+</div>
+
+
+
+
+
+</div>
+	<!--头部 结束-->
+
+	<div class="article-header">
+		<div class="header-content">
+			<div class="header-left">
+				<p class="header-tit">城市轨道交通站点失效修复策略</p>
+					<p class="header-author">
+						<span>
+								<a href="javascript:void(0);" onclick="searchLike('authorNameCn','殷勇')" target="_blank">
+									殷勇</a>,&nbsp;</span>
+						<span>
+								<a href="javascript:void(0);" onclick="searchLike('authorNameCn','陈锦渠')" target="_blank">
+									陈锦渠</a>,&nbsp;</span>
+						<span>
+								<a href="javascript:void(0);" onclick="searchLike('authorNameCn','朱蔓')" target="_blank">
+									朱蔓</a>,&nbsp;</span>
+						<span>
+								<a href="javascript:void(0);" onclick="searchLike('authorNameCn','刘杰')" target="_blank">
+									刘杰</a></span>
+						</p>
+				</div>
+			<div class="header-right">
+				<a href="javascript:void(0);" onclick="downloadpdf('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');">
+						<img width="160" height="35" src="//xnjdxb.swjtu.edu.cn/style/web/images/public/downloadPDF.png" alt="downloadPDF" />
+					</a>
+				</div>
+			<a href="javascript:void(0);" class="close-header">
+				<i class="close-box articleFont icon-cuo"></i>
+			</a>
+		</div>
+	</div>
+	<!--电脑端 开始-->
+	<div class="article-pc">
+		<input id="articleL" type="hidden" value="zh">
+<input id="journalL" type="hidden" value="zh">
+<div class="inner content container">
+		<div class="articleNav">
+			<strong>文章导航</strong>&nbsp;&gt;&nbsp;<span class="jounralName"><a class="mainColor" href="//xnjdxb.swjtu.edu.cn/index.htm">西南交通大学学报</a></span>
+			
+					&nbsp;&gt;
+					<span class="aYear"><a class="mainColor" href="//xnjdxb.swjtu.edu.cn/archive_list.htm?#2020">2020</a></span>&nbsp;&gt;&nbsp;
+					<span class="aIssue"><a class="mainColor" href="//xnjdxb.swjtu.edu.cn/article/2020/4">55(4): 865-872.</a></span>
+				</div>
+		<!--doi-->
+		<div class="quot visible-lg">
+	<div class="citationCn">
+			<div class="copyCitationInfo copyCitationInfo-cn" style="width: 0px;height: 0px;opacity:0;overflow: hidden;">
+				殷勇, 陈锦渠, 朱蔓, 刘杰. 城市轨道交通站点失效修复策略[J]. 西南交通大学学报, 2020, 55(4): 865-872. doi: 10.3969/j.issn.0258-2724.20191133</div>
+			<table>
+				<tr>
+					<td valign="top" width="64"><b>引用本文: </b></td>
+					<td>
+						<span class="info" id="infoCn">
+																	殷勇, 陈锦渠, 朱蔓, 刘杰. 城市轨道交通站点失效修复策略[J]. 西南交通大学学报, 2020, 55(4): 865-872. <span style="display:inline-block;">doi: <a class="mainColor" href="http://dx.doi.org/10.3969/j.issn.0258-2724.20191133" target="_blank" class="mainColor">10.3969/j.issn.0258-2724.20191133</a></span>								</span>
+						<div class="modal-footer">
+							<span class="copy-citation" onclick="copyArticle2(this)" title="复制到剪贴板">
+								<img class="shu" src="https://xnjdxb.swjtu.edu.cn/style/web/images/public/shu.png" alt="shu" />
+							</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	<div class="citationEn">
+			<div class="copyCitationInfo copyCitationInfo-en" style="width: 0px;height: 0px;opacity:0;overflow: hidden;">
+				YIN Yong, CHEN Jinqu, ZHU Man, LIU Jie. Repair Strategies for Failure of Urban Rail Transit Stations[J]. Journal of Southwest Jiaotong University, 2020, 55(4): 865-872. doi: 10.3969/j.issn.0258-2724.20191133</div>
+				<table>
+					<tr>
+						<td valign="top" width="64"><b>Citation:</b></td>
+						<td>
+							<span class="info" id="infoEn">
+																	YIN Yong, CHEN Jinqu, ZHU Man, LIU Jie. Repair Strategies for Failure of Urban Rail Transit Stations[J]. <i>Journal of Southwest Jiaotong University</i>, 2020, 55(4): 865-872. <span style="display:inline-block;">doi: <a class="mainColor" href="http://dx.doi.org/10.3969/j.issn.0258-2724.20191133" target="_blank" class="mainColor">10.3969/j.issn.0258-2724.20191133</a></span>								</span>
+							<div class="modal-footer">
+								<span class="copy-citation" onclick="copyArticle2(this)" title="copy to clipboard">
+									<img class="shu" src="https://xnjdxb.swjtu.edu.cn/style/web/images/public/shu.png" alt="shu" />
+								</span>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+	</div>
+<div class="quot quot-app hidden-lg">
+	<div class="citationCn">
+			<div class="copyCitationInfo copyCitationInfo-cn" style="width: 0px;height: 0px;opacity:0;overflow: hidden;">
+				殷勇, 陈锦渠, 朱蔓, 刘杰. 城市轨道交通站点失效修复策略[J]. 西南交通大学学报, 2020, 55(4): 865-872. doi: 10.3969/j.issn.0258-2724.20191133</div>
+			<table>
+				<tr>
+					<td valign="top" width="64"><b>引用本文: </b></td>
+					<td>
+						<span class="info" id="infoCn">
+																	殷勇, 陈锦渠, 朱蔓, 刘杰. 城市轨道交通站点失效修复策略[J]. 西南交通大学学报, 2020, 55(4): 865-872. <span style="display:inline-block;">doi: <a class="mainColor" href="http://dx.doi.org/10.3969/j.issn.0258-2724.20191133" target="_blank" class="mainColor">10.3969/j.issn.0258-2724.20191133</a></span>								</span>
+						<div class="modal-footer">
+							<span class="copy-citation" onclick="copyArticle2(this)" title="复制到剪贴板">
+								<img class="shu" src="https://xnjdxb.swjtu.edu.cn/style/web/images/public/shu.png" alt="shu" />
+							</span>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	<div class="citationEn">
+			<div class="copyCitationInfo copyCitationInfo-en" style="width: 0px;height: 0px;opacity:0;overflow: hidden;">
+				YIN Yong, CHEN Jinqu, ZHU Man, LIU Jie. Repair Strategies for Failure of Urban Rail Transit Stations[J]. Journal of Southwest Jiaotong University, 2020, 55(4): 865-872. doi: 10.3969/j.issn.0258-2724.20191133</div>
+				<table>
+					<tr>
+						<td valign="top" width="64"><b>Citation:</b></td>
+						<td>
+							<span class="info" id="infoEn">
+																	YIN Yong, CHEN Jinqu, ZHU Man, LIU Jie. Repair Strategies for Failure of Urban Rail Transit Stations[J]. <i>Journal of Southwest Jiaotong University</i>, 2020, 55(4): 865-872. <span style="display:inline-block;">doi: <a class="mainColor" href="http://dx.doi.org/10.3969/j.issn.0258-2724.20191133" target="_blank" class="mainColor">10.3969/j.issn.0258-2724.20191133</a></span>								</span>
+							<div class="modal-footer">
+								<span class="copy-citation" onclick="copyArticle2(this)" title="copy to clipboard">
+									<img class="shu" src="https://xnjdxb.swjtu.edu.cn/style/web/images/public/shu.png" alt="shu" />
+								</span>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+	</div><div class="article clear">
+			<!--左侧内容-->
+			<div class="article-left article-left-cn fl">
+				<div class="download hidden-lg">
+					<div class="btns pull-left">
+						<button class="btn pdf-btn" onclick="downloadpdf('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');">
+								<span class="articleFont icon-pdf" ></span>
+								<a href="javascript:void(0);" class="download-font">PDF下载
+									<b id="pdfSize" style="font-size:12px;">( 904 KB)</b></a>
+							</button>
+						</div>
+				</div>
+				<!--中文信息  开始-->
+				<div class="articleCn">
+					<!--中文大标题-->
+					<h2>城市轨道交通站点失效修复策略</h2>
+					<!-- DOI信息 -->
+					<h5 class="articleDoi">
+						<b>doi:&nbsp;</b><a href="https://doi.org/10.3969/j.issn.0258-2724.20191133" target="_blank" class="mainColor" >10.3969/j.issn.0258-2724.20191133</a>
+						</h5>
+					<!--作者信息-->
+					<ul class="article-author">
+							<li>
+										<a href="javascript:void(0);" class="mainColor  " data-relate="yinyong@home.swtju.edu.cn">殷勇</a><sup class="authorTag"><span class="com-num mainColor" data-tagVal="1,2,3">1,2,3</span>,&nbsp;<a href="mailto:yinyong@home.swtju.edu.cn" class="com-mail" title="mailto:yinyong@home.swtju.edu.cn"></a></sup>,&nbsp;</li>
+								<li>
+										<a href="javascript:void(0);" class="mainColor  " data-relate="chenjinqu@my.swjtu.edu.cn">陈锦渠</a><sup class="authorTag"><span class="com-num mainColor" data-tagVal="1,2,3">1,2,3</span>,&nbsp;<a href="mailto:chenjinqu@my.swjtu.edu.cn" class="com-mail" title="mailto:chenjinqu@my.swjtu.edu.cn"></a></sup>,&nbsp;</li>
+								<li>
+										<a href="javascript:void(0);" class="mainColor  " data-relate="">朱蔓</a><sup class="authorTag"><span class="com-num mainColor" data-tagVal="1,2,3">1,2,3</span></sup>,&nbsp;</li>
+								<li>
+										<a href="javascript:void(0);" class="mainColor  " data-relate="">刘杰</a><sup class="authorTag"><span class="com-num mainColor" data-tagVal="1,2,3">1,2,3</span></sup></li>
+								</ul>
+					<!-- 作者地址 -->
+					<!-- 基金项目-->
+					<div class="com-author-info marginT article-fundPrjs" >
+					<div class="com-author-info"><b>基金项目:&nbsp;</b>国家重点研发计划（2017YFB1200700）</div>
+    						</div>
+    				<a class="togglebtn mainColor" >
+						<i class="articleFont icon-jia mainColor" ></i>详细信息
+					</a>
+					<ul class="about-author">
+						<!-- 作者地址 -->
+						<!-- 通讯作者和作者简介 -->
+						<h6 class="com-author-info com-introduction  marginT">
+									<b>作者简介:</b>
+									<p class="intro-list">殷勇（1976—），男，副教授，博士，研究方向为交通运输规划与管理，E-mail：yinyong@home.swjtu.edu.cn</p>
+										</h6>
+							<li class="com-author-info marginT article-clcNos">
+	    					<p class="com-author-info"><b>中图分类号:&nbsp;</b>U291.69</p>
+    						</li>
+	    				<li class="meterwrap hidden-lg">
+						<!--计量-->
+<div class="met right-border ">
+	<h5>
+		<b>计量</b><span class="articleFont icon-jiliangdian pull-right"></span>
+	</h5>
+	<div class="line-img"></div>
+	<ul>
+		<li><b>文章访问数:&nbsp;</b><span id="visitArticleCount" class="mainColor">
+				1136</span></li>
+		<li><b>HTML全文浏览量:&nbsp;</b><span id="htmlViewCount" class="mainColor">
+			762</span></li>
+		<li><b>PDF下载量:&nbsp;</b><span id="downloadArticleCount" class="mainColor">
+				41</span></li>
+		<li><b>被引次数:&nbsp;</b><span class="citedByCount mainColor">0</span></li>
+		</ul>
+</div>
+
+<!--文章相关-->
+<div class="article-related right-border">
+	<h5><b>出版历程</b></h5>
+	<div class="line-img"></div>
+	<ul>
+		<li><b>收稿日期:&nbsp;</b><span id="" class="mainColor">
+				2019-12-03</span>
+			</li>
+		<li><b>修回日期:&nbsp;</b><span id="" class="mainColor">
+				2020-02-01</span>
+			</li>
+		<li><b>网络出版日期:&nbsp;</b><span id="" class="mainColor">
+				2020-03-10</span>
+			</li>
+		<li><b>刊出日期:&nbsp;</b><span id="" class="mainColor">
+				2020-08-01</span>
+			</li>
+		</ul>
+</div></li>
+					</ul>
+				</div>
+				<!--中文信息  结束-->
+				<!--英文信息  开始-->
+				<div class="articleEn">
+					<!-- 英文大标题 -->
+					<h2>Repair Strategies for Failure of Urban Rail Transit Stations</h2>
+					<!-- 作者信息 -->
+					<h5 class="articleDoi">
+						</h5>
+					<!-- 如果所有英文作者为空，那就不显示作者地址 -->
+					<ul class="article-author">
+						<li>
+									<a href="//xnjdxb.swjtu.edu.cn/search/author?author=YIN Yong" class="mainColor   " data-relate="yinyong@home.swtju.edu.cn">YIN Yong</a><sup class="authorTag"><span class="com-num mainColor"   data-tagVal="1,2,3">1,2,3</span>
+									,&nbsp;<a href="mailto:yinyong@home.swtju.edu.cn" class="com-mail" title="mailto:&nbsp;yinyong@home.swtju.edu.cn"></a>
+									</sup>,&nbsp;</li>
+							<li>
+									<a href="//xnjdxb.swjtu.edu.cn/search/author?author=CHEN Jinqu" class="mainColor   " data-relate="chenjinqu@my.swjtu.edu.cn">CHEN Jinqu</a><sup class="authorTag"><span class="com-num mainColor"   data-tagVal="1,2,3">1,2,3</span>
+									,&nbsp;<a href="mailto:chenjinqu@my.swjtu.edu.cn" class="com-mail" title="mailto:&nbsp;chenjinqu@my.swjtu.edu.cn"></a>
+									</sup>,&nbsp;</li>
+							<li>
+									<a href="//xnjdxb.swjtu.edu.cn/search/author?author=ZHU Man" class="mainColor   " data-relate="">ZHU Man</a><sup class="authorTag"><span class="com-num mainColor"   data-tagVal="1,2,3">1,2,3</span>
+									</sup>,&nbsp;</li>
+							<li>
+									<a href="//xnjdxb.swjtu.edu.cn/search/author?author=LIU Jie" class="mainColor   " data-relate="">LIU Jie</a><sup class="authorTag"><span class="com-num mainColor"   data-tagVal="1,2,3">1,2,3</span>
+									</sup></li>
+							</ul>
+					<!-- 英文作者地址 -->
+						<ul class="marginT addresswrap">
+							</ul>
+					<!-- 英文基金项目 -->
+						<div class="com-author-info marginT article-fundPrjs">
+						</div>
+	    				<ul class="about-author">
+						<!-- 英文通讯作者，作者简介 -->
+						</ul>
+				</div>
+				<!--英文信息  结束-->
+		
+				<!--nav-->
+				<div class="article-nav visible-lg">
+					<div class="nav-wrapper">
+						<div class="pull-left">
+							<p></p>
+							<span><b></b></span>
+						</div>
+						<ul class="pull-left">
+							<!--摘要-->
+							<li val="摘要">
+									<a class="mainColor" data-navId="abstract" href="javascript:void(0);">
+	                        			<span></span>摘要<num></num>
+	                        		</a>
+								</li>
+							<!--全文-->
+							<li val="HTML全文" class="html-text">
+									<a class=' mainColor' data-navId="htmlContent" rel="html" articleId='65cff1f6-1f11-40e8-bdcc-ee4beb8063b9'
+									onclick="ajaxCountHtmlView('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');" href="javascript:void(0);">
+										<span></span>HTML全文<num></num>
+									</a>
+								</li>
+							<!--图表-->
+							<li val="图表" rel="fig">
+									<a class="mainColor" data-navId="figTab" href="javascript:void(0);">
+										<span></span> 
+										
+										图<num>(4)</num>
+										
+										表<num>(4)</num>
+										</a>
+								</li>
+							<!--参考文献-->
+							<li rel="ref" val="参考文献">
+									<a class="mainColor" data-navId="References" href="javascript:void(0);">
+										<span></span>参考文献<num>(21)</num>
+									</a>
+								</li>
+							<!--相关文章-->
+							<li val="相关文章">
+									<a class="mainColor" data-navId="relative-article" href="javascript:void(0);" onclick="loadRelativeArticles();">
+										<span></span>相关文章
+									</a>
+								</li>
+							<!--文章被引-->
+							<li val="施引文献" class="html-beiyin">
+								<a class="mainColor" data-navId="citedby-info" id="citedby-li" rel="citedby" href="javascript:void(0);">
+									<span></span>施引文献<num id="citedby-num"></num>
+								</a>
+							</li>
+
+							<!--附件-->
+							<li rel="sup" val="附加材料" class="html-fujian">
+									<a class="mainColor" data-navId="Supplements" rel="supplement" href="javascript:void(0);">
+										<span></span>附加材料<num>(0)</num>
+									</a>
+								</li>
+							<!--访问统计-->
+							<li val="访问统计" rel="metric" onclick="loadArticleMetricCount('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');" >
+									<a class="mainColor" data-navId="metric_count" href="javascript:void(0);">
+										<span></span>访问统计<num></num>
+									</a>
+								</li>
+							</ul>
+					</div>
+				</div>
+
+				<!--8个标签内容-->
+				<ul class="article-box-content">
+					<!--摘要-->
+					<div class="phone-title phone-mark" val="摘要">
+							<a class="mainColor" data-navId="abstract" href="javascript:void(0);">
+                       			摘要<num></num>
+                       		</a>
+						</div>
+					<li id="abstract" class="article-box current">
+					    <div class="abstract-cn">
+					    	<div class="article-abstract">
+									<b>摘要:</b>
+									为提高城市轨道交通（urban rail transit，URT）系统应对突发事件的能力，研究了URT站点在自然灾害及人为破坏情况下的修复策略. 分别运用随机攻击及蓄意攻击模拟URT站点遭受自然灾害及人为破坏的情况，结合仿真思想提出失效URT网络的仿真修复策略，运用平均修复策略、偏好修复策略及仿真修复策略实现受损URT网络的修复，结合全网可达性及未受影响乘客占比，提出全网可达性损失和全网未受影响乘客占比损失两类系统弹性损失指标用于衡量修复策略的有效性. 结果表明：蓄意攻击情况下全网可达性及未受影响乘客占比分别下降了2.54%及64.82%，高于随机攻击的2.34%及55.28%，蓄意攻击对URT网络的损害更大；修复因随机攻击而失效URT网络时，仿真修复策略的两类弹性损失指标分别为0.009及0.182，优于平均修复策略的0.012及0.305和偏好修复策略的0.010及0.197，修复因蓄意攻击而失效URT网络时，仿真修复策略的两类弹性损失指标分别为0.009及0.258，优于平均修复策略的0.012及0.312和偏好修复策略的0.014及0.354，表明仿真修复策略更适用于完成受损URT网络的修复工作；修复全程中仿真修复策略曲线的平均斜率为0.146，大于平均修复策略的0.092及偏好修复策略的0.117，表明相比于常规修复策略，仿真修复策略能达到更高的修复效率；当维修资源受限时，采用仿真修复策略能够达到最优的修复效果.<p style="line-height: 12px;">&nbsp;</p>
+									</div>
+							<ul class="article-keyword">
+									<b>关键词:</b>
+									<li >
+											<a class="underHigh mainColor" onclick="searchLike('keywordCn','城市交通')" href="javascript:void(0);">
+											城市交通</a>&nbsp;/&nbsp;</li>
+									<li >
+											<a class="underHigh mainColor" onclick="searchLike('keywordCn','站点失效')" href="javascript:void(0);">
+											站点失效</a>&nbsp;/&nbsp;</li>
+									<li >
+											<a class="underHigh mainColor" onclick="searchLike('keywordCn','修复策略')" href="javascript:void(0);">
+											修复策略</a>&nbsp;/&nbsp;</li>
+									<li >
+											<a class="underHigh mainColor" onclick="searchLike('keywordCn','仿真修复策略')" href="javascript:void(0);">
+											仿真修复策略</a>&nbsp;/&nbsp;</li>
+									<li >
+											<a class="underHigh mainColor" onclick="searchLike('keywordCn','弹性损失')" href="javascript:void(0);">
+											弹性损失</a>&nbsp;</li>
+									</ul>
+							</div>
+						<div class="abstract-en">
+							<div class="article-info-en">
+									<b>Abstract:</b>
+									In order to improve the ability of urban rail transit (URT) systems to respond to emergencies, the effective repair strategies for URT stations under natural disasters and human attack are discussed. Firstly, the station failure caused by natural disasters and human attack are simulated by random attack and intentional attack, respectively. Secondly, the simulation repair strategy for damaged URT network is proposed. Finally, the average repair strategy, preference repair strategy and simulation repair strategy are used to repair the damaged URT network, and the effectiveness of repair strategies is measured with two categories of resiliency loss indicators: global accessibility resiliency loss and global proportion of unaffected passengers resiliency loss, which are proposed on the basis of the global accessibility and proportion of unaffected passengers. The results show that the global accessibility and proportion of unaffected passengers decrease by 2.54% and 64.82% in case of intentional attack, which are higher than 2.34% and 55.28% of random attack. Intentional attack is more harmful to the URT network than random attack. When the damaged URT network caused by random attack is repaired, the resiliency loss indicators of the simulation repair strategy are 0.009 and 0.182, which are better than 0.012 and 0.305 for average repair strategy and 0.010 and 0.197 for preference repair strategy; when the damaged  URT network caused by intentional attack is repaired, the resiliency loss indicators of the simulation repair strategy are 0.009 and 0.258, which are better than 0.012 and 0.312 for average repair strategy and 0.014 and 0.354 for preference repair strategy. It indicates that the simulation repair strategy is more suitable for repairing the damaged URT network. The average slope of the simulation repair strategy curve is 0.146, which are higher than 0.092 for average repair strategy and 0.117 for preference repair strategy. Compared with conventional repair strategies, the simulation repair strategy has higher repair efficiency. Using simulation repair strategy can achieve optimal result when the repair resources are limited.<p style="line-height: 12px;">&nbsp;</p>
+									</div>
+							<ul class="article-keyword article-info-en">
+									<b>Key words:</b>
+									<li >
+												<a class="underHigh mainColor" onclick="searchLike('keywordEn','urban traffic')" href="javascript:void(0);">
+													urban traffic</a>&nbsp;/&nbsp;</li>
+										<li >
+												<a class="underHigh mainColor" onclick="searchLike('keywordEn','station failure')" href="javascript:void(0);">
+													station failure</a>&nbsp;/&nbsp;</li>
+										<li >
+												<a class="underHigh mainColor" onclick="searchLike('keywordEn','repair strategy')" href="javascript:void(0);">
+													repair strategy</a>&nbsp;/&nbsp;</li>
+										<li >
+												<a class="underHigh mainColor" onclick="searchLike('keywordEn','simulation repair strategy')" href="javascript:void(0);">
+													simulation repair strategy</a>&nbsp;/&nbsp;</li>
+										<li >
+												<a class="underHigh mainColor" onclick="searchLike('keywordEn','resiliency loss')" href="javascript:void(0);">
+													resiliency loss</a>&nbsp;</li>
+										</ul>
+							</div>
+						
+						</li>
+					<!--全文-->
+					<div val="HTML全文" class="html-text phone-title phone-mark">
+							<a class=' mainColor' data-navId="htmlContent" rel="html" articleId='65cff1f6-1f11-40e8-bdcc-ee4beb8063b9'
+							onclick="ajaxCountHtmlView('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');" href="javascript:void(0);">
+								HTML全文<num></num>
+							</a>
+						</div>
+					<li id="htmlContent" class="article-box article-main-mid">
+						</li>
+					<div class="phone-title" style="display:none;"></div>
+					<!--图表-->
+					<!--Figure/Table-->
+					<li class="article-box article-chart" id="figTab">
+						<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+    <meta name="renderer" content="webkit" />
+</head>
+<body>
+<div class="_figclass figure">
+            <div class="figureTextBox">
+                <div>
+                    <a class="" title="图&nbsp;1&nbsp;网络系统弹性损失示意&lt;br&gt;Fig.&nbsp;1.&nbsp;Schematic diagram of network resilience loss" href="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-1.jpg" >
+								<img src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-1.jpg" 
+									onerror="this.onerror=null;this.src='/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-1.jpg'" 
+									class="figure_img  figure_type1 " 
+									id="Fig-Figure1" ref="#Fig-Figure1"/>
+							</a>
+							 </div>
+                <div class="figureTitle">
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure1">
+								<b>图&nbsp;1</b>&nbsp;
+								</span>
+							网络系统弹性损失示意</p>
+						 <!-- 注解 -->
+	                    <!-- 英文图题 -->
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure1">
+								<b>Figure&nbsp;1.</b>&nbsp;
+								</span>
+							Schematic diagram of network resilience loss</p>
+						  <!-- 注解 -->
+	                    </div>
+            </div>
+            <!-- 下拉显示 -->
+			<div class="figure_button">
+				<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>下载: 
+				<a href="javascript:void(0);" onclick="downloadImg('d34672b3-fddd-4c46-8104-4028b7068dfd','figure')">全尺寸图片</a>
+				<a href="javascript:void(0);" onclick="downloadPPT('d34672b3-fddd-4c46-8104-4028b7068dfd','figure')" style="border-left: 1px solid #ccc;padding-left: 5px;">幻灯片</a>						
+			</div>
+			<!-- 下拉显示 -->		
+        </div>
+    <div class="_figclass figure">
+            <div class="figureTextBox">
+                <div>
+                    <a class="" title="图&nbsp;2&nbsp;杭州地铁网络图（2019年1月）&lt;br&gt;Fig.&nbsp;2.&nbsp;Hangzhou metro network (January，2019)" href="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-2.jpg" >
+								<img src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-2.jpg" 
+									onerror="this.onerror=null;this.src='/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-2.jpg'" 
+									class="figure_img  figure_type2 " 
+									id="Fig-Figure2" ref="#Fig-Figure2"/>
+							</a>
+							 </div>
+                <div class="figureTitle">
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure2">
+								<b>图&nbsp;2</b>&nbsp;
+								</span>
+							杭州地铁网络图（2019年1月）</p>
+						 <!-- 注解 -->
+	                    <!-- 英文图题 -->
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure2">
+								<b>Figure&nbsp;2.</b>&nbsp;
+								</span>
+							Hangzhou metro network (January，2019)</p>
+						  <!-- 注解 -->
+	                    </div>
+            </div>
+            <!-- 下拉显示 -->
+			<div class="figure_button">
+				<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>下载: 
+				<a href="javascript:void(0);" onclick="downloadImg('950b1fae-de57-4f5a-9518-f097f26f4b6c','figure')">全尺寸图片</a>
+				<a href="javascript:void(0);" onclick="downloadPPT('950b1fae-de57-4f5a-9518-f097f26f4b6c','figure')" style="border-left: 1px solid #ccc;padding-left: 5px;">幻灯片</a>						
+			</div>
+			<!-- 下拉显示 -->		
+        </div>
+    <div class="_figclass figure">
+            <div class="figureTextBox">
+                <div>
+                    <a class="" title="图&nbsp;3&nbsp;攻击及修复过程杭州地铁全网可达性变化&lt;br&gt;Fig.&nbsp;3.&nbsp;Global accessibility of Hangzhou metro network during attack and repair process" href="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-3.jpg" >
+								<img src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-3.jpg" 
+									onerror="this.onerror=null;this.src='/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-3.jpg'" 
+									class="figure_img  figure_type1 " 
+									id="Fig-Figure3" ref="#Fig-Figure3"/>
+							</a>
+							 </div>
+                <div class="figureTitle">
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure3">
+								<b>图&nbsp;3</b>&nbsp;
+								</span>
+							攻击及修复过程杭州地铁全网可达性变化</p>
+						 <!-- 注解 -->
+	                    <!-- 英文图题 -->
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure3">
+								<b>Figure&nbsp;3.</b>&nbsp;
+								</span>
+							Global accessibility of Hangzhou metro network during attack and repair process</p>
+						  <!-- 注解 -->
+	                    </div>
+            </div>
+            <!-- 下拉显示 -->
+			<div class="figure_button">
+				<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>下载: 
+				<a href="javascript:void(0);" onclick="downloadImg('09ebcfd2-38c2-4567-8577-1c61499eaa30','figure')">全尺寸图片</a>
+				<a href="javascript:void(0);" onclick="downloadPPT('09ebcfd2-38c2-4567-8577-1c61499eaa30','figure')" style="border-left: 1px solid #ccc;padding-left: 5px;">幻灯片</a>						
+			</div>
+			<!-- 下拉显示 -->		
+        </div>
+    <div class="_figclass figure">
+            <div class="figureTextBox">
+                <div>
+                    <a class="" title="图&nbsp;4&nbsp;攻击及修复过程杭州地铁未受影响乘客占比变化&lt;br&gt;Fig.&nbsp;4.&nbsp;Proportion of unaffected passengers of Hangzhou metro during attack and repair process" href="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-4.jpg" >
+								<img src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-4.jpg" 
+									onerror="this.onerror=null;this.src='/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-4.jpg'" 
+									class="figure_img  figure_type1 " 
+									id="Fig-Figure4" ref="#Fig-Figure4"/>
+							</a>
+							 </div>
+                <div class="figureTitle">
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure4">
+								<b>图&nbsp;4</b>&nbsp;
+								</span>
+							攻击及修复过程杭州地铁未受影响乘客占比变化</p>
+						 <!-- 注解 -->
+	                    <!-- 英文图题 -->
+                    <p class="figTabSpan">
+							<span class="FigText" id="Figure4">
+								<b>Figure&nbsp;4.</b>&nbsp;
+								</span>
+							Proportion of unaffected passengers of Hangzhou metro during attack and repair process</p>
+						  <!-- 注解 -->
+	                    </div>
+            </div>
+            <!-- 下拉显示 -->
+			<div class="figure_button">
+				<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>下载: 
+				<a href="javascript:void(0);" onclick="downloadImg('e2486320-bc4a-4bfd-8065-01a3f997b523','figure')">全尺寸图片</a>
+				<a href="javascript:void(0);" onclick="downloadPPT('e2486320-bc4a-4bfd-8065-01a3f997b523','figure')" style="border-left: 1px solid #ccc;padding-left: 5px;">幻灯片</a>						
+			</div>
+			<!-- 下拉显示 -->		
+        </div>
+    <div class="figure">
+        	<div class="figureTitle" style="margin-top:0;">
+				<!-- 中文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table1">
+							<b>
+							
+								表&nbsp;
+							1</b>&nbsp;
+						</span>
+						随机及蓄意攻击站点</p>
+					
+				<!-- 英文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table1">
+							<b>
+							
+								Table&nbsp;
+							1.
+							</b>&nbsp;
+						</span>
+						Stations under random and intentional attacks</p>
+					
+				</div>
+			<div class="article_table_fullText clearfix tableTextBox" id="Fig-Table1" ref="#Fig-Table1">
+				<input id="imgPath" type="hidden" value="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/" />	
+					<div class="table-body table_content table_type1 ">
+					<table>
+<thead><tr> <td colspan="2" class="table_top_border" style="height:12pt;" align="center" valign="middle">随机攻击</td><td rowspan="2" class="table_top_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="2" class="table_top_border" style="height:12pt;" align="center" valign="middle">蓄意攻击</td></tr><tr> <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">站点编号</td><td class="table_top_border2" style="height:12pt;" align="center" valign="middle">站点名称</td><td class="table_top_border2" style="height:12pt;" align="center" valign="middle">站点编号</td><td class="table_top_border2" style="height:12pt;" align="center" valign="middle">站点名称</td></tr></thead>
+<tbody><tr><td class="table_top_border2" style="height:12pt;" align="center" valign="middle">21</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">客运中心站</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">6</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">近江站</td>    </tr><tr><td align="center" valign="middle" style="height:12pt;">41</td>        <td align="center" valign="middle" style="height:12pt;">建设一路站</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">10</td>        <td align="center" valign="middle" style="height:12pt;">龙翔桥站</td>    </tr><tr><td align="center" valign="middle" style="height:12pt;">57</td>        <td align="center" valign="middle" style="height:12pt;">古翠路站</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">11</td>        <td align="center" valign="middle" style="height:12pt;">凤起路站</td>    </tr><tr><td align="center" valign="middle" style="height:12pt;">61</td>        <td align="center" valign="middle" style="height:12pt;">虾龙圩站</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">12</td>        <td align="center" valign="middle" style="height:12pt;">武林广场站</td>    </tr><tr><td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">72</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">水澄桥站</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">47</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">钱江路站</td>    </tr></tbody>
+</table></div>
+				<!-- 注解 -->
+                    <!-- 注解 -->
+                    </div>
+			
+			<!-- 下拉显示 -->
+				<div class="figure_button">
+					<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>
+					下载: <a onclick="downloadCsv('353c1d01-6d1e-4c04-b7e5-7b8cf49892db','table')">导出CSV</a>
+				</div>
+			</div>
+    <div class="figure">
+        	<div class="figureTitle" style="margin-top:0;">
+				<!-- 中文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table2">
+							<b>
+							
+								表&nbsp;
+							2</b>&nbsp;
+						</span>
+						不同修复策略修复顺序</p>
+					
+				<!-- 英文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table2">
+							<b>
+							
+								Table&nbsp;
+							2.
+							</b>&nbsp;
+						</span>
+						Repair sequence of different repair strategies</p>
+					
+				</div>
+			<div class="article_table_fullText clearfix tableTextBox" id="Fig-Table2" ref="#Fig-Table2">
+				<input id="imgPath" type="hidden" value="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/" />	
+					<div class="table-body table_content table_type1 ">
+					<table>
+<thead><tr><td class="table_top_border" align="center" valign="middle">策略</td><td class="table_top_border" align="center" valign="middle">随机攻击</td><td class="table_top_border" style="width:0.5%" align="center" valign="middle"/><td class="table_top_border" align="center" valign="middle">蓄意攻击</td></tr></thead>
+<tbody><tr><td class="table_top_border2" align="center" valign="middle">平均修复</td><td class="table_top_border2" align="center" valign="middle">61，72 | 41，57 | 21</td><td class="table_top_border2" style="width:0.5%" align="center" valign="middle"/><td class="table_top_border2" align="center" valign="middle">11，47 | 10，12 | 6</td></tr><tr><td align="center" valign="middle">偏好修复</td><td align="center" valign="middle">21，57 | 61，72 | 41</td><td align="center" valign="middle" style="width:0.5%"/><td align="center" valign="middle">47，11 | 10，12 | 6</td></tr><tr><td class="table_bottom_border" align="center" valign="middle">仿真修复</td><td class="table_bottom_border" align="center" valign="middle">21，57 | 41，61 | 72</td><td class="table_bottom_border" style="width:0.5%" align="center" valign="middle"/><td class="table_bottom_border" align="center" valign="middle">       6，47 | 11，12 | 10</td></tr></tbody>
+</table></div>
+				<!-- 注解 -->
+                    <!-- 注解 -->
+                    </div>
+			
+			<!-- 下拉显示 -->
+				<div class="figure_button">
+					<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>
+					下载: <a onclick="downloadCsv('f290cb74-e406-452f-8396-60d892e6468c','table')">导出CSV</a>
+				</div>
+			</div>
+    <div class="figure">
+        	<div class="figureTitle" style="margin-top:0;">
+				<!-- 中文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table3">
+							<b>
+							
+								表&nbsp;
+							3</b>&nbsp;
+						</span>
+						不同修复策略的杭州地铁网络弹性损失</p>
+					
+				<!-- 英文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table3">
+							<b>
+							
+								Table&nbsp;
+							3.
+							</b>&nbsp;
+						</span>
+						Resilience loss of Hangzhou metro network using different repair strategies</p>
+					
+				</div>
+			<div class="article_table_fullText clearfix tableTextBox" id="Fig-Table3" ref="#Fig-Table3">
+				<input id="imgPath" type="hidden" value="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/" />	
+					<div class="table-body table_content table_type2 ">
+					<table>
+<thead><tr><td rowspan="2" class="table_top_border" align="center" valign="middle">指标</td><td colspan="4" class="table_top_border" align="center" valign="middle">随机攻击</td><td rowspan="2" class="table_top_border" style="width:0.5%" align="center" valign="middle"/><td colspan="4" class="table_top_border" align="center" valign="middle">蓄意攻击</td></tr><tr><td class="table_top_border2" align="center" valign="middle">不修复</td><td class="table_top_border2" align="center" valign="middle">平均修复</td><td class="table_top_border2" align="center" valign="middle">偏好修复</td><td class="table_top_border2" align="center" valign="middle">仿真修复</td><td class="table_top_border2" align="center" valign="middle">不修复</td><td class="table_top_border2" align="center" valign="middle">平均修复</td><td class="table_top_border2" align="center" valign="middle">偏好修复</td><td class="table_top_border2" align="center" valign="middle">仿真修复</td></tr></thead>
+<tbody><tr><td class="table_top_border2" align="center" valign="middle">${R_G}$</td><td class="table_top_border2" align="center" valign="middle">0.019</td><td class="table_top_border2" align="center" valign="middle">0.012</td><td class="table_top_border2" align="center" valign="middle">0.010</td><td class="table_top_border2" align="center" valign="middle">0.009</td><td class="table_top_border2" style="width:0.5%" align="center" valign="middle"/><td class="table_top_border2" align="center" valign="middle">0.023</td><td class="table_top_border2" align="center" valign="middle">0.012</td><td class="table_top_border2" align="center" valign="middle">0.014</td><td class="table_top_border2" align="center" valign="middle">0.009</td></tr><tr><td class="table_bottom_border" align="center" valign="middle">${R_U}$</td><td class="table_bottom_border" align="center" valign="middle">0.438</td><td class="table_bottom_border" align="center" valign="middle">0.305</td><td class="table_bottom_border" align="center" valign="middle">0.197</td><td class="table_bottom_border" align="center" valign="middle">0.182</td><td class="table_bottom_border" style="width:0.5%" align="center" valign="middle"/><td class="table_bottom_border" align="center" valign="middle">0.601</td><td class="table_bottom_border" align="center" valign="middle">0.312</td><td class="table_bottom_border" align="center" valign="middle">0.354</td><td class="table_bottom_border" align="center" valign="middle">0.258</td></tr></tbody>
+<tfoot> <tr><td align="left" colspan="10">　注：不修复表示对受损网络不采取修复策略.</td></tr> </tfoot>
+</table></div>
+				<!-- 注解 -->
+                    <!-- 注解 -->
+                    </div>
+			
+			<!-- 下拉显示 -->
+				<div class="figure_button">
+					<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>
+					下载: <a onclick="downloadCsv('6a22d769-089b-4fef-8de2-7b4917e6b4ab','table')">导出CSV</a>
+				</div>
+			</div>
+    <div class="figure">
+        	<div class="figureTitle" style="margin-top:0;">
+				<!-- 中文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table4">
+							<b>
+							
+								表&nbsp;
+							4</b>&nbsp;
+						</span>
+						3种修复策略修复结果（考虑维修资源限制）</p>
+					
+				<!-- 英文表题 -->
+				<p class="figTabSpan">
+						<span class="TableText " id="Table4">
+							<b>
+							
+								Table&nbsp;
+							4.
+							</b>&nbsp;
+						</span>
+						Results of three different repair strategies (with repair resource limits)</p>
+					
+				</div>
+			<div class="article_table_fullText clearfix tableTextBox" id="Fig-Table4" ref="#Fig-Table4">
+				<input id="imgPath" type="hidden" value="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/" />	
+					<div class="table-body table_content table_type2 ">
+					<table>
+<thead><tr> <td class="table_top_border" style="height:12pt;" align="center" valign="middle" rowspan="3">进程</td><td colspan="5" class="table_top_border" style="height:12pt;" align="center" valign="middle">平均修复策略</td><td rowspan="3" class="table_top_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="5" class="table_top_border" style="height:12pt;" align="center" valign="middle">偏好修复策略</td><td rowspan="3" class="table_top_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="5" class="table_top_border" style="height:12pt;" align="center" valign="middle">仿真修复策略</td></tr><tr><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">随机失效</td><td rowspan="2" class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">蓄意失效</td><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">随机失效</td><td rowspan="2" class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">蓄意失效</td><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">随机失效</td><td rowspan="2" class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/><td colspan="2" class="table_top_border2" style="height:12pt;" align="center" valign="middle">蓄意失效</td></tr><tr><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td><td class="table_top_border2" style="padding-bottom:5pt;height:12pt;" align="center" valign="middle">$100G/{\rm{h}}$</td><td class="table_top_border2" style="padding-bottom:7pt;height:12pt;" align="center" valign="middle">$U$</td></tr></thead>
+<tbody><tr><td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.269</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.499</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.263</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.314</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.269</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.499</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.263</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.314</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.269</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.499</td>        <td class="table_top_border2" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">1.263</td>        <td class="table_top_border2" style="height:12pt;" align="center" valign="middle">0.314</td>    </tr><tr><td align="center" valign="middle" style="height:12pt;">1</td>        <td align="center" valign="middle" style="height:12pt;">1.276</td>        <td align="center" valign="middle" style="height:12pt;">0.626</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">1.273</td>        <td align="center" valign="middle" style="height:12pt;">0.526</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">1.281</td>        <td align="center" valign="middle" style="height:12pt;">0.782</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">1.267</td>        <td align="center" valign="middle" style="height:12pt;">0.454</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">1.281</td>        <td align="center" valign="middle" style="height:12pt;">0.782</td>        <td align="center" valign="middle" style="width:0.5%;height:12pt;"/>        <td align="center" valign="middle" style="height:12pt;">1.286</td>        <td align="center" valign="middle" style="height:12pt;">0.668</td>    </tr><tr><td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">2</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.291</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.831</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.286</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.772</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.291</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.931</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.289</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.816</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.291</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.931</td>        <td class="table_bottom_border" style="width:0.5%;height:12pt;" align="center" valign="middle"/>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">1.300</td>        <td class="table_bottom_border" style="height:12pt;" align="center" valign="middle">0.951</td>    </tr></tbody>
+<tfoot> <tr><td align="left" colspan="18">　注：$100G$表示放大 100 倍后的全网可达性.</td></tr> </tfoot>
+</table></div>
+				<!-- 注解 -->
+                    <!-- 注解 -->
+                    </div>
+			
+			<!-- 下拉显示 -->
+				<div class="figure_button">
+					<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png"/>
+					下载: <a onclick="downloadCsv('74ccd1d0-ec02-4845-b5b0-849bbdbfe900','table')">导出CSV</a>
+				</div>
+			</div>
+    </body>
+</html>
+</li>
+					<!--参考文献-->
+					<div class="phone-title" rel="ref" val="参考文献">
+							<a class="mainColor" data-navId="References" href="javascript:void(0);">
+								参考文献<num>(21)</num>
+							</a>
+						</div>
+					<!--参考文献-->
+					<li id="References" class="article-box article-references">
+						<div class="References-wrap">
+	<table class="reference-tab">
+		<tr class="document-box" id="b1">
+				<td class="td2">
+					中国城市轨道交通协会.  城市轨道交通2018年度统计和分析报告[J].  城市轨道交通,2019(4): 16-34.<p class="mar6"></p>CAMET.  Urban rail transit 2018 annual statistics and analysis report[J]. China Metros, 2019(4): 16-34.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b2">
+				<td class="td2">
+					王正武,彭烁,黄中祥,等.  城市道路交通网络级联失效的灾害蔓延动力学模型[J].  安全与环境学报,2014,14(3): 1-4.<p class="mar6"></p>WANG Zhengwu, PENG Shuo, HUANG Zhongxiang,et al.  Disaster sprawling dynamics model for the cascading failure in urban road traffic network[J]. Journal of Safety and Environment, 2014, 14(3): 1-4.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b3">
+				<td class="td2">
+					程杰,刘杰,唐智慧.  城市道路网络修复策略研究[J].  中国安全科学学报,2012,22(9): 114-120.<p class="mar6"></p>CHENG Jie, LIU Jie, TANG Zhihui.  Research on repair strategies of urban road network[J]. China Safety Science Journal, 2012, 22(9): 114-120.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b4">
+				<td class="td2">
+					李成兵,李奉孝,王璐瑶.  城市群客运交通网络可靠性修复仿真[J].  西南交通大学学报,2019,54(2): 388-394,401.<p class="mar6"></p>LI Chengbing, LI Fengxiao, WANG Luyao.   Simulation of passenger traffic network reliability restoration in urban agglomeration[J]. Journal of Southwest Jiaotong University, 2019, 54(2): 388-394,401.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b5">
+				<td class="td2">
+					AKSU D T, OZDAMAR L.  A mathematical model for post-disaster road restoration:enabling accessibility and evacuation[J]. Transportation Research Part E:Logistics and Transportation Review, 2014, 61: 56-67.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1016/j.tre.2013.10.009" target="_blank">10.1016/j.tre.2013.10.009</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b6">
+				<td class="td2">
+					CHANG S E.  Transportation planning for disasters:an accessibility approach[J]. Environment and Planning A, 2003, 35(6): 1051-1072.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1068/a35195" target="_blank">10.1068/a35195</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b7">
+				<td class="td2">
+					STARITA S, SCAPARRA M P.  Optimizing dynamic investment decisions for railway systems protection[J]. European Journal of Operational Research, 2016, 248(2): 543-557.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1016/j.ejor.2015.07.025" target="_blank">10.1016/j.ejor.2015.07.025</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b8">
+				<td class="td2">
+					HONG L, OUYANG M, PEETA S, et al.   Vulnerability assessment and mitigation for the Chinese railway system under floods[J]. Reliability Engineering &amp; System Safety, 2015, 137: 58-68.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b9">
+				<td class="td2">
+					PEREA F, PUERTO J.  Revisiting a game theoretic framework for the robust railway network design against intentional attacks[J]. European Journal of Operational Research, 2013, 226(2): 286-292.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1016/j.ejor.2012.11.015" target="_blank">10.1016/j.ejor.2012.11.015</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b10">
+				<td class="td2">
+					宗刚,陈先婷.  突发事件对城市轨道交通网络的影响研究−以北京市为例[J].  中国安全科学学报,2015,25(8): 106-110.<p class="mar6"></p>ZONG Gang, CHEN Xianting.  Effect of emergency on urban railway transit network:a case study of Beijing[J]. China Safety Science Journal, 2015, 25(8): 106-110.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b11">
+				<td class="td2">
+					LI M, WANG H, WANG H.  Resilience assessment and optimization for urban rail transit networks:a case study of Beijing subway network[J]. IEEE Access, 2019, 7: 71221-71234.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1109/ACCESS.2019.2919105" target="_blank">10.1109/ACCESS.2019.2919105</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b12">
+				<td class="td2">
+					ZHANG D, DU F, HUANG H, et al.  Resiliency assessment of urban rail transit networks:Shanghai metro as an example[J]. Safety Science, 2018, 106: 230-243.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1016/j.ssci.2018.03.023" target="_blank">10.1016/j.ssci.2018.03.023</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b13">
+				<td class="td2">
+					SAADAT Y, ZHANG Y, ZHANG D, et al. Post-failure recovery strategies for metrorail transit networks with Washington D. C. as a case study[C]//Proceedings of the 2018 International Mechanical Engineering Congress and Exposition. Pittsburgh: ASME, 2018: 87471.1-87471.14.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b14">
+				<td class="td2">
+					池丽平. 遭袭复杂网络的修复策略与关联特征研究[D]. 武汉:  华中师范大学, 2006.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b15">
+				<td class="td2">
+					党亚茹,李雪娇.  七大空管区域复杂网络特征对比与抗毁性分析[J].  复杂系统与复杂性科学,2015,12(3): 19-26.<p class="mar6"></p>DANG Yaru, LI Xuejiao.  Characteristics contrast and invulnerability analysis of seven regional air traffic control complex network[J]. Complex Systems and Complexity Science, 2015, 12(3): 19-26.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b16">
+				<td class="td2">
+					张豫翔,吴明功,王肖戎,等.  航空运输网络失效修复优化策略研究[J].  计算机仿真,2017,34(9): 88-93.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.3969/j.issn.1006-9348.2017.09.019" target="_blank">10.3969/j.issn.1006-9348.2017.09.019</a></span><p class="mar6"></p>ZHANG Yuxiang, WU Minggong, WANG Xiaorong,  et al.  Study on repair optimization strategy for air transportation network failure[J]. Computer Simulation, 2017, 34(9): 88-93.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.3969/j.issn.1006-9348.2017.09.019" target="_blank">10.3969/j.issn.1006-9348.2017.09.019</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b17">
+				<td class="td2">
+					WARDMAN M, WHELAN G.  Twenty years of rail crowding valuation studies:evidence and lessons from British experience[J]. Transport Reviews, 2011, 31(3): 379-398.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1080/01441647.2010.519127" target="_blank">10.1080/01441647.2010.519127</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b18">
+				<td class="td2">
+					黄一华. 城市轨道交通客流分配模型与算法的研究[D]. 北京:  北京交通大学, 2010.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b19">
+				<td class="td2">
+					LIU H X, HE X, HE B.  Method of successive weighted averages (MSWA) and self-regulated averaging schemes for solving stochastic user equilibrium problem[J]. Networks and Spatial Economics, 2009, 9(4): 485-503.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1007/s11067-007-9023-x" target="_blank">10.1007/s11067-007-9023-x</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b20">
+				<td class="td2">
+					刘朝阳,吕永波,刘步实,等.  城市轨道交通运输网络级联失效抗毁性研究[J].  交通运输系统工程与信息,2018,18(5): 82-87.<p class="mar6"></p>LIU Chaoyang, LÜ Yongbo, LIU Bushi, et al.   Cascading failure resistance of urban rail transit network[J]. Journal of Transportation Systems Engineering and Information Technology, 2018, 18(5): 82-87.<!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		<tr class="document-box" id="b21">
+				<td class="td2">
+					BRUNEAU M, CHANG S E, EGUCHI R T, et al.  A framework to quantitatively assess and enhance the seismic resilience of communities[J]. Earthquake Spectra, 2003, 19(4): 733-752.<span> doi:  <a class="mainColor ref-doi" href="http://dx.doi.org/10.1193/1.1623497" target="_blank">10.1193/1.1623497</a></span><!-- 如果中文、英文都没有的情况就输出默认语种的数据 -->
+					</td>
+			</tr>
+		</table>
+</div></li>
+					<!--相关文章-->
+					<div class="phone-title" val="相关文章">
+							<a class="mainColor" data-navId="relative-article" href="javascript:void(0);" onclick="loadRelativeArticles();">
+								相关文章
+							</a>
+						</div>
+					<!--相关文章-->
+					
+					<li class="article-box relateArticleStatus article-related-article" id="relative-article" >
+						</li>
+					<input type="hidden" value="1" id="journalreferenceCodeType">
+					<!--文章被引-->
+					<div class="phone-title" val="施引文献" class="html-beiyin">
+						<a class="mainColor" data-navId="citedby-info" id="citedby-li" rel="citedby" href="javascript:void(0);">
+							施引文献<num id="citedby-num"></num>
+						</a>
+					</div>
+	                <li id="citedby-info" class="article-box article-knowledge-map"></li>
+					<!--附件-->
+					<div class="phone-title" rel="sup" val="资源附件">
+							<a class="mainColor" data-navId="Supplementary" href="javascript:void(0);">
+								附加材料<num>(0)</num>
+							</a>
+						</div>
+					<!-- 附件 -->
+	                <li id="Supplements" class="article-box articleListBox article-supplements">
+					</li>
+					<!--访问统计-->
+					<div class="phone-title" val="访问统计" rel="metric" onclick="loadArticleMetricCount('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');" style="display:none;">
+							<a class="mainColor" data-navId="metric_count" href="javascript:void(0);">
+								访问统计<num></num>
+							</a>
+						</div>
+					<!--访问统计  可显示-->
+					<li class="article-box visitStatisticsStatus article-statistics" id="metric_count">
+						<!-- loading -->
+						<img id="downLoading" src="//xnjdxb.swjtu.edu.cn/style/web/images/public/1.gif" alt="加载中" />
+						<div class="hichart_box" id="article_visit_count_column"></div>
+						<div class="hichart_box" id="article_visit_type_pie"></div>
+						<div class="hichart_box" id="article_visit_area_pie"></div>
+					</li>
+				</ul>
+				<!-- trendmd -->
+					<div>
+			<div id="trendmd-suggestions" style="padding-bottom:10px;"></div>
+			<script>
+				$(document).ready(function(){
+					var oScript = document.createElement("script");
+						oScript.type = "text/javascript";
+						oScript.src="//js.trendmd.com/trendmd.min.js"; 
+						oScript.defer="";
+						oScript.setAttribute("data-trendmdconfig","{'element':'#trendmd-suggestions'}");
+						document.body.appendChild(oScript);
+				})
+			</script>
+		</div>	
+	</div>
+			<!--右侧内容-->
+			<div class="article-right fr">
+				<!--下载模块及二维码-->
+				<div class="download visible-lg">
+					<div class="btns pull-left">
+						<button class="btn pdf-btn" onclick="downloadpdf('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');">
+								<span class="articleFont icon-pdf pull-left" style="line-height:35px;font-size:25px;padding-right:5px;"></span>
+								<a href="javascript:void(0);" class="download-font pull-left">PDF下载
+									<b id="pdfSize" style="font-size:12px;">( 904 KB)</b></a>
+							</button>
+						<button class="btn xml-btn littleBtn"
+							onclick="toExportXML('65cff1f6-1f11-40e8-bdcc-ee4beb8063b9');">
+							<a href="javascript:void(0);" class="download-font">XML下载</a>
+						</button>
+						<button class="btn li-excel littleBtn" data-target="#exportCitationModal"
+							data-toggle="modal">
+							<a class="download-font" href="javascript:void(0);">导出引用</a>
+						</button>
+						<button class="btn show-formula littleBtn" onclick="switchFormula();">
+							<a class="download-font switchFormula" href="javascript:void(0);" >Turn off MathJax</a>
+						</button>
+					</div>
+					<div class="Matrix-code pull-right">
+							<img style="display:block;" src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/WECHAT/wechat_cn_65cff1f6-1f11-40e8-bdcc-ee4beb8063b9.jpg" alt="WeChat"> <span>点击查看大图</span>
+								</div>
+					</div>
+
+				<!--图集-->
+				
+				<div class="atlas-wrapper right-border visible-lg ">
+						<!--图-->
+						<ul class="atlas" >
+							<li class="first"></li>
+							<li class="second"></li>
+							<div>
+								<a href="javascript:void(0);"> 
+									<img src="/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-1.jpg"
+													onerror="this.onerror=null;this.src='/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-1.jpg'"/>
+												</a>
+							</div>
+						</ul>
+						<!--图表-->
+						<div class="chart" style="font-size:16px;">
+							<span class="articleFont icon-tuce"></span>
+							<b class="show-tu mainColor"> 图(4)</b>&nbsp;/&nbsp;<b class="show-biao mainColor">表(4)</b></div>
+					</div>
+					<div class="meterwrap visible-lg right-meterwrap">
+					<!--计量-->
+<div class="met right-border ">
+	<h5>
+		<b>计量</b><span class="articleFont icon-jiliangdian pull-right"></span>
+	</h5>
+	<div class="line-img"></div>
+	<ul>
+		<li><b>文章访问数:&nbsp;</b><span id="visitArticleCount" class="mainColor">
+				1136</span></li>
+		<li><b>HTML全文浏览量:&nbsp;</b><span id="htmlViewCount" class="mainColor">
+			762</span></li>
+		<li><b>PDF下载量:&nbsp;</b><span id="downloadArticleCount" class="mainColor">
+				41</span></li>
+		<li><b>被引次数:&nbsp;</b><span class="citedByCount mainColor">0</span></li>
+		</ul>
+</div>
+
+<!--文章相关-->
+<div class="article-related right-border">
+	<h5><b>出版历程</b></h5>
+	<div class="line-img"></div>
+	<ul>
+		<li><b>收稿日期:&nbsp;</b><span id="" class="mainColor">
+				2019-12-03</span>
+			</li>
+		<li><b>修回日期:&nbsp;</b><span id="" class="mainColor">
+				2020-02-01</span>
+			</li>
+		<li><b>网络出版日期:&nbsp;</b><span id="" class="mainColor">
+				2020-03-10</span>
+			</li>
+		<li><b>刊出日期:&nbsp;</b><span id="" class="mainColor">
+				2020-08-01</span>
+			</li>
+		</ul>
+</div></div>
+				<!--全文导航-->
+				<div id="navigation" >
+					<div class="nav-nav">
+						<div class="last-page">
+							<span></span>
+						</div>
+						<div class="nav-wrapper">
+							<ul>
+
+							</ul>
+						</div>
+						<div class="next-page">
+							<span></span>
+						</div>
+					</div>
+
+
+					<div class="next-and-last">
+						<span class="lastLi"></span>
+						<hr />
+						<span class="nextLi"></span>
+					</div>
+
+					<div class="toggle-btn">
+					 	<span class="nav-hide" title="隐藏/显示 导航栏">
+					 	<i class="articleFont icon-navbar"></i></span>
+						<!-- <span class="top"title="返回页面顶部">
+							<i class="articleFont icon-jiantouarrowup"></i>
+						</span> -->
+					</div>
+				</div>
+				<div class="article-btn">
+					<div class="_table">
+						<div class="_cell">
+							<span></span>
+							<span></span>
+							<span></span>
+						</div>
+					</div>
+				</div>
+				<div class="article-menu">
+					<h3>目录</h3>
+					<div class="article-menu-bot">
+						<ul class="iphone-wrapper"></ul>
+					</div>
+				</div>
+
+				<!--鼠标点击悬浮框-->
+				<div class="box box-tan">
+					<div class="box-tan-con">
+						<table class="box-content reference-tab"></table>
+					</div>
+					<div class="triangle">
+						<div class="triangle-bg"></div>
+						<div class="triangle-content"></div>
+					</div>
+					<i class="close-box articleFont icon-cuo"></i>
+				</div>
+
+
+					<!--鼠标点击author悬浮框-->
+					<div class="author-box">
+						<div class="author-content">
+						</div>
+						<div class="triangle">
+							<div class="triangle-bg"></div>
+							<div class="triangle-content"></div>
+						</div>
+					<i class="close-box articleFont icon-cuo"></i>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	$(function () {
+		try{
+			//alert(123)
+			 //文章页右侧没有图时，走svg表
+		    if($(".table_fig_div").attr("isShow") == 0){
+		    	nbsp($(".table_fig_div table"));
+		    	//alert($(".table_fig_div table").html()); 
+		    	html2Img($(".table_fig_div table"),$(".table_fig_right"));
+		    }
+		}catch(error){
+			
+		}
+	})
+</script></div>
+	<!--电脑端 结束-->
+	
+	<!--手机端 开始-->
+	<!--手机端 结束-->
+	
+	<!--导出引用  开始-->
+	<div class="modal fade" id="exportCitationModal" tabindex="-1"
+		role="dialog" aria-labelledby="myModalLabel" aria-hidden="true"
+		style="display: none;">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal">
+						<span aria-hidden="true">×</span><span class="sr-only">Close</span>
+					</button>
+					<h2 class="modal-title" id="myModalLabel">
+						<b>导出文件</b>
+					</h2>
+				</div>
+				<div class="modal-body">
+					<div class="panel panel-primary">
+						<div class="panel-heading">
+							<h4 class="panel-title">文件类别</h4>
+						</div>
+						<div class="panel-body">
+							<div class="radio">
+								<label> <input type="radio" value="ris" name="format"
+									checked=""> RIS(可直接使用Endnote编辑器进行编辑) 
+								</label>
+							</div>
+							<div class="radio">
+								<label> <input type="radio" value="bib" name="format">
+										Bib(可直接使用Latex编辑器进行编辑) 
+								</label>
+							</div>
+							<div class="radio">
+								<label> <input type="radio" value="txt" name="format">
+										Txt 
+								</label>
+							</div>
+						</div>
+					</div>
+					<div class="panel panel-success">
+						<div class="panel-heading">
+							<h4 class="panel-title">引用内容</h4>
+						</div>
+						<div class="panel-body">
+							<div class="radio">
+								<label> <input type="radio" value="0" name="content"
+									checked=""> 引文——仅导出文章的Citation信息 
+								</label>
+							</div>
+							<div class="radio">
+								<label> <input type="radio" value="1" name="content">
+										引文和摘要——导出文章的Citation信息和文章摘要信息 
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary"
+						onclick="toExportCitation(this,'')" article_id="65cff1f6-1f11-40e8-bdcc-ee4beb8063b9"
+						data-dismiss="modal">导出</button>
+					<button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--导出引用  结束-->
+
+	<!--图示功能-->
+	<div id="imgShow">
+		<!--大图-->
+		<div id="originalImgs-wrapper">
+			<div class="originalImgs-wrapper">
+				<img id="originalImgs" src="" alt="" />
+			</div>
+			<!--图题-->
+			<div id="imgTitle" title="鼠标滚动">
+				<div>
+					<p class="titleCn"></p>
+					<p class="titleEn"></p>
+				</div>
+			</div>
+			<!--页码-->
+			<p id="imgsPageNum">
+				<span id="nowImgIndex" class="underHigh"></span>/<span
+					id="allImgNum"></span>
+			</p>
+			<!--下载-->
+			<div id="downloadImgs">
+				<img src="//xnjdxb.swjtu.edu.cn/style/web/images/public/download.png" />下载:&nbsp;
+				<a id="originalImgDownload" class="underHigh"
+					href="javascript:void(0);">全尺寸图片</a> <a id="originalPPTDownload"
+					class="underHigh" href="javascript:void(0);"
+					style="border-left: 1px solid #ccc;
+	    padding-left: 5px;">幻灯片</a>
+			</div>
+		</div>
+		<!--小图-->
+		<div id="miniImgs-wrapper">
+			<div id="imgPrev">
+				<a href="javascript:void(0);"><span
+					class="imgShowIcon imgShowIcon-prev"></span> </a>
+			</div>
+			<div id="miniImgs">
+				<ul>
+
+
+				</ul>
+			</div>
+			<div id="imgNext">
+				<a href="javascript:void(0);"><span
+					class="imgShowIcon imgShowIcon-next"></span> </a>
+			</div>
+		</div>
+		<!--返回-->
+		<div id="imgBack">
+			<a href="javascript:void(0);"> 返回文章 <span class="triangle"></span>
+			</a>
+		</div>
+	</div>
+
+	<!--分享-->
+	<ul class="shareBox">
+		<li class="shareBox-text"><span>分享</span>
+			<i class="triangle"></i>
+			<i class="triangle2"></i>
+		</li>
+		<li><a href="javascript:void(0);" onclick="shareTools('qzone');" title="分享到qq空间">
+			<span class="articleFont icon-qqkongjian"></span>
+		</a>
+		</li>
+
+		<li><a href="javascript:void(0);" onclick="shareTools('sina');" title="分享到新浪微博">
+			<span class="articleFont icon-weibo"></span></a>
+		</li>
+
+		<li><a class="Wechat" href="javascript:void(0);" title="分享到朋友圈">
+			<span class="articleFont icon-weixin"></span></a>
+		</li>
+
+		<!-- <li><a href="javascript:void(0);" title="分享到人人网" onclick="shareTools('renren');">
+			<span class="articleFont icon-renren"></span></a>
+		</li> -->
+		<div class="WeChat-box">
+			<div></div>
+			<p>用微信扫码二维码</p>
+			<p>分享至好友和朋友圈</p>
+		</div>
+	</ul>
+	
+	<!-- 右侧缩略图表 -->
+	<div class="show-table">
+		<div class="new-back">
+			<a href="javascript:;">返回<span class="triangle"></span></a>
+		</div>
+	    <div class="picbox">
+	        <ul class="piclist">
+	            
+	        </ul>
+	        <div id="big_play_prev" class="home-picprev thePrev"></div>
+	        <div id="big_play_next" class="home-picnext theNext"></div>
+			
+	    </div>
+	    <div class="picsmallbox">
+			<a href="javascript:;" id="play_prev" class="play_prev">
+				<span class="imgShowIcon imgShowIcon-prev"></span>
+			</a>
+	        <div class="picboxpic">
+	            <ul id="picsmall" class="picsmall clear">
+	                
+	            </ul>
+	        </div>
+	        <a href="javascript:;" id="play_next" class="play_next">
+				<span class="imgShowIcon imgShowIcon-next"></span>
+			</a>
+	    </div>
+	</div>
+	
+	
+	
+	<!--底部  开始-->
+	 <div id="common-bottom">
+	 	
+<input type="hidden" id="language" value="cn">
+<input type="hidden" id="fileurls" value="/fileXNJTDXXB/">
+<input type="hidden" id="isShowImg" value="">
+<input type="hidden" value="西南交通大学学报" id="journalTitleCn" />
+<input type="hidden" value="Journal of Southwest Jiaotong University" id="journalTitleEn" />
+<input type="hidden" value="xnjtdxxb" id="journalAbbr" />
+<div class="bottom-fixed"></div>
+
+<div class="footer">
+   <div class="bottom top">
+		<p>Copyright &copy; 2009 西南交通大学学报</p>
+		<p><span>地址：四川省成都市郫都区犀安路999号西南交通大学犀浦校区《西南交通大学学报》编辑部</span></p>
+		<p><span class="span1">电话：028-66367562</span><span>传真：028-66366552</span><span class="span2">Email：<a href="mailto:xbz@home.swjtu.edu.cn">xbz@home.swjtu.edu.cn</a></span></p>
+	</div>
+    <div class="">
+        <p class="Supported">本系统由
+            <a target="_blank" href="http://www.rhhz.net/">北京仁和汇智信息技术有限公司</a>
+            开发&emsp;<span class="btmb-span">技术支持：
+            <a href="mailto:info@rhhz.net">info@rhhz.net</a>
+                        </span>
+        </p>
+    </div>
+</div>
+
+<script src="//plugin.sowise.cn/sowise-plugin.js" custom-options="{'citedby':false,'suggest':false,'ipRecord':true,'journalId':195}"></script>
+
+
+
+
+
+</div>
+	<!--底部  结束-->
+</body>
+</html>

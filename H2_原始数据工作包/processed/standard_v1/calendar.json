@@ -1,0 +1,279 @@
+{
+  "days": [
+    {
+      "date": "2019-01-01",
+      "weekday": 2,
+      "day_type": "holiday",
+      "holiday_name": "元旦",
+      "in_count": 1270345,
+      "out_count": 1267774,
+      "total_flow": 2538119,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-02",
+      "weekday": 3,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1187475,
+      "out_count": 1187617,
+      "total_flow": 2375092,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-03",
+      "weekday": 4,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1146047,
+      "out_count": 1146243,
+      "total_flow": 2292290,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-04",
+      "weekday": 5,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1211220,
+      "out_count": 1211524,
+      "total_flow": 2422744,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-05",
+      "weekday": 6,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 1006470,
+      "out_count": 1010168,
+      "total_flow": 2016638,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-06",
+      "weekday": 7,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 973581,
+      "out_count": 973883,
+      "total_flow": 1947464,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-07",
+      "weekday": 1,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1127930,
+      "out_count": 1128607,
+      "total_flow": 2256537,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-08",
+      "weekday": 2,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1151639,
+      "out_count": 1152186,
+      "total_flow": 2303825,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-09",
+      "weekday": 3,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1139577,
+      "out_count": 1140620,
+      "total_flow": 2280197,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-10",
+      "weekday": 4,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1157542,
+      "out_count": 1158946,
+      "total_flow": 2316488,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-11",
+      "weekday": 5,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1249646,
+      "out_count": 1251011,
+      "total_flow": 2500657,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-12",
+      "weekday": 6,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 1083480,
+      "out_count": 1083960,
+      "total_flow": 2167440,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-13",
+      "weekday": 7,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 1030918,
+      "out_count": 1031735,
+      "total_flow": 2062653,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-14",
+      "weekday": 1,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1197682,
+      "out_count": 1198631,
+      "total_flow": 2396313,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-15",
+      "weekday": 2,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1153049,
+      "out_count": 1152131,
+      "total_flow": 2305180,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-16",
+      "weekday": 3,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1207660,
+      "out_count": 1208458,
+      "total_flow": 2416118,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-17",
+      "weekday": 4,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1236492,
+      "out_count": 1236972,
+      "total_flow": 2473464,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-18",
+      "weekday": 5,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1331332,
+      "out_count": 1331934,
+      "total_flow": 2663266,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-19",
+      "weekday": 6,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 1104100,
+      "out_count": 1104044,
+      "total_flow": 2208144,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-20",
+      "weekday": 7,
+      "day_type": "weekend",
+      "holiday_name": null,
+      "in_count": 1056531,
+      "out_count": 1056173,
+      "total_flow": 2112704,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-21",
+      "weekday": 1,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1232592,
+      "out_count": 1232251,
+      "total_flow": 2464843,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-22",
+      "weekday": 2,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1237603,
+      "out_count": 1237254,
+      "total_flow": 2474857,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-23",
+      "weekday": 3,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1261317,
+      "out_count": 1260999,
+      "total_flow": 2522316,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-24",
+      "weekday": 4,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1258525,
+      "out_count": 1257394,
+      "total_flow": 2515919,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    },
+    {
+      "date": "2019-01-25",
+      "weekday": 5,
+      "day_type": "weekday",
+      "holiday_name": null,
+      "in_count": 1288160,
+      "out_count": 1286096,
+      "total_flow": 2574256,
+      "missing_rows": 0,
+      "totals_scope": "complete_export_window"
+    }
+  ]
+}

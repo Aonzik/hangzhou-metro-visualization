@@ -1,0 +1,37 @@
+[
+  {
+    "file": "stations.csv",
+    "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/杭州地铁.csv",
+    "status": 200,
+    "bytes": 2673
+  },
+  {
+    "file": "station_poi.csv",
+    "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/station_poi_data.csv",
+    "status": 200,
+    "bytes": 4197
+  },
+  {
+    "file": "poi.csv",
+    "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/poi数据.csv",
+    "status": 200,
+    "bytes": 6285
+  },
+  {
+    "file": "libcity_hzmetro.py.txt",
+    "url": "https://raw.githubusercontent.com/LibCity/Bigscity-LibCity-Datasets/master/hzmetro.py",
+    "status": 200,
+    "bytes": 5693
+  },
+  {
+    "file": "paper.html",
+    "url": "https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133",
+    "status": 200,
+    "bytes": 100191
+  },
+  {
+    "file": "paper.pdf",
+    "url": "https://www.researchgate.net/profile/Jinqu-Chen/publication/343962418_Repair_Strategies_for_Failure_of_Urban_Rail_Transit_Stations/links/5f4a0e7f299bf13c504f2960/Repair-Strategies-for-Failure-of-Urban-Rail-Transit-Stations.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

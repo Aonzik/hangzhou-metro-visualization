@@ -1,0 +1,72 @@
+{
+  "checked_on": "2026-12-01",
+  "sources": [
+    {
+      "file": "stations.csv",
+      "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/杭州地铁.csv",
+      "status": 200,
+      "bytes": 2673,
+      "sha256": "cd10f049132099e89a34e5536174dbd82e344da8203b35d2a7abbaf3fae71e22"
+    },
+    {
+      "file": "station_poi.csv",
+      "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/station_poi_data.csv",
+      "status": 200,
+      "bytes": 4197,
+      "sha256": "5d6ccacee0e15579100844c9ed005e6e97e5282d5bbf3d715e1012468e310fdd"
+    },
+    {
+      "file": "poi.csv",
+      "url": "https://raw.githubusercontent.com/aeternae/TianChi_Metro_Predict/master/station_poi/poi数据.csv",
+      "status": 200,
+      "bytes": 6285,
+      "sha256": "0850d39813401240f66b43700228961d03fc94ae58a896ac94620e486a8426df"
+    },
+    {
+      "file": "libcity_hzmetro.py.txt",
+      "url": "https://raw.githubusercontent.com/LibCity/Bigscity-LibCity-Datasets/master/hzmetro.py",
+      "status": 200,
+      "bytes": 5693,
+      "sha256": "72b61ccb787177ae9246d46bd110c941e0297778243f5b34a7fbcf160f2aec61"
+    },
+    {
+      "file": "paper.html",
+      "url": "https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20191133",
+      "status": 200,
+      "bytes": 100191,
+      "sha256": "c9079a68acd78462cbe0f099f290df64a5cfd46d1b2dee7c522868af363194a3"
+    },
+    {
+      "file": "paper.pdf",
+      "url": "https://www.researchgate.net/profile/Jinqu-Chen/publication/343962418_Repair_Strategies_for_Failure_of_Urban_Rail_Transit_Stations/links/5f4a0e7f299bf13c504f2960/Repair-Strategies-for-Failure-of-Urban-Rail-Transit-Stations.pdf",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "amap_hangzhou.json",
+      "url": "https://map.amap.com/service/subway?srhdata=3301_drw_hangzhou.json",
+      "status": 200,
+      "bytes": 233058,
+      "sha256": "6d8611e1621c4dfcc407b844b70595e4a988e417617b18f29926e572358a2449"
+    },
+    {
+      "file": "paper_network.jpg",
+      "url": "https://xnjdxb.swjtu.edu.cn/fileXNJTDXXB/journal/article/xnjtdxxb/2020/4/20191133yinyong-2.jpg",
+      "status": 200,
+      "bytes": 861797,
+      "sha256": "79c5244183b63ae52f99dffdda2f663e28c29557af7218893df3990cf524ed11"
+    },
+    {
+      "file": "raw_archive_metadata.json",
+      "url": "https://zenodo.org/api/records/3145404",
+      "status": 200,
+      "bytes": 3825,
+      "sha256": "3c717902c1f3d9ee86a448769642683d059e46920ad1bd6290a17ae94e1f6f35"
+    }
+  ],
+  "not_obtained": [
+    {
+      "url": "https://zenodo.org/records/3145404/files/Hangzhou-mobility-data-set.zip?download=1",
+      "result": "HTTP 403 on ranged request; no raw transaction archive downloaded"
+    }
+  ]
+}

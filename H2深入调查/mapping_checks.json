@@ -1,0 +1,112 @@
+{
+  "candidate_nodes": 80,
+  "unique_historical_names": 79,
+  "matched_current_coordinates": 80,
+  "unmatched": [],
+  "graph_nonzero": 248,
+  "graph_self_loops": 80,
+  "graph_undirected_nonself_edges": 84,
+  "collapsed_actual_edges": 80,
+  "collapsed_expected_edges": 80,
+  "unexpected_collapsed_edges": [],
+  "missing_collapsed_edges": [],
+  "old_coordinate_duplicates": [
+    [
+      "新塘站",
+      "新风站",
+      "文新站",
+      "南苑站"
+    ],
+    [
+      "武林门站",
+      "武林广场站"
+    ]
+  ],
+  "old_vs_amap_over_1km": [
+    {
+      "name": "中医药大学站",
+      "difference_km": 26.76
+    },
+    {
+      "name": "新塘站",
+      "difference_km": 5.03
+    },
+    {
+      "name": "新风站",
+      "difference_km": 5.3
+    },
+    {
+      "name": "西兴站",
+      "difference_km": 1.02
+    },
+    {
+      "name": "文泽路站",
+      "difference_km": 1.21
+    },
+    {
+      "name": "文新站",
+      "difference_km": 5.72
+    },
+    {
+      "name": "三墩站",
+      "difference_km": 1.06
+    },
+    {
+      "name": "乔司站",
+      "difference_km": 3.64
+    },
+    {
+      "name": "钱江世纪城站",
+      "difference_km": 1.02
+    },
+    {
+      "name": "钱江路站",
+      "difference_km": 9.61
+    },
+    {
+      "name": "钱江路站",
+      "difference_km": 9.61
+    },
+    {
+      "name": "浦沿站",
+      "difference_km": 2.42
+    },
+    {
+      "name": "潘水站",
+      "difference_km": 2.9
+    },
+    {
+      "name": "南苑站",
+      "difference_km": 19.52
+    },
+    {
+      "name": "临平站",
+      "difference_km": 1.73
+    },
+    {
+      "name": "良渚站",
+      "difference_km": 2.24
+    },
+    {
+      "name": "客运中心站",
+      "difference_km": 11.37
+    },
+    {
+      "name": "九和路站",
+      "difference_km": 6.15
+    },
+    {
+      "name": "建设一路站",
+      "difference_km": 2.37
+    },
+    {
+      "name": "杭发厂站",
+      "difference_km": 10.52
+    },
+    {
+      "name": "丰潭路站",
+      "difference_km": 2.33
+    }
+  ],
+  "limits": "Candidate ID formula assumes original station 54 removed and order preserved; no raw transaction aggregation comparison completed. Coordinate alignment is current source, not historical entrance survey."
+}

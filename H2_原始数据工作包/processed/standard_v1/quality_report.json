@@ -1,0 +1,210 @@
+{
+  "source_tier": "pvcgn_processed_fallback",
+  "rows": 146000,
+  "nan_count": 0,
+  "missing_rows": 0,
+  "zero_total_rows": 1092,
+  "zero_in_count_rows": 2841,
+  "zero_out_count_rows": 3528,
+  "coverage_counts": {
+    "observed": 144908,
+    "off_hours_zero": 1092
+  },
+  "hiam_cross_validation": {
+    "shift_definition": "compare HIAM(t) with PVCGN(t + reference_shift_minutes)",
+    "series": {
+      "OD": {
+        "common_times": 1700,
+        "overlap_conflicts": 0,
+        "scenarios": [
+          {
+            "reference_shift_minutes": -15,
+            "pvcgn_channel": 0,
+            "compared_values": 136000,
+            "different_values": 135280,
+            "max_abs_error": 3564.0,
+            "mean_abs_error": 118.22663235294118,
+            "correlation": 0.6367207351754323
+          },
+          {
+            "reference_shift_minutes": -15,
+            "pvcgn_channel": 1,
+            "compared_values": 136000,
+            "different_values": 89262,
+            "max_abs_error": 943.0,
+            "mean_abs_error": 1.895125,
+            "correlation": 0.9998546562192834
+          },
+          {
+            "reference_shift_minutes": 0,
+            "pvcgn_channel": 0,
+            "compared_values": 136000,
+            "different_values": 135215,
+            "max_abs_error": 3694.0,
+            "mean_abs_error": 115.23142647058823,
+            "correlation": 0.6444212198513634
+          },
+          {
+            "reference_shift_minutes": 0,
+            "pvcgn_channel": 1,
+            "compared_values": 136000,
+            "different_values": 133355,
+            "max_abs_error": 1556.0,
+            "mean_abs_error": 37.8965,
+            "correlation": 0.9606334154871554
+          },
+          {
+            "reference_shift_minutes": 15,
+            "pvcgn_channel": 0,
+            "compared_values": 136000,
+            "different_values": 135165,
+            "max_abs_error": 3647.0,
+            "mean_abs_error": 115.61964705882353,
+            "correlation": 0.6327558346141501
+          },
+          {
+            "reference_shift_minutes": 15,
+            "pvcgn_channel": 1,
+            "compared_values": 136000,
+            "different_values": 133824,
+            "max_abs_error": 1833.0,
+            "mean_abs_error": 55.97213235294117,
+            "correlation": 0.9120033757370831
+          }
+        ],
+        "best_by_correlation": {
+          "reference_shift_minutes": -15,
+          "pvcgn_channel": 1,
+          "compared_values": 136000,
+          "different_values": 89262,
+          "max_abs_error": 943.0,
+          "mean_abs_error": 1.895125,
+          "correlation": 0.9998546562192834
+        },
+        "direction_passed": true
+      },
+      "DO": {
+        "common_times": 1775,
+        "overlap_conflicts": 0,
+        "scenarios": [
+          {
+            "reference_shift_minutes": -15,
+            "pvcgn_channel": 0,
+            "compared_values": 142000,
+            "different_values": 92248,
+            "max_abs_error": 61.0,
+            "mean_abs_error": 1.6975281690140844,
+            "correlation": 0.999968301042633
+          },
+          {
+            "reference_shift_minutes": -15,
+            "pvcgn_channel": 1,
+            "compared_values": 142000,
+            "different_values": 140377,
+            "max_abs_error": 3617.0,
+            "mean_abs_error": 114.18189436619718,
+            "correlation": 0.6451373388198394
+          },
+          {
+            "reference_shift_minutes": 0,
+            "pvcgn_channel": 0,
+            "compared_values": 142000,
+            "different_values": 138350,
+            "max_abs_error": 1887.0,
+            "mean_abs_error": 40.11790845070423,
+            "correlation": 0.954513249296725
+          },
+          {
+            "reference_shift_minutes": 0,
+            "pvcgn_channel": 1,
+            "compared_values": 142000,
+            "different_values": 141247,
+            "max_abs_error": 3565.0,
+            "mean_abs_error": 119.95790140845071,
+            "correlation": 0.6244081888703085
+          },
+          {
+            "reference_shift_minutes": 15,
+            "pvcgn_channel": 0,
+            "compared_values": 142000,
+            "different_values": 139999,
+            "max_abs_error": 2509.0,
+            "mean_abs_error": 56.27017605633803,
+            "correlation": 0.89670212451057
+          },
+          {
+            "reference_shift_minutes": 15,
+            "pvcgn_channel": 1,
+            "compared_values": 142000,
+            "different_values": 141382,
+            "max_abs_error": 3401.0,
+            "mean_abs_error": 126.2696338028169,
+            "correlation": 0.5966917904142708
+          }
+        ],
+        "best_by_correlation": {
+          "reference_shift_minutes": -15,
+          "pvcgn_channel": 0,
+          "compared_values": 142000,
+          "different_values": 92248,
+          "max_abs_error": 61.0,
+          "mean_abs_error": 1.6975281690140844,
+          "correlation": 0.999968301042633
+        },
+        "direction_passed": true
+      }
+    },
+    "channel_direction_passed": true,
+    "limitation": "High shifted correlation is processed-data evidence, not raw time-boundary verification or exact equality."
+  },
+  "representative_peak_direction": {
+    "basis": "Weekdays excluding Jan 1; stored labels 07:00..08:45 and 17:00..18:45; plausibility check only",
+    "stations": [
+      {
+        "node_index": 0,
+        "name": "湘湖",
+        "expected": "AM in > out, PM out > in",
+        "morning": {
+          "in_count": 77807,
+          "out_count": 19734,
+          "observed_bins": 144
+        },
+        "evening": {
+          "in_count": 21283,
+          "out_count": 47511,
+          "observed_bins": 144
+        },
+        "passed": true
+      },
+      {
+        "node_index": 4,
+        "name": "江陵路",
+        "expected": "AM out > in, PM in > out",
+        "morning": {
+          "in_count": 89923,
+          "out_count": 247997,
+          "observed_bins": 144
+        },
+        "evening": {
+          "in_count": 204836,
+          "out_count": 92029,
+          "observed_bins": 144
+        },
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "peak_check_source_tier": "pvcgn_processed_fallback",
+  "channel_direction_passed": true,
+  "limitations": [
+    "PVCGN is processed fallback data, not original swipe events; HIAM is also processed.",
+    "PVCGN stored labels are provisionally treated as interval ends; start=end-15min. No raw verification of start/end semantics; no silent time shift applied.",
+    "The best HIAM alignment compares HIAM(t) to PVCGN(t-15min); high correlation does not mean exact equality.",
+    "Station IDs/names remain topology-supported candidates; node 10 and 51 are separate records for Fengqi Road, never summed.",
+    "Coordinates are GCJ-02 from the supplied current Amap snapshot, not a 2019 entrance survey.",
+    "off_hours_zero is an inferred early/late-window zero (start before 06:00 or at/after 23:00), not verified station operating hours.",
+    "Only 73 stored labels per day (05:30..23:30) are exported; no overnight coverage is implied.",
+    "Calendar classes are holiday for Jan 1, otherwise Gregorian weekday/weekend; no inferred replacement workdays."
+  ]
+}

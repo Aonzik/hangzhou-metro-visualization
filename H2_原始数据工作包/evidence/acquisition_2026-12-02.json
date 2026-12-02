@@ -1,0 +1,57 @@
+{
+  "checked_on": "2026-12-02",
+  "purpose": "Prioritize original Tianchi transaction records; acquire original-ID graph independently.",
+  "transactions_obtained": false,
+  "attempts": [
+    {
+      "source": "Zenodo file API",
+      "url": "https://zenodo.org/api/records/3145404/files/Hangzhou-mobility-data-set.zip/content",
+      "method": "GET Range bytes=0-1023",
+      "result": "HTTP 403"
+    },
+    {
+      "source": "Zenodo file download",
+      "url": "https://zenodo.org/records/3145404/files/Hangzhou-mobility-data-set.zip?download=1",
+      "method": "GET Range bytes=0-1023",
+      "result": "HTTP 403"
+    },
+    {
+      "source": "Kaggle mirror",
+      "url": "https://www.kaggle.com/datasets/zjplab/hangzhou-metro-traffic-prediction",
+      "result": "Public page found; standard v1 file/list/download endpoints returned 404 in this environment. Does not prove browser download impossible."
+    },
+    {
+      "source": "Tianchi additional dataset",
+      "url": "https://tianchi.aliyun.com/dataset/21904",
+      "result": "Page title 地铁流量 located; actual files and login-dependent downloads not verified."
+    },
+    {
+      "source": "GitHub code search",
+      "queries": [
+        "filename:record_2019-01-07.csv",
+        "filename:record_2019-01-01.csv",
+        "filename:Metro_train.zip"
+      ],
+      "result": "No matching indexed files; not proof of absence."
+    }
+  ],
+  "obtained": [
+    {
+      "file": "raw/Metro_roadMap.csv",
+      "url": "https://raw.githubusercontent.com/laihuiyuan/tianchi-metro-ai/ba64dde396fede7222810448a87decc3e1e6c0a0/data/Metro_roadMap.csv",
+      "method": "GitHub connector fetch, UTF-8 text preserved with final LF",
+      "kind": "Community copy of original-ID adjacency matrix"
+    },
+    {
+      "file": "raw/Metro_roadMap_crosscheck.csv",
+      "url": "https://raw.githubusercontent.com/xinychen/integers/63e7bd90caa56d38a82d8509480acd7e41e83cad/Hangzhou-metro/Metro_roadMap.csv",
+      "method": "GitHub connector fetch, UTF-8 text preserved with final LF",
+      "kind": "Second community copy"
+    }
+  ],
+  "limits": [
+    "No original event records acquired.",
+    "Two roadmaps agree but may share an upstream copy.",
+    "Hashes describe locally saved UTF-8 files; not independent official archive checksums."
+  ]
+}
