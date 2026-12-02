@@ -64,3 +64,9 @@ python -m unittest discover -s "BD&V/H2/H2_原始数据工作包/scripts" -p "te
 - `useMapCamera.ts` 统一管理 520ms 相机转场，`camera.ts` 在投影坐标内插值，远距离高缩放飞行最多回落 0.65 级。首次挂载等待容器测量后从全域视角飞入；聚焦主城、全域及索引/相似/象限/分闸定位共用该控制器。拖拽、滚轮和加减按钮立即取消转场；动效关闭或系统减弱时直接落位，卸载取消动画。
 
 最终验收：`npx tsc --noEmit`、`npm run lint`、`npm run format:check`、`npm test`、`npm run build`、`npm run test:browser`。浏览器测试包含离线请求监测、120 帧播放性能（均值 <24ms、p95 <35ms）、多断点无溢出、颜色与真实滚动/坐标断言。`test-results/results.json` 保存报告与帧时序附件；`desktop-1440.png`、`atlas-light.png`、`atlas-dark.png`、`atlas-mobile.png`、`heatmap-locate.png`、`tide-detail.png` 保存验证截图。
+
+离线地理标注：`geography.ts` 将真实 WGS-84 要素投影、可见河段裁切与候选位置计算分离，地图仅在相机或尺寸变化时重算候选；播放时使用真实气泡半径进行轻量包围盒筛选并就地更新 SVG。优先级为站点/站名与 HUD 障碍 → 四大水系 → 行政区 → 行政街道（z≥11.8）→ 干道（z≥12.6）。同一名称只放一次，无空位时隐藏，深色使用柔和光晕；街道/道路要素不参与底图多边形绘制。
+
+当前矢量包包含 13 区县、17 个水系几何、21 个行政街道、23 条规范名称干道。`label_provenance` 保存本地真实 OSM 缓存 SHA-256 与缺项：缓存未覆盖金沙大道，不虚构坐标。区划及湖泊锚点由 BBOX 内真实多边形内点计算，河道和干道沿真实可见线段定位。
+
+从工作区根目录可使用 `python -B "BD&V/H2/H2_原始数据工作包/scripts/fetch_offline_basemap.py" --osm-cache <真实Overpass缓存路径>` 重建地理包；既有瓦片和基础区划/湖泊完整时无需网络。未提供缓存时依次尝试法国镜像与其他 Overpass 镜像。`--verify-only` 复核 1,192 张瓦片与地理包，Python 回归使用 `python -B -m unittest discover -s "BD&V/H2/H2_原始数据工作包/scripts" -p "test_*.py"`。新增截图 `test-results/map-city-labels.png`、`test-results/vector-overview.png` 展示主城分级地名和矢量全景。
