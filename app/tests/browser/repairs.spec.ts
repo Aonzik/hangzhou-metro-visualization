@@ -23,6 +23,7 @@ test('map controls change the actual viewport; dragging never selects labels', a
   await page.getByRole('button', { name: '缩小', exact: true }).click();
   expect(distance(await coordinates())).toBeCloseTo(distance(initial), 4);
   await page.getByRole('button', { name: '聚焦主城', exact: true }).click();
+  await expect(page.getByTestId('map')).toHaveAttribute('data-animating', 'false');
   await expect(map).toHaveAttribute('data-zoom', '13');
   expect(Number(await map.getAttribute('data-center-x'))).toBeCloseTo(
     ((120.175 + 180) / 360) * 256,
@@ -53,6 +54,7 @@ test('map controls change the actual viewport; dragging never selects labels', a
       .evaluate((n) => getComputedStyle(n).userSelect),
   ).toBe('none');
   await page.getByRole('button', { name: '全域', exact: true }).click();
+  await expect(page.getByTestId('map')).toHaveAttribute('data-animating', 'false');
   expect(await coordinates()).toEqual(initial);
   await page.getByRole('button', { name: '切换深浅色' }).click();
   const halo = await page
@@ -130,6 +132,7 @@ test('river centrelines never fill land and both lakes remain closed water areas
     .first()
     .evaluate((n) => parseFloat(getComputedStyle(n).strokeWidth));
   await page.getByRole('button', { name: '聚焦主城', exact: true }).click();
+  await expect(page.getByTestId('map')).toHaveAttribute('data-animating', 'false');
   expect(
     await page
       .locator('.river')
@@ -190,6 +193,7 @@ test('peak windows aggregate data, spread bubbles, color quadrants and show stat
   expect(overviewMax).toBeGreaterThanOrEqual(17.5);
   expect(overviewMax).toBeLessThan(19.5);
   await page.getByRole('button', { name: '聚焦主城', exact: true }).click();
+  await expect(page.getByTestId('map')).toHaveAttribute('data-animating', 'false');
   const cityRadii = await page
     .locator('.flow-dot')
     .evaluateAll((nodes) => nodes.map((n) => +n.getAttribute('r')!));

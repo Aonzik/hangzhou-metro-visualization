@@ -1,4 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function tilesPainted(page: Page) {
+  await page
+    .getByTestId('tiles')
+    .locator('image')
+    .evaluateAll(async (nodes) => {
+      await Promise.all(
+        nodes.map(async (node) => {
+          const image = new Image();
+          image.src = node.getAttribute('href')!;
+          await image.decode();
+        }),
+      );
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+    });
+}
 
 test('offline atlas: map, curves, playback, themes and alternate views', async ({
   page,
@@ -26,6 +44,7 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
   await expect(page.getByTestId('tiles').locator('image').first()).toBeVisible();
   await expect(page.getByTestId('net-fill')).toBeVisible();
   await page.waitForTimeout(750); // Capture completed curve strokes.
+  await tilesPainted(page);
   await page.screenshot({ path: 'test-results/atlas-light.png', fullPage: true });
 
   // Fonts remain screen-sized and labels never collide through all tile levels.
@@ -54,6 +73,7 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
     await page.getByRole('button', { name: '放大', exact: true }).click();
   }
   await page.getByRole('button', { name: '全域', exact: true }).click();
+  await expect(page.getByTestId('map')).toHaveAttribute('data-animating', 'false');
   const bounds = await page.getByTestId('map').boundingBox();
   if (!bounds) throw new Error('Map bounds missing');
   await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
@@ -70,6 +90,7 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
   await page.getByRole('button', { name: '切换深浅色' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByTestId('tiles').locator('image').first()).toHaveAttribute('href', /dark/);
+  await tilesPainted(page);
   await page.screenshot({ path: 'test-results/atlas-dark.png', fullPage: true });
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
