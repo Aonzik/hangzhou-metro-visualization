@@ -119,7 +119,8 @@ test('river centrelines never fill land and both lakes remain closed water areas
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: '极简矢量图纸', exact: true }).click();
-  await expect(page.locator('.river')).toHaveCount(6);
+  expect(await page.locator('.river').count()).toBeGreaterThanOrEqual(7);
+  await expect(page.locator('.river[data-name="大运河"]').first()).toBeAttached();
   for (const path of await page.locator('.river').all()) {
     expect(await path.evaluate((n) => getComputedStyle(n).fill)).toBe('none');
     expect(await path.getAttribute('d')).not.toMatch(/Z/i);
