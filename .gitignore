@@ -1,0 +1,44 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Vite / Playwright
+node_modules/
+dist/
+dist-ssr/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.cache/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Large External Benchmark Datasets (>100 MB exceeds GitHub file size limits)
+H2_原始数据工作包/hangzhou/
+*.pkl
+*.zip
