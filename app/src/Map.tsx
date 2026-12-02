@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { interpolateRgb } from 'd3';
+import { useMapCamera } from './useMapCamera';
 import { bubbleRadius, maxBubbleRadius, peakTotals, spatialLabels } from './spatial';
 import { bias, clamp, format, gcj02ToWgs84, mercator, monotone, placeLabels } from './math';
 import type { Clock, Dataset, Geometry, Slice, SpatialMode } from './types';
@@ -35,8 +36,12 @@ export function Map({
   const host = useRef<HTMLDivElement>(null),
     svg = useRef<SVGSVGElement>(null),
     drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null);
-  const [size, setSize] = useState({ w: 700, h: 600 }),
-    [view, setView] = useState({ cx: CENTER[0], cy: CENTER[1], z: 11.2 });
+  const [size, setSize] = useState({ w: 700, h: 600 });
+  const { view, current, ready, animating, initialize, moveTo, manual, interrupt } = useMapCamera(
+    { cx: CENTER[0], cy: CENTER[1], z: 11.2 },
+    motion,
+  );
+  const lastFocus = useRef(0);
   const [mode, setMode] = useState('street'),
     [opacity, setOpacity] = useState(0.65),
     [tip, setTip] = useState<number | null>(null);
@@ -129,24 +134,20 @@ export function Map({
   }
   useEffect(() => {
     const el = host.current!;
-    let initial = true;
     const observer = new ResizeObserver(([e]) => {
       const { width: w, height: h } = e.contentRect;
       setSize({ w, h });
-      if (initial && w > 0 && h > 0) {
-        initial = false;
-        setView(fitView(w, h));
-      }
+      if (w > 0 && h > 0) initialize(fitView(w, h));
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [extent]);
+  }, [extent, initialize]);
   useEffect(() => {
-    if (focus > 0) {
-      const p = positions[selected];
-      setView((v) => ({ ...v, cx: p[0], cy: p[1], z: Math.max(v.z, 13) }));
-    }
-  }, [focus, selected, positions]);
+    if (!ready || focus === 0 || lastFocus.current === focus) return;
+    lastFocus.current = focus;
+    const [cx, cy] = positions[selected];
+    moveTo({ cx, cy, z: Math.max(current.current.z, 13) });
+  }, [ready, focus, selected, positions, moveTo, current]);
   useEffect(() => {
     const el = host.current!;
     const wheel = (e: WheelEvent) => {
@@ -154,7 +155,7 @@ export function Map({
       const r = el.getBoundingClientRect();
       const ox = e.clientX - r.left - r.width / 2,
         oy = e.clientY - r.top - r.height / 2;
-      setView((v) => {
+      manual((v) => {
         const nz = clamp(v.z - e.deltaY * 0.002, 10, 14);
         return {
           z: nz,
@@ -165,7 +166,7 @@ export function Map({
     };
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
-  }, []);
+  }, [manual]);
   useEffect(() => {
     const circles = svg.current!.querySelectorAll<SVGCircleElement>('.flow-dot');
     // Resolve theme variables once. Avoid parsing 80 CSS color-mix expressions every frame.
@@ -262,13 +263,22 @@ export function Map({
         ref={host}
         data-testid="map"
         data-zoom={view.z}
+        data-ready={ready}
+        data-animating={animating}
         data-center-x={view.cx}
         data-center-y={view.cy}
         data-spatial-mode={spatialMode}
         onPointerDown={(e) => {
           if (e.button !== 0) return;
           e.preventDefault();
-          drag.current = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false };
+          interrupt();
+          drag.current = {
+            x: e.clientX,
+            y: e.clientY,
+            cx: current.current.cx,
+            cy: current.current.cy,
+            moved: false,
+          };
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
@@ -278,7 +288,7 @@ export function Map({
             dy = e.clientY - d.y;
           if (Math.hypot(dx, dy) > 3) d.moved = true;
           if (d.moved)
-            setView((v) => ({ ...v, cx: d.cx - dx / 2 ** v.z, cy: d.cy - dy / 2 ** v.z }));
+            manual((v) => ({ ...v, cx: d.cx - dx / 2 ** v.z, cy: d.cy - dy / 2 ** v.z }));
         }}
         onPointerUp={(e) => {
           if (e.currentTarget.hasPointerCapture(e.pointerId))
@@ -416,25 +426,25 @@ export function Map({
         >
           <button
             aria-label="放大"
-            onClick={() => setView((v) => ({ ...v, z: clamp(v.z + 0.5, 10, 14) }))}
+            onClick={() => manual((v) => ({ ...v, z: clamp(v.z + 0.5, 10, 14) }))}
           >
             ＋
           </button>
           <button
             aria-label="缩小"
-            onClick={() => setView((v) => ({ ...v, z: clamp(v.z - 0.5, 10, 14) }))}
+            onClick={() => manual((v) => ({ ...v, z: clamp(v.z - 0.5, 10, 14) }))}
           >
             −
           </button>
           <button
             onClick={() => {
               const [cx, cy] = mercator(120.175, 30.258);
-              setView({ cx, cy, z: 13 });
+              moveTo({ cx, cy, z: 13 });
             }}
           >
             聚焦主城
           </button>
-          <button onClick={() => setView(fitView(size.w, size.h))}>全域</button>
+          <button onClick={() => moveTo(fitView(size.w, size.h))}>全域</button>
           <span>z {view.z.toFixed(1)}</span>
         </div>
         {tip !== null && (

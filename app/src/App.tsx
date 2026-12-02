@@ -184,6 +184,11 @@ export function App({ data }: { data: Dataset }) {
       setFocus((f) => f + 1);
     }
   };
+  const openStation = (id: number) => {
+    setSelected(id);
+    setFocus((f) => f + 1);
+    setView('空间工作台');
+  };
   const toggleCompare = (id: number) =>
     setCompare((c) => (c.includes(id) ? c.filter((n) => n !== id) : [...c.slice(-3), id]));
   return (
@@ -301,6 +306,9 @@ export function App({ data }: { data: Dataset }) {
                 data-node={s.node_index}
                 className={`station-row ${selected === s.node_index ? 'selected' : ''} ${similarOn && similar.some((v) => v.node === s.node_index) ? 'similar' : ''}`}
                 onClick={() => select(s.node_index, true)}
+                onDoubleClick={() => {
+                  if (view !== '空间工作台') openStation(s.node_index);
+                }}
               >
                 <span className="node-number">{String(s.node_index).padStart(2, '0')}</span>
                 <span className="station-name">
@@ -352,7 +360,7 @@ export function App({ data }: { data: Dataset }) {
                   <div className="fengqi">
                     <strong>凤起路 10 / 51 · 独立统计</strong>
                     <div>
-                      <button onClick={() => select(selected === 10 ? 51 : 10)}>
+                      <button onClick={() => select(selected === 10 ? 51 : 10, true)}>
                         切换分闸 #{selected === 10 ? 51 : 10}
                       </button>
                       <button
@@ -419,7 +427,7 @@ export function App({ data }: { data: Dataset }) {
                 {similarOn && (
                   <div className="similar-list">
                     {similar.map((s) => (
-                      <button key={s.node} onClick={() => select(s.node, true)}>
+                      <button key={s.node} data-node={s.node} onClick={() => select(s.node, true)}>
                         {data.stations[s.node].name_2019}
                         <span>r {format(s.value, 3)}</span>
                       </button>
@@ -432,30 +440,40 @@ export function App({ data }: { data: Dataset }) {
                 <h3>
                   早晚潮汐象限 <small>B_am × B_pm</small>
                 </h3>
-                <Quadrant
-                  analysis={analysis}
-                  stations={data.stations}
-                  selected={selected}
-                  onSelect={(n) => select(n)}
-                />
-                <div className="group-comparison" role="group" aria-label="分组快切">
-                  {(['holiday', 'weekday', 'weekend'] as Group[]).map((g) => {
-                    const st = data.analytics[g].stations[selected];
-                    return (
-                      <button
-                        key={g}
-                        aria-pressed={!date && group === g}
-                        title={`${groupNames[g]} · ${format(st.total)} 人次 · Δ ${format(st.delta, 2)}`}
-                        onClick={() => {
-                          setGroup(g);
-                          setDate('');
-                          setDaily(null);
-                        }}
-                      >
-                        <span>{groupNames[g]}</span>
-                      </button>
-                    );
-                  })}
+                <div className="quadrant-stage">
+                  <Quadrant
+                    analysis={analysis}
+                    stations={data.stations}
+                    selected={selected}
+                    onSelect={(n) => select(n, true)}
+                    showNotes={false}
+                  />
+                  <aside className="quadrant-sidebar">
+                    <div className="group-comparison" role="group" aria-label="分组快切">
+                      {(['holiday', 'weekday', 'weekend'] as Group[]).map((g) => {
+                        const st = data.analytics[g].stations[selected];
+                        return (
+                          <button
+                            key={g}
+                            aria-pressed={!date && group === g}
+                            title={`${groupNames[g]} · ${format(st.total)} 人次 · Δ ${format(st.delta, 2)}`}
+                            onClick={() => {
+                              setGroup(g);
+                              setDate('');
+                              setDaily(null);
+                            }}
+                          >
+                            <span>{groupNames[g]}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="micro">
+                      早高峰 07–09 时<br />
+                      晚高峰 17–19 时
+                    </p>
+                    <p className="micro">B = (进 − 出) / (进 + 出)，零值与缺测不入象限</p>
+                  </aside>
                 </div>
               </section>
             </aside>
@@ -464,6 +482,7 @@ export function App({ data }: { data: Dataset }) {
           <div className={`alternate-view ${view === '日历与数据透明' ? 'calendar-view' : ''}`}>
             {view === '80×73 热力图' ? (
               <Heatmap
+                onOpenStation={openStation}
                 slice={slice}
                 stations={data.stations}
                 clock={clock}
@@ -476,6 +495,7 @@ export function App({ data }: { data: Dataset }) {
               />
             ) : view === '早晚潮汐对比' ? (
               <Tide
+                onOpenStation={openStation}
                 locateToken={focus}
                 analysis={analysis}
                 stations={data.stations}

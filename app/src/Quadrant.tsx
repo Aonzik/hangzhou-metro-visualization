@@ -10,6 +10,8 @@ interface Props {
   selected: number;
   onSelect: (node: number) => void;
   large?: boolean;
+  showNotes?: boolean;
+  onOpenStation?: (node: number) => void;
   colorPeriod?: 'am' | 'pm';
   highlighted?: number | null;
   motion?: boolean;
@@ -22,6 +24,8 @@ export function Quadrant({
   selected,
   onSelect,
   large = false,
+  showNotes = true,
+  onOpenStation,
   colorPeriod = 'am',
   highlighted = null,
   motion = false,
@@ -110,6 +114,8 @@ export function Quadrant({
         ))}
         {analysis.stations
           .filter((s) => hasQuadrantPosition(s.am, s.pm))
+          // Keep the active station above overlapping neighbors so it remains clickable.
+          .sort((a, b) => Number(a.node === active) - Number(b.node === active))
           .map((s) => (
             <circle
               key={s.node}
@@ -127,6 +133,7 @@ export function Quadrant({
               tabIndex={0}
               aria-label={`象限 ${stations[s.node].name_2019} ${s.node}`}
               onClick={() => onSelect(s.node)}
+              onDoubleClick={() => onOpenStation?.(s.node)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -196,9 +203,11 @@ export function Quadrant({
           </g>
         )}
       </svg>
-      <p className="micro">
-        早高峰 07–09 时 / 晚高峰 17–19 时<br />B = (进 − 出) / (进 + 出)，零值与缺测不入象限
-      </p>
+      {showNotes && (
+        <p className="micro">
+          早高峰 07–09 时 / 晚高峰 17–19 时<br />B = (进 − 出) / (进 + 出)，零值与缺测不入象限
+        </p>
+      )}
       {large && !valid && (
         <p className="quadrant-unavailable" role="status">
           #{active} {stations[active].name_2019}：缺测或零流量，暂无可定位的早晚偏向。

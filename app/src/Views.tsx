@@ -12,6 +12,7 @@ interface HeatmapProps {
   stations: Station[];
   clock: Clock;
   onSelect: (node: number) => void;
+  onOpenStation: (node: number) => void;
   dark: boolean;
   selected: number;
   analysis: Analysis;
@@ -26,6 +27,7 @@ export function Heatmap({
   stations,
   clock,
   onSelect,
+  onOpenStation,
   dark,
   selected,
   analysis,
@@ -36,6 +38,7 @@ export function Heatmap({
     scroller = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(950),
     [tip, setTip] = useState('');
+  const lastClick = useRef<{ node: number; slot: number } | null>(null);
   const cellWidth = (width - 146) / 73;
   const stat = analysis.stations[selected];
   useEffect(() => {
@@ -117,6 +120,7 @@ export function Heatmap({
           </span>
           <span className="station-role">{stationRole(stat.am, stat.pm)}</span>
         </div>
+        <span className="view-hint">双击跳转工作台</span>
         <span className="heat-key">
           出站 <i className="gradient-key" /> 进站
         </span>
@@ -141,12 +145,26 @@ export function Heatmap({
             else setTip('');
           }}
           onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect(),
-              n = Math.floor((e.clientY - r.top - HEAT_TOP) / ROW_HEIGHT),
-              t = Math.floor((e.clientX - r.left - 130) / cellWidth);
-            if (n >= 0 && n < 80 && t >= 0 && t < 73) {
-              onSelect(n);
-              clock.set({ time: t, continuous: false });
+            const r = e.currentTarget.getBoundingClientRect();
+            const hit =
+              e.detail > 1 && lastClick.current
+                ? lastClick.current
+                : {
+                    node: Math.floor((e.clientY - r.top - HEAT_TOP) / ROW_HEIGHT),
+                    slot: Math.floor((e.clientX - r.left - 130) / cellWidth),
+                  };
+            lastClick.current = hit;
+            if (hit.node >= 0 && hit.node < 80) {
+              onSelect(hit.node);
+              if (hit.slot >= 0 && hit.slot < 73) clock.set({ time: hit.slot, continuous: false });
+            }
+          }}
+          onDoubleClick={() => {
+            // The first click may have scrolled the canvas; retain its station and time.
+            const hit = lastClick.current;
+            if (hit && hit.node >= 0 && hit.node < 80) {
+              if (hit.slot >= 0 && hit.slot < 73) clock.set({ time: hit.slot, continuous: false });
+              onOpenStation(hit.node);
             }
           }}
         />
@@ -161,15 +179,25 @@ interface TideProps {
   stations: Station[];
   selected: number;
   onSelect: (node: number) => void;
+  onOpenStation: (node: number) => void;
   motion: boolean;
   locateToken: number;
 }
-export function Tide({ analysis, stations, selected, onSelect, motion, locateToken }: TideProps) {
+export function Tide({
+  analysis,
+  stations,
+  selected,
+  onSelect,
+  onOpenStation,
+  motion,
+  locateToken,
+}: TideProps) {
   const [period, setPeriod] = useState<'am' | 'pm'>('am');
   const [hovered, setHovered] = useState<number | null>(null),
     [focused, setFocused] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null),
     list = useRef<HTMLDivElement>(null);
+  const keepPointerTarget = useRef(false);
   const active = hovered ?? focused ?? selected,
     stat = analysis.stations[active];
   const ranked = [...analysis.stations].sort(
@@ -196,6 +224,11 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
     const el = list.current!,
       row = el.querySelector<HTMLElement>(`[data-node="${selected}"]`);
     setHovered(null);
+    // Clicking an already visible row must not move it between native double-click events.
+    if (keepPointerTarget.current) {
+      keepPointerTarget.current = false;
+      return;
+    }
     if (row)
       el.scrollTo({
         top: centeredScrollOffset(
@@ -210,7 +243,7 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
   return (
     <section className="full-view tide-view" aria-label="早晚潮汐对比">
       <div className="view-toolbar tide-toolbar">
-        <span className="micro">悬停或聚焦榜单定位站点 · 点击选中</span>
+        <span className="micro">悬停定位 · 单击选中 · 双击跳转工作台</span>
         <div className="segmented">
           <button aria-pressed={period === 'am'} onClick={() => setPeriod('am')}>
             早潮 07–09
@@ -231,6 +264,7 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
             stations={stations}
             selected={selected}
             onSelect={onSelect}
+            onOpenStation={onOpenStation}
             large
             colorPeriod={period}
             highlighted={hovered ?? focused}
@@ -262,7 +296,11 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
                 onPointerLeave={() => setHovered(null)}
                 onFocus={() => setFocused(s.node)}
                 onBlur={() => setFocused(null)}
-                onClick={() => onSelect(s.node)}
+                onClick={() => {
+                  keepPointerTarget.current = true;
+                  onSelect(s.node);
+                }}
+                onDoubleClick={() => onOpenStation(s.node)}
               >
                 <span>
                   #{s.node} {stations[s.node].name_2019}
