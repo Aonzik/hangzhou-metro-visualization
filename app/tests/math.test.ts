@@ -9,7 +9,26 @@ import {
   separateLabels,
   timeLabel,
   analyzeSlice,
+  smoothSpark,
 } from '../src/math';
+describe('sparkline smoothing', () => {
+  it('preserves null gaps and renormalizes only valid immediate neighbors', () => {
+    const values = [0, 6, null, 30, 0];
+    expect(smoothSpark(values)).toEqual([0, 4, null, 20, 0]);
+    expect(values).toEqual([0, 6, null, 30, 0]);
+    expect(smoothSpark([null, 8, null])).toEqual([null, 8, null]);
+    expect(smoothSpark([])).toEqual([]);
+    expect(smoothSpark([7])).toEqual([7]);
+  });
+  it('softens spikes in one pass while retaining endpoints and two distinct peak positions', () => {
+    const result = smoothSpark([2, 4, 12, 4, 2, 3, 10, 3, 1]);
+    expect(result).toEqual([2, 5.5, 8, 5.5, 2.75, 4.5, 6.5, 4.25, 1]);
+    const peaks = result.flatMap((v, i) =>
+      i > 0 && i < result.length - 1 && v! > result[i - 1]! && v! > result[i + 1]! ? [i] : [],
+    );
+    expect(peaks).toEqual([2, 6]);
+  });
+});
 describe('monotone temporal interpolation', () => {
   it('hits every observation and has no overshoot in rising, flat and reversing intervals', () => {
     for (const values of [
