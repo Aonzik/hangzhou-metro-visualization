@@ -177,7 +177,8 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
   );
   useEffect(() => {
     if (!motion) return;
-    const animation = animate(ref.current!.querySelectorAll('.tide-bar'), {
+    const bars = ref.current!.querySelectorAll<HTMLElement>('.tide-bar');
+    const animation = animate(bars, {
       opacity: [0.2, 1],
       scaleX: [0.75, 1],
       duration: 420,
@@ -185,6 +186,10 @@ export function Tide({ analysis, stations, selected, onSelect, motion, locateTok
     });
     return () => {
       animation.cancel();
+      bars.forEach((bar) => {
+        bar.style.removeProperty('opacity');
+        bar.style.removeProperty('transform');
+      });
     };
   }, [period, motion]);
   useEffect(() => {

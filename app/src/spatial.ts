@@ -45,6 +45,12 @@ export function hasQuadrantPosition(am: Value, pm: Value) {
   return am !== null && pm !== null && Number.isFinite(am) && Number.isFinite(pm);
 }
 
+/** SVG plot coordinates to bias values; margins must not produce a crosshair. */
+export function quadrantPointer(x: number, y: number) {
+  if (x < 35 || x > 295 || y < 35 || y > 295) return null;
+  return { am: (x - 165) / 130, pm: (165 - y) / 130 };
+}
+
 export function biasColor(value: Value) {
   if (value === null) return 'var(--balance)';
   return `color-mix(in srgb, var(--balance), var(--${value >= 0 ? 'in' : 'out'}) ${clamp(Math.abs(value), 0, 1) * 100}%)`;

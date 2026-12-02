@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { animate } from 'animejs';
 import { clamp, format } from './math';
-import { biasColor, hasQuadrantPosition } from './spatial';
+import { biasColor, hasQuadrantPosition, quadrantPointer } from './spatial';
 import type { Analysis, Station } from './types';
 
 interface Props {
@@ -33,6 +33,7 @@ export function Quadrant({
   const x = (v: number) => 35 + (v + 1) * 130,
     y = (v: number) => 295 - (v + 1) * 130;
   const pulse = useRef<SVGCircleElement>(null);
+  const [pointer, setPointer] = useState<{ am: number; pm: number } | null>(null);
   useEffect(() => {
     const ring = pulse.current;
     if (!ring || !motion || !large || !valid) return;
@@ -45,6 +46,7 @@ export function Quadrant({
     return () => {
       animation.cancel();
       ring.setAttribute('opacity', '0');
+      ring.style.opacity = '0';
     };
   }, [active, valid, motion, large, locateToken]);
   return (
@@ -53,9 +55,31 @@ export function Quadrant({
       data-active-node={active}
       data-color-period={colorPeriod}
     >
-      <svg viewBox="0 0 335 330" aria-label="早晚潮汐象限图">
+      <svg
+        viewBox="0 0 335 330"
+        aria-label="早晚潮汐象限图"
+        onPointerMove={(e) => {
+          if (!large) return;
+          const matrix = e.currentTarget.getScreenCTM();
+          if (!matrix) return;
+          const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+          setPointer(quadrantPointer(p.x, p.y));
+        }}
+        onPointerLeave={() => setPointer(null)}
+      >
         <rect className="quadrant-bg" x="35" y="35" width="260" height="260" />
-        <path className="grid-line" d="M35 165H295 M165 35V295" />
+        {large && (
+          <g className="quad-minor-grid" pointerEvents="none">
+            {[-0.75, -0.5, -0.25, 0.25, 0.5, 0.75].map((v) => (
+              <path
+                key={v}
+                className={Math.abs(v) === 0.5 ? 'secondary' : ''}
+                d={`M35 ${y(v)}H295 M${x(v)} 35V295`}
+              />
+            ))}
+          </g>
+        )}
+        <path className="grid-line quad-zero-axes" d="M35 165H295 M165 35V295" />
         <text className="axis" x="39" y="49">
           早出 / 晚进
         </text>
@@ -68,13 +92,13 @@ export function Quadrant({
         <text className="axis" x="229" y="287">
           早进 / 晚出
         </text>
-        <text className="axis" x="161" y="320">
+        <text className="axis" x="161" y={large ? 327 : 320}>
           B_am →
         </text>
         <text className="axis" x="5" y="20">
           B_pm ↑
         </text>
-        {[-1, 0, 1].map((v) => (
+        {(large ? [-1, -0.5, 0, 0.5, 1] : [-1, 0, 1]).map((v) => (
           <g key={v}>
             <text className="axis" x={x(v)} y="309" textAnchor="middle">
               {v}
@@ -116,6 +140,36 @@ export function Quadrant({
               </title>
             </circle>
           ))}
+        {large && pointer && (
+          <g
+            className="quad-crosshair"
+            data-testid="quad-crosshair"
+            pointerEvents="none"
+            data-am={pointer.am}
+            data-pm={pointer.pm}
+          >
+            <line x1={35} x2={295} y1={y(pointer.pm)} y2={y(pointer.pm)} />
+            <line x1={x(pointer.am)} x2={x(pointer.am)} y1={35} y2={295} />
+            <g
+              className="quad-x-readout"
+              transform={`translate(${clamp(x(pointer.am) - 21, 14, 274)},298)`}
+            >
+              <rect width="42" height="16" />
+              <text x="21" y="11" textAnchor="middle">
+                {format(pointer.am, 2)}
+              </text>
+            </g>
+            <g
+              className="quad-y-readout"
+              transform={`translate(0,${clamp(y(pointer.pm) - 8, 27, 287)})`}
+            >
+              <rect width="32" height="16" />
+              <text x="16" y="11" textAnchor="middle">
+                {format(pointer.pm, 2)}
+              </text>
+            </g>
+          </g>
+        )}
         {large && valid && (
           <g className="quad-location" pointerEvents="none">
             <circle className="quad-focus-ring" cx={x(stat.am!)} cy={y(stat.pm!)} r="12" />

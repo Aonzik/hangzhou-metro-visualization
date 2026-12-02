@@ -298,6 +298,7 @@ export function App({ data }: { data: Dataset }) {
             {rows.map((s) => (
               <button
                 key={s.node_index}
+                data-node={s.node_index}
                 className={`station-row ${selected === s.node_index ? 'selected' : ''} ${similarOn && similar.some((v) => v.node === s.node_index) ? 'similar' : ''}`}
                 onClick={() => select(s.node_index, true)}
               >

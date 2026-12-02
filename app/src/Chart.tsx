@@ -256,7 +256,7 @@ export function Chart({
                 <line x1={L} x2={L - 6} y1={i === 0 ? hover.y : y(v ?? 0)} y2={positions[i]} />
                 <rect x={2} y={positions[i] - 10} width="96" height="20" />
                 <text x={6} y={positions[i] + 4}>
-                  {['鼠标', '进站', '出站'][i]} {label(v)}
+                  {i === 0 ? label(v) : `${i === 1 ? '进站' : '出站'} ${label(v)}`}
                 </text>
               </g>
             ))}
