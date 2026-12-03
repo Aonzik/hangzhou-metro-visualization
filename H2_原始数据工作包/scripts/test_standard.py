@@ -3,6 +3,7 @@ import csv
 import gzip
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -19,7 +20,7 @@ from export_standard import (
     DATES, ROOT, calendar, coverage, export, geography, make_rows, select_values,
 )
 from flow_checks import alignment_checks, count, metrics, read_reference
-from h2_paths import find_reference_dir, protect_output
+from h2_paths import H2_ROOT, find_reference_dir, protect_output, resolve_h2_path, to_h2_relative
 from quality_standard import validate
 
 
@@ -143,10 +144,49 @@ class StandardTests(unittest.TestCase):
         self.assertTrue(any(e['source'] == 53 and e['target'] == 54 for e in edges['edges']))
 
     def test_protected_inputs_and_ancestor_resolution(self):
+        self.assertEqual(find_reference_dir(), ROOT / 'raw/reference')
         self.assertEqual(find_reference_dir(ROOT / 'scripts'), find_reference_dir())
+        self.assertEqual(find_reference_dir(H2_ROOT / 'app'), find_reference_dir())
         for path in (ROOT / 'raw/new', ROOT / 'hangzhou/new', find_reference_dir() / 'new'):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 protect_output(path)
+        with patch('h2_paths.find_reference_dir', side_effect=FileNotFoundError):
+            with self.assertRaises(ValueError):
+                protect_output(ROOT / 'raw/reference/new')
+            self.assertEqual(protect_output(ROOT / 'processed/new'), ROOT / 'processed/new')
+        with tempfile.TemporaryDirectory() as tmp, patch('h2_paths.ROOT', Path(tmp)):
+            with self.assertRaisesRegex(FileNotFoundError, 'Missing bundled'):
+                find_reference_dir(H2_ROOT)
+
+    def test_portable_metadata_and_external_path_roundtrip(self):
+        for file in (ROOT / 'processed/standard_v1/metadata.json', H2_ROOT / 'app/public/data/metadata.json'):
+            text = file.read_text(encoding='utf-8')
+            self.assertNotRegex(text, r'(?i)[a-z]:|BD&V|[/\\]Users[/\\]')
+            metadata = json.loads(text)
+            paths = [r['path'] for r in metadata['source_manifest']]
+            paths += [p for p in metadata['source_paths'].values() if p]
+            paths += metadata.get('similarity_graph', {}).get('paths', [])
+            for path in paths:
+                self.assertNotIn('\\', path)
+                resolved = resolve_h2_path(path)
+                self.assertTrue(resolved.is_relative_to(H2_ROOT))
+                self.assertTrue(resolved.exists(), path)
+                self.assertEqual(to_h2_relative(resolved), path)
+        with tempfile.TemporaryDirectory() as tmp:
+            external = Path(tmp) / 'explicit-input'
+            self.assertEqual(to_h2_relative(external), str(external.resolve()))
+            self.assertEqual(resolve_h2_path(to_h2_relative(external)), external.resolve())
+
+    def test_quality_validation_is_independent_of_working_directory(self):
+        previous = Path.cwd()
+        try:
+            for cwd in (H2_ROOT / 'app', ROOT / 'scripts'):
+                os.chdir(cwd)
+                with self.subTest(cwd=cwd):
+                    self.assertTrue(validate('H2_原始数据工作包/processed/standard_v1', recheck_hiam=False)['passed'])
+                    self.assertEqual(resolve_h2_path('H2_原始数据工作包/raw/reference'), find_reference_dir())
+        finally:
+            os.chdir(previous)
 
     def test_raw_priority_unknown_bins_and_invalid_audit(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -193,6 +233,9 @@ class StandardTests(unittest.TestCase):
                 raw_result = export(root / 'raw_standard', reference, mapping, ROOT / 'hangzhou/hangzhou', raw)
             self.assertEqual(raw_result['source_tier'], 'raw_aggregated')
             self.assertEqual(raw_result['missing_rows'], 145999)
+            raw_meta = json.loads((root / 'raw_standard/metadata.json').read_text(encoding='utf-8'))
+            self.assertEqual(raw_meta['source_paths']['aggregate'], str(raw.resolve()))
+            self.assertTrue(any(r['path'] == str((raw / 'audit.json').resolve()) for r in raw_meta['source_manifest']))
             self.assertTrue(validate(root / 'raw_standard', recheck_hiam=False)['passed'])
             with self.assertRaises(FileExistsError):
                 export(out, reference, mapping, ROOT / 'hangzhou/hangzhou')
