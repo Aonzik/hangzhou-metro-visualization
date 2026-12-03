@@ -2,8 +2,9 @@ from pathlib import Path
 import csv,json,io,pickle,tarfile,math,collections,gzip
 import numpy as np
 ROOT=Path(__file__).resolve().parent
-REFERENCE = next(p/'数据可获取性核查' for p in ROOT.parents
-                 if (p/'数据可获取性核查').is_dir())
+REFERENCE = ROOT.parent / 'H2_原始数据工作包' / 'raw' / 'reference'
+if not all((REFERENCE/name).is_file() for name in ('hzmetro.tar.gz', 'hzmetro_deduplicated.csv.gz')):
+ raise FileNotFoundError('Missing bundled H2_原始数据工作包/raw/reference/ archives')
 class U(pickle.Unpickler):
  def find_class(self,m,n):
   if (m,n)==('numpy.core.multiarray','_reconstruct'):return getattr(np,'_core').multiarray._reconstruct

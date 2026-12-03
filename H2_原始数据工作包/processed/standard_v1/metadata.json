@@ -18,42 +18,42 @@
   "applied_timestamp_shift_minutes": 0,
   "source_manifest": [
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\数据可获取性核查\\hzmetro_deduplicated.csv.gz",
+      "path": "H2_原始数据工作包/raw/reference/hzmetro_deduplicated.csv.gz",
       "sha256": "cea8a5e57876dfdc5f7b120364e12b1238150154e8f42edca3045fffeff6c664"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2深入调查\\candidate_station_mapping.csv",
+      "path": "H2深入调查/candidate_station_mapping.csv",
       "sha256": "00674c1cfa884e61b1552d43f5e1e2ba372b0de0fedf591b1ed265c7ed963b8c"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\OD\\train.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/OD/train.pkl",
       "sha256": "c253b6671eec0f70f86061cf79772630feeab7610ca68acf7f6a5001c5ec1f68"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\OD\\val.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/OD/val.pkl",
       "sha256": "ac7cc98df0953928ece07b474061869a383e59990203a92ce3d48f674169f08c"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\OD\\test.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/OD/test.pkl",
       "sha256": "10c34486ca2e3c3da3e5f6831478c26a211e40ef245fbda6b62fa776ac642826"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\DO\\train_do.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/DO/train_do.pkl",
       "sha256": "8e339ae7d313bb70126b0d03829e845629f14b085d3d4856659c7d7d5cc7ee9c"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\DO\\val_do.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/DO/val_do.pkl",
       "sha256": "3a33cd6155233582625dd93586b136a413b8ae115cb45d6d9711e67a3e27e4b0"
     },
     {
-      "path": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou\\DO\\test_do.pkl",
+      "path": "H2_原始数据工作包/hangzhou/hangzhou/DO/test_do.pkl",
       "sha256": "709f5314547cdc82ddb006350dd280bd54a09513456f2eb0fcde595a30ce8db7"
     }
   ],
   "source_paths": {
-    "reference": "D:\\files\\SWJTU\\junior\\BD&V\\数据可获取性核查\\hzmetro_deduplicated.csv.gz",
-    "mapping": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2深入调查\\candidate_station_mapping.csv",
-    "hiam": "D:\\files\\SWJTU\\junior\\BD&V\\H2\\H2_原始数据工作包\\hangzhou\\hangzhou",
+    "reference": "H2_原始数据工作包/raw/reference/hzmetro_deduplicated.csv.gz",
+    "mapping": "H2深入调查/candidate_station_mapping.csv",
+    "hiam": "H2_原始数据工作包/hangzhou/hangzhou",
     "aggregate": null
   },
   "raw_status_mapping": null,

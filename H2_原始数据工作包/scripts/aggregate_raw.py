@@ -14,7 +14,7 @@ import zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
-from h2_paths import protect_output
+from h2_paths import protect_output, to_h2_relative
 
 REQUIRED = {'time', 'lineID', 'stationID', 'deviceID', 'status', 'userID', 'payType'}
 DAY_FILE = re.compile(r'record_(2019-01-\d{2})\.csv$')
@@ -156,13 +156,13 @@ def main():
             w.writerow(['station_id', 'interval_start', 'interval_end', 'in_count', 'out_count'])
             for key, values in sorted(counts.items()):
                 w.writerow([*key, *values])
-        audit.update(source=str(p.resolve()), zip_member=member)
+        audit.update(source=to_h2_relative(p), zip_member=member)
         audits.append(audit)
         print(json.dumps({'date': day, 'records': audit['accepted_records'],
                           'rejected': audit['rejected_records']}, ensure_ascii=True), flush=True)
     report = {'timezone': 'Asia/Shanghai', 'interval': '[start,end)', 'minutes': args.minutes,
               'in_status': args.in_status, 'out_status': 1-args.in_status,
-              'source_sha256': {str(p.resolve()): sha256(p) for p in {p for p, _, _ in selected}},
+              'source_sha256': {to_h2_relative(p): sha256(p) for p in {p for p, _, _ in selected}},
               'output_semantics': 'observed pairs only; absent pairs are unknown until coverage audit',
               'days': audits, 'release_ready': False}
     (args.out / 'audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')

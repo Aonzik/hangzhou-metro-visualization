@@ -13,7 +13,7 @@ from typing import Any
 from aggregate_raw import sha256
 from compare_pvcgn import read_aggregate
 from flow_checks import hiam_checks, read_reference
-from h2_paths import ROOT, find_reference_dir, protect_output
+from h2_paths import ROOT, find_reference_dir, protect_output, resolve_h2_path, to_h2_relative
 
 FIELDS = ['node_index', 'station_id', 'interval_start', 'interval_end',
           'in_count', 'out_count', 'total_flow', 'bias', 'coverage_status']
@@ -149,11 +149,12 @@ def select_values(reference, aggregate_dir):
 
 
 def export(out, reference_path, mapping_path, hiam_dir, aggregate_dir=None):
-    out = protect_output(out)
+    out = protect_output(resolve_h2_path(out))
+    reference_path, mapping_path, hiam_dir = map(resolve_h2_path, (reference_path, mapping_path, hiam_dir))
     if out.exists():
         raise FileExistsError(f'Refusing to overwrite version directory: {out}')
     if aggregate_dir is not None:
-        aggregate_dir = aggregate_dir.resolve()
+        aggregate_dir = resolve_h2_path(aggregate_dir)
         if out == aggregate_dir or aggregate_dir in out.parents:
             raise ValueError('Output must not be inside raw aggregate input')
     reference = read_reference(reference_path)
@@ -171,16 +172,16 @@ def export(out, reference_path, mapping_path, hiam_dir, aggregate_dir=None):
                for d in ('OD', 'DO') for s in ('train', 'val', 'test')]
     if aggregate_dir is not None:
         inputs += [aggregate_dir / 'audit.json'] + [aggregate_dir / f'flow_{d["date"]}.csv.gz' for d in audit['days']]
-    manifest = [{'path': str(p.resolve()), 'sha256': sha256(p)} for p in inputs]
+    manifest = [{'path': to_h2_relative(p), 'sha256': sha256(p)} for p in inputs]
     meta = {'schema_version': 'standard_v1', 'source_tier': tier, 'timezone': 'Asia/Shanghai',
             'node_count': 80, 'physical_station_count': 79, 'days': 25, 'intervals_per_day': 73,
             'expected_rows': 146000, 'minutes': 15, 'interval_semantics': '[start,end), provisional for PVCGN',
             'bias_formula': '(in_count-out_count)/total_flow; null when total_flow=0 or missing',
             'csv_null': 'null', 'pvcgn_channel_mapping': {'in_count': 'channel_1', 'out_count': 'channel_0'},
             'applied_timestamp_shift_minutes': 0, 'source_manifest': manifest,
-            'source_paths': {'reference': str(reference_path.resolve()), 'mapping': str(mapping_path.resolve()),
-                             'hiam': str(hiam_dir.resolve()),
-                             'aggregate': str(aggregate_dir) if aggregate_dir else None},
+            'source_paths': {'reference': to_h2_relative(reference_path), 'mapping': to_h2_relative(mapping_path),
+                             'hiam': to_h2_relative(hiam_dir),
+                             'aggregate': to_h2_relative(aggregate_dir) if aggregate_dir else None},
             'raw_status_mapping': {'in_status': audit['in_status'], 'out_status': audit['out_status']} if audit else None,
             'raw_exclusions': exclusions, 'hiam_cross_validation': crosscheck, 'limitations': LIMITATIONS}
     quality = {'source_tier': tier, 'rows': len(rows), 'nan_count': 0,

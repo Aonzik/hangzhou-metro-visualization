@@ -12,10 +12,10 @@
     "ZIP to aggregate to synthetic reference end-to-end"
   ],
   "real_flow_validation": "NOT_RUN_NO_RAW_TRANSACTIONS",
-  "app": "../../app/",
+  "app": "app/",
   "final_report_and_recording": "NOT_CREATED",
   "next_action": "Review the implemented offline atlas; acquire original transactions before claiming raw-event or station mapping verification.",
-  "entry_document": "../../app/README.md",
+  "entry_document": "app/README.md",
   "hiam_processed_data": {
     "acquired": true,
     "files": 13,
@@ -24,9 +24,9 @@
     "graph_equals_pvcgn": true,
     "destination_mapping_present": false,
     "summed_flows_equal_pvcgn": false,
-    "report": "hiam_inspection.json"
+    "report": "H2_原始数据工作包/evidence/hiam_inspection.json"
   },
-  "app_data": "../../app/public/data/",
+  "app_data": "app/public/data/",
   "app_verification": {
     "status": "passed",
     "date": "2026-12-02",
@@ -39,10 +39,11 @@
     "production_build": "passed",
     "offline_tiles": 1192,
     "vector_features": 24,
-    "browser_report": "../../app/test-results/results.json",
+    "browser_report": "app/test-results/results.json",
     "playback_frames": 120,
     "playback_mean_ms": 7.7542,
     "playback_p95_ms": 13.9,
     "graph_hz_sml": "not present; explicitly disclosed Pearson rhythm fallback"
-  }
+  },
+  "path_base": "H2_ROOT"
 }

@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from h2_paths import to_h2_relative
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'processed/standard_v1'
@@ -101,8 +102,8 @@ def build():
     for name in ('stations', 'edges', 'calendar', 'quality_report'):
         dump(OUT/f'{name}.json', json.loads((SOURCE/f'{name}.json').read_text('utf-8')))
     # This distribution has no graph_hz_sml.pkl. Preserve verified topology rather than inventing similarities.
-    graphs = list(ROOT.parent.parent.rglob('graph_hz_sml.pkl'))
-    metadata['similarity_graph'] = {'available': bool(graphs), 'paths': [str(p) for p in graphs],
+    graphs = list(ROOT.parent.rglob('graph_hz_sml.pkl'))
+    metadata['similarity_graph'] = {'available': bool(graphs), 'paths': [to_h2_relative(p) for p in graphs],
                                     'fallback': 'computed Pearson rhythm similarity, not OD or track adjacency'}
     metadata['app'] = {'schema': 'h2_app_v1', 'times': times, 'groups': ['weekday', 'weekend', 'holiday'],
                        'flow_sha256': hashlib.sha256((SOURCE/'flow.csv.gz').read_bytes()).hexdigest(),
@@ -112,15 +113,17 @@ def build():
     dump(OUT/'analytics.json', analytics)
     status_path = ROOT/'evidence/handoff_status.json'
     status = json.loads(status_path.read_text('utf-8'))
-    status.update(app='../../app/', app_data='../../app/public/data/',
-                  entry_document='../../app/README.md', next_action='Run app checks; retain processed-source and mapping limitations.')
+    status.update(app='app/', app_data='app/public/data/', path_base='H2_ROOT',
+                  entry_document='app/README.md')
+    if 'app_verification' in status:
+        status['app_verification']['browser_report'] = 'app/test-results/results.json'
     if 'hiam_processed_data' in status:
         candidates = list(ROOT.parent.glob('*HIAM*.md'))
         if candidates:
-            status['hiam_processed_data']['report'] = '../../'+candidates[0].name
+            status['hiam_processed_data']['report'] = to_h2_relative(candidates[0])
         else:
-            status['hiam_processed_data']['report'] = 'hiam_inspection.json'
-    dump(status_path, status)
+            status['hiam_processed_data']['report'] = to_h2_relative(ROOT/'evidence/hiam_inspection.json')
+    status_path.write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding='utf-8')
     print(f'Compiled {len(daily)} days, 3 means, 80 nodes x 73 slots; graph_hz_sml available={bool(graphs)}')
 
 

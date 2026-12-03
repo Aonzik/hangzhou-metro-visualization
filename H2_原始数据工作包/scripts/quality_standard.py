@@ -10,7 +10,7 @@ from typing import Any
 
 from aggregate_raw import sha256
 from flow_checks import count, hiam_checks, read_reference, timestamp
-from h2_paths import ROOT
+from h2_paths import ROOT, resolve_h2_path
 
 
 def require(condition, message):
@@ -31,7 +31,7 @@ def validate(directory, recheck_hiam=True):
         FIELDS, LIMITATIONS, calendar, geography, grid, make_rows, peak_checks, select_values,
     )
 
-    directory = Path(directory)
+    directory = resolve_h2_path(directory)
     meta = load(directory / 'metadata.json')
     quality = load(directory / 'quality_report.json')
     stations = load(directory / 'stations.json')
@@ -45,8 +45,8 @@ def validate(directory, recheck_hiam=True):
     require(meta['applied_timestamp_shift_minutes'] == 0, 'Unexpected timestamp shift')
     require(meta['limitations'] == LIMITATIONS and quality['limitations'] == LIMITATIONS, 'Missing limitations')
     paths = meta['source_paths']
-    reference_path, mapping_path, hiam_dir = (Path(paths[k]) for k in ('reference', 'mapping', 'hiam'))
-    aggregate = Path(paths['aggregate']) if paths['aggregate'] else None
+    reference_path, mapping_path, hiam_dir = (resolve_h2_path(paths[k]) for k in ('reference', 'mapping', 'hiam'))
+    aggregate = resolve_h2_path(paths['aggregate']) if paths['aggregate'] else None
     reference = read_reference(reference_path)
     require(set(reference) == set(grid()), 'Reference coverage mismatch')
     values, tier, audit, exclusions = select_values(reference, aggregate)
@@ -60,10 +60,10 @@ def validate(directory, recheck_hiam=True):
     if aggregate:
         required_inputs.add((aggregate / 'audit.json').resolve())
         required_inputs.update((aggregate / f'flow_{d["date"]}.csv.gz').resolve() for d in audit['days'])
-    require({Path(r['path']).resolve() for r in meta['source_manifest']} == required_inputs,
+    require({resolve_h2_path(r['path']) for r in meta['source_manifest']} == required_inputs,
             'Incomplete source manifest')
     for record in meta['source_manifest']:
-        require(sha256(Path(record['path'])) == record['sha256'], 'Source hash mismatch')
+        require(sha256(resolve_h2_path(record['path'])) == record['sha256'], 'Source hash mismatch')
     expected_stations, expected_edges = geography(mapping_path)
     require(stations == expected_stations and edges == expected_edges, 'Geography differs from source')
     nodes = stations['nodes']
