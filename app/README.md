@@ -2,29 +2,29 @@
 
 React + TypeScript + Vite + D3 + Anime.js v4 实现的离线 Swiss Transit Atlas。运行时仅请求本地 JSON、瓦片和打包资源。
 
-在本目录运行：
+以下命令均从 H2 根目录运行；工程文件说明中的 `src/`、`public/`、`tests/` 相对 `app/`。
 
 ```powershell
-npm install
-npx tsc --noEmit
+npm run install:app
+npm run typecheck
 npm run lint
 npm test
 npm run build
 npm run preview
 ```
 
-预览地址为 `http://127.0.0.1:4173`。数据通过 HTTP 加载，请使用本地预览服务。项目 `.npmrc` 为 Windows 配置 PowerShell，避免 `BD&V` 的 `&` 被 cmd 错误解析。其他操作系统可用 `npm --script-shell=/bin/sh run build`。
+预览地址为 `http://127.0.0.1:4173`。数据通过 HTTP 加载，请使用本地预览服务。根目录与 `app/` 的 `.npmrc` 均为 Windows 配置 PowerShell，支持含特殊字符的安装路径。其他操作系统可用 `npm --script-shell=/bin/sh run build`。
 
-真实浏览器验收：`npm run test:browser`。默认使用本机 Microsoft Edge，自动启动生产预览，覆盖全离线请求、零 404、主题持久化、所有地图层级标签碰撞、滚轮与拖拽、双底图、凤起路对比、曲线填充与三标签、连续/步进播放、分组/逐日数据、热力图、潮汐象限、减弱动效与移动布局。截图写入 `test-results/`。
+真实浏览器验收：`npm run test:browser`。默认使用本机 Microsoft Edge，自动启动生产预览，覆盖全离线请求、零 404、主题持久化、所有地图层级标签碰撞、滚轮与拖拽、双底图、凤起路对比、曲线填充与三标签、连续/步进播放、分组/逐日数据、热力图、潮汐象限、减弱动效与移动布局。截图写入 `app/test-results/`。
 
-在工作区根目录重建静态数据与底图：
+在 H2 根目录重建静态数据与底图：
 
 ```powershell
-python -B "BD&V/H2/H2_原始数据工作包/scripts/build_app_data.py"
-python -B "BD&V/H2/H2_原始数据工作包/scripts/fetch_offline_basemap.py"
-python -B "BD&V/H2/H2_原始数据工作包/scripts/fetch_offline_basemap.py" --verify-only
+python -B "H2_原始数据工作包/scripts/build_app_data.py"
+python -B "H2_原始数据工作包/scripts/fetch_offline_basemap.py"
+python -B "H2_原始数据工作包/scripts/fetch_offline_basemap.py" --verify-only
 $env:PYTHONDONTWRITEBYTECODE = '1'
-python -m unittest discover -s "BD&V/H2/H2_原始数据工作包/scripts" -p "test_*.py"
+python -m unittest discover -s "H2_原始数据工作包/scripts" -p "test_*.py"
 ```
 
 底图下载支持续传与重试；完整清单为 `public/tiles/manifest.json`，指定范围 z10–14 两个主题共 1,192 张。DataV 行政区 GCJ-02 反算至 WGS-84；OSM 西湖/湘湖闭合水面与钱塘江线几何已是 WGS-84，不再转换。湖泊关系成员通过完全相同的端点拼接；不会按距离猜测连接。矢量作为底层始终保留，瓦片缺失/损坏会透出底层；范围以外不请求不存在的瓦片。底图署名：Esri World Gray Base · © Esri, OpenStreetMap contributors。
@@ -69,4 +69,4 @@ python -m unittest discover -s "BD&V/H2/H2_原始数据工作包/scripts" -p "te
 
 当前矢量包包含 13 区县、17 个水系几何、21 个行政街道、23 条规范名称干道。`label_provenance` 保存本地真实 OSM 缓存 SHA-256 与缺项：缓存未覆盖金沙大道，不虚构坐标。区划及湖泊锚点由 BBOX 内真实多边形内点计算，河道和干道沿真实可见线段定位。
 
-从工作区根目录可使用 `python -B "BD&V/H2/H2_原始数据工作包/scripts/fetch_offline_basemap.py" --osm-cache <真实Overpass缓存路径>` 重建地理包；既有瓦片和基础区划/湖泊完整时无需网络。未提供缓存时依次尝试法国镜像与其他 Overpass 镜像。`--verify-only` 复核 1,192 张瓦片与地理包，Python 回归使用 `python -B -m unittest discover -s "BD&V/H2/H2_原始数据工作包/scripts" -p "test_*.py"`。新增截图 `test-results/map-city-labels.png`、`test-results/vector-overview.png` 展示主城分级地名和矢量全景。
+从 H2 根目录可使用 `python -B "H2_原始数据工作包/scripts/fetch_offline_basemap.py" --osm-cache <真实Overpass缓存路径>` 重建地理包；既有瓦片和基础区划/湖泊完整时无需网络。未提供缓存时依次尝试法国镜像与其他 Overpass 镜像。`--verify-only` 复核 1,192 张瓦片与地理包，Python 回归使用 `python -B -m unittest discover -s "H2_原始数据工作包/scripts" -p "test_*.py"`。新增截图 `test-results/map-city-labels.png`、`test-results/vector-overview.png` 展示主城分级地名和矢量全景。

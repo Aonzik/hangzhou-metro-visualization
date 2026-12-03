@@ -13,13 +13,31 @@
 ## 快速启动与验证
 
 ```powershell
-cd app
-npm install
-npx tsc --noEmit
+npm run install:app
+npm run typecheck
 npm run lint
+npm run format:check
 npm test
 npm run build
+npm run test:browser
 npm run preview
 ```
 
 默认本地预览地址：`http://127.0.0.1:4173`（详见 [app/README.md](./app/README.md) 与 [H2_原始数据工作包/README.md](./H2_原始数据工作包/README.md)）。
+
+## 自包含目录与 Python 验证
+
+以上及以下命令均在 H2 根目录执行。根 `package.json` 通过 `--prefix ./app` 转发脚本；`npm run format` 与 `npm run format:check` 分别格式化及检查前端文件。两个 `.npmrc` 保留 PowerShell 配置以支持特殊字符路径。首次安装需要 Node.js/npm；Python 审计需要 Python 3.10+ 与 NumPy。应用运行时无需外网。
+
+引用归档内置于 `H2_原始数据工作包/raw/reference/`，不依赖父目录或兄弟目录（未随仓库推送至远端）。复制/打包完整 `H2` 目录时，请一并保留 `H2_原始数据工作包/raw/reference/` 与 `H2_原始数据工作包/hangzhou/` 内的 HIAM 张量（后者因单文件过大通过 `.gitignore` 排除）；仅 `git clone` 仓库不能替代这些本地审计输入。
+
+```powershell
+python H2_原始数据工作包/scripts/verify_roadmap.py
+python H2_原始数据工作包/scripts/inspect_hiam.py
+python H2_原始数据工作包/scripts/build_app_data.py
+python H2_原始数据工作包/scripts/quality_standard.py
+python H2_原始数据工作包/scripts/fetch_offline_basemap.py --verify-only
+python -m unittest discover -s H2_原始数据工作包/scripts -p "test_*.py"
+```
+
+标准导出使用 `python H2_原始数据工作包/scripts/export_standard.py --out H2_原始数据工作包/processed/standard_review` 创建新版本；已有版本拒绝覆盖。标准数据及应用数据元信息中的内部路径以 H2 为根，使用 POSIX 分隔符，校验不依赖进程当前目录。显式外部聚合输入保留解析后的绝对路径；交接证据的路径基准也为 H2。

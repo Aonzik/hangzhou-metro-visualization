@@ -1,9 +1,9 @@
 # H2 原始数据优先工作包
 
-主入口：[H2 作业搭建交接说明](../../H2_作业搭建交接说明.md)。更新：2026-12-02。
+主入口为 H2 根目录的 `README.md`。以下命令从 H2 根目录执行；目录说明中的 `scripts/`、`raw/`、`processed/` 均指本工作包内部。
 
 已取得原始站号路网的两份一致副本；**尚未取得逐次刷卡 CSV / Metro_train.zip**。
-现有 [HIAM/HZMOD 处理包说明](../../H2_HIAM数据检查与PVCGN对比.md) 描述此前同刻比较；
+现有 [HIAM/HZMOD 核验证据](evidence/hiam_inspection.json) 记录处理包交叉比较；
 本次新增错位复验，详见 `processed/standard_v1/quality_report.json`，不修改课程文档。
 
 ## 脚本与数据
@@ -14,7 +14,7 @@
 - `scripts/export_standard.py`：标准导出，默认生成 `processed/standard_v1/`；已有目录拒绝覆盖，使用 `--out` 指定新版本。
 - `scripts/quality_standard.py`：独立重读来源、核对哈希并重算质检，失败时非零退出。
 - `scripts/test_*.py`：审计、时间/通道检测、原始优先、标准导出和质检测试。
-- 数据核查目录自动从脚本祖先目录定位到 [../../数据可获取性核查/](../../数据可获取性核查/)；运行不依赖当前目录。
+- 引用归档固定内置于 `raw/reference/`：`hzmetro.tar.gz` 与 `hzmetro_deduplicated.csv.gz`。脚本不向 H2 外查找；缺少任一文件会明确报错。
 
 ## 标准输出与统计口径
 
@@ -40,15 +40,15 @@ off_hours_zero 仅指暂定区间起点早于 06:00 或不早于 23:00 的显式
 
 ## 运行
 
-在工作区根目录的 PowerShell 中执行（路径包含 &，必须加引号）：
+在 H2 根目录的 PowerShell 中执行：
 
 ```powershell
-python 'BD&V/H2/H2_原始数据工作包/scripts/verify_roadmap.py'
-python 'BD&V/H2/H2深入调查/check_mapping.py'
-python 'BD&V/H2/H2_原始数据工作包/scripts/inspect_hiam.py'
-python -m unittest discover -s 'BD&V/H2/H2_原始数据工作包/scripts' -p 'test_*.py'
-python 'BD&V/H2/H2_原始数据工作包/scripts/export_standard.py'
-python 'BD&V/H2/H2_原始数据工作包/scripts/quality_standard.py'
+python 'H2_原始数据工作包/scripts/verify_roadmap.py'
+python 'H2深入调查/check_mapping.py'
+python 'H2_原始数据工作包/scripts/inspect_hiam.py'
+python -m unittest discover -s 'H2_原始数据工作包/scripts' -p 'test_*.py'
+python 'H2_原始数据工作包/scripts/export_standard.py' --out 'H2_原始数据工作包/processed/standard_review'
+python 'H2_原始数据工作包/scripts/quality_standard.py'
 ```
 
 默认优先读取 `processed/raw_15min/`（存在时），也可显式指定 `--aggregate-dir <聚合目录>`。
@@ -57,4 +57,4 @@ python 'BD&V/H2/H2_原始数据工作包/scripts/quality_standard.py'
 原始聚合中站号 54 与标准时间窗口外的数据不进入此固定视图，但排除记录数、事件数会写入 metadata。
 
 需 Python 3.10+ 与 NumPy（当前验证环境 Python 3.12 / NumPy 2.2）。
-没有前端工程；不修改 raw/、hangzhou/ 或数据可获取性核查目录。
+前端位于 H2 根目录的 `app/`，可直接从 H2 根目录执行 `npm run build` / `npm run preview`。`raw/`（含 `raw/reference/`）与 `hangzhou/` 为只读输入。内部来源路径在 metadata 中使用 H2 相对 POSIX 路径；显式指定的外部来源保留完整路径。质检从任意工作目录解析相同的来源文件。
