@@ -12,7 +12,8 @@
     "lint": "eslint src tests",
     "format:check": "prettier --check src tests *.ts *.js *.json README.md index.html",
     "test": "vitest run",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "format": "prettier --write src tests *.ts *.js *.json README.md index.html"
   },
   "dependencies": {
     "animejs": "^4.2.2",

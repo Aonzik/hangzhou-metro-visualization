@@ -38,6 +38,9 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# Local Docs & Diagrams
+docs/
+
 # Large External Benchmark Datasets (>100 MB exceeds GitHub file size limits)
 H2_原始数据工作包/hangzhou/
 *.pkl
