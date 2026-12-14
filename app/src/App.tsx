@@ -3,12 +3,20 @@ import { curveMonotoneX, line } from 'd3';
 import { animate } from 'animejs';
 import { json } from './data';
 import { analyzeSlice, createClock, format, smoothSpark, sum } from './math';
+import { Icon } from './Icon';
 import { Map } from './Map';
 import { stationRole } from './spatial';
 import { Chart } from './Chart';
 import { Timeline } from './Timeline';
 import { Calendar, Heatmap, Quadrant, Tide } from './Views';
 import type { Dataset, Group, Slice, Value, SpatialMode } from './types';
+
+const views = [
+  { name: '空间工作台', short: '工作台', icon: 'map' },
+  { name: '80×73 热力图', short: '热力图', icon: 'heatmap' },
+  { name: '早晚潮汐对比', short: '潮汐', icon: 'tide' },
+  { name: '日历与数据透明', short: '日历', icon: 'calendar' },
+] as const;
 
 const groupNames = { weekday: '工作日均值', weekend: '周末均值', holiday: '元旦' };
 function saved(key: string, fallback: string) {
@@ -72,7 +80,13 @@ function Spark({ a, b }: { a: Value[]; b: Value[] }) {
 }
 
 export function App({ data }: { data: Dataset }) {
-  const [dark, setDark] = useState(() => saved('h2-theme', 'light') === 'dark'),
+  const [dark, setDark] = useState(() => {
+      const preference = saved('h2-theme', 'system');
+      return (
+        preference === 'dark' ||
+        (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+      );
+    }),
     [motionChoice, setMotionChoice] = useState(() => saved('h2-motion', 'on') === 'on');
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -92,7 +106,8 @@ export function App({ data }: { data: Dataset }) {
     [compare, setCompare] = useState<number[]>([]),
     [similarOn, setSimilarOn] = useState(false),
     [focus, setFocus] = useState(0),
-    [drawer, setDrawer] = useState(false);
+    [drawer, setDrawer] = useState(false),
+    [sidebar, setSidebar] = useState(() => matchMedia('(min-width: 900px)').matches);
   const clock = useMemo(createClock, []),
     slice = daily ?? data.groups[group],
     station = data.stations[selected];
@@ -138,8 +153,18 @@ export function App({ data }: { data: Dataset }) {
   );
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    persist('h2-theme', dark ? 'dark' : 'light');
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', dark ? '#000000' : '#FFFFFF');
   }, [dark]);
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const change = () => {
+      if (!['light', 'dark'].includes(saved('h2-theme', 'system'))) setDark(media.matches);
+    };
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
   useEffect(() => {
     persist('h2-motion', motionChoice ? 'on' : 'off');
   }, [motionChoice]);
@@ -193,24 +218,33 @@ export function App({ data }: { data: Dataset }) {
   const toggleCompare = (id: number) =>
     setCompare((c) => (c.includes(id) ? c.filter((n) => n !== id) : [...c.slice(-3), id]));
   return (
-    <div className="app-shell">
-      <header className="topbar">
+    <div className={`app-shell ${sidebar ? '' : 'sidebar-collapsed'}`}>
+      <header className="topbar toolbar glass">
+        <button
+          className="icon-button sidebar-toggle"
+          aria-label={sidebar ? '折叠站点边栏' : '展开站点边栏'}
+          aria-expanded={sidebar}
+          aria-controls="station-index"
+          onClick={() => setSidebar((v) => !v)}
+        >
+          <Icon name="sidebar" />
+        </button>
         <div className="brand">
-          <b>
-            HZ<span>↗</span>
-          </b>
+          <b>HZ</b>
           <div>
-            杭州地铁客流时空可视分析<small>SWISS TRANSIT ATLAS / 2019</small>
+            杭州地铁客流时空可视分析<small>杭州 · JANUARY 2019</small>
           </div>
         </div>
-        <nav aria-label="主视图">
-          {['空间工作台', '80×73 热力图', '早晚潮汐对比', '日历与数据透明'].map((v) => (
+        <nav className="view-navigation" aria-label="主视图">
+          {views.map((v) => (
             <button
-              key={v}
-              aria-current={view === v ? 'page' : undefined}
-              onClick={() => setView(v)}
+              key={v.name}
+              aria-label={v.name}
+              aria-current={view === v.name ? 'page' : undefined}
+              onClick={() => setView(v.name)}
             >
-              {v}
+              <Icon name={v.icon} />
+              <span>{v.short}</span>
             </button>
           ))}
         </nav>
@@ -232,14 +266,33 @@ export function App({ data }: { data: Dataset }) {
             ))}
             {date && <option value="daily">{date}</option>}
           </select>
-          <button onClick={() => setDrawer(true)}>来源 / 质量 ↗</button>
-
-          <button onClick={() => setMotionChoice((v) => !v)}>
-            动效：{motion ? '开' : '关'}
-            {reduced ? ' · 系统减弱' : ''}
+          <button
+            className="source-button"
+            aria-label="来源与质量…"
+            onClick={() => setDrawer(true)}
+          >
+            <Icon name="info" />
+            <span>来源与质量…</span>
           </button>
-          <button onClick={() => setDark((v) => !v)} aria-label="切换深浅色">
-            {dark ? '☀ 浅色' : '◐ 深色'}
+
+          <button
+            className="motion-button"
+            aria-label={`动效：${motion ? '开' : '关'}${reduced ? ' · 系统减弱' : ''}`}
+            onClick={() => setMotionChoice((v) => !v)}
+          >
+            动效：{motion ? '开' : '关'}
+            {reduced && <span className="motion-system"> · 系统减弱</span>}
+          </button>
+          <button
+            className="icon-button"
+            onClick={() => {
+              persist('h2-theme', dark ? 'light' : 'dark');
+              setDark((v) => !v);
+            }}
+            aria-label="切换深浅色"
+            aria-pressed={dark}
+          >
+            <Icon name={dark ? 'sun' : 'moon'} />
           </button>
         </div>
       </header>
@@ -263,7 +316,12 @@ export function App({ data }: { data: Dataset }) {
         </div>
       )}
       <main className={view === '空间工作台' ? 'workspace' : 'workspace expanded'}>
-        <aside className="station-index">
+        <aside
+          id="station-index"
+          className="station-index sidebar glass"
+          hidden={!sidebar}
+          aria-label="站点索引"
+        >
           <div className="index-heading">
             <span className="eyebrow">STATION INDEX</span>
             <h2>
@@ -291,8 +349,12 @@ export function App({ data }: { data: Dataset }) {
                   </button>
                 ))}
               </div>
-              <button onClick={() => setReverse((v) => !v)} aria-label="反转排序">
-                {reverse ? '↑' : '↓'}
+              <button
+                onClick={() => setReverse((v) => !v)}
+                aria-label="反转排序"
+                aria-pressed={reverse}
+              >
+                <Icon name="sort" />
               </button>
             </div>
           </div>
@@ -332,6 +394,27 @@ export function App({ data }: { data: Dataset }) {
         {view === '空间工作台' ? (
           <>
             <div className="center-workspace">
+              <Map
+                data={data}
+                slice={slice}
+                clock={clock}
+                selected={selected}
+                onSelect={(n) => select(n)}
+                dark={dark}
+                motion={motion}
+                similar={similarOn ? similar.map((s) => s.node) : []}
+                focus={focus}
+                spatialMode={spatialMode}
+                onSpatialMode={setSpatialMode}
+              />
+              <Timeline
+                clock={clock}
+                reduced={reduced}
+                active={spatialMode === 'time'}
+                onActivate={() => setSpatialMode('time')}
+              />
+            </div>
+            <aside className="analysis-panel" aria-label="站点检测面板">
               <section className="station-band" aria-label="选中站基础信息">
                 <div className="station-identity">
                   <div className="detail-title">
@@ -374,27 +457,7 @@ export function App({ data }: { data: Dataset }) {
                   </div>
                 )}
               </section>
-              <Map
-                data={data}
-                slice={slice}
-                clock={clock}
-                selected={selected}
-                onSelect={(n) => select(n)}
-                dark={dark}
-                motion={motion}
-                similar={similarOn ? similar.map((s) => s.node) : []}
-                focus={focus}
-                spatialMode={spatialMode}
-                onSpatialMode={setSpatialMode}
-              />
-              <Timeline
-                clock={clock}
-                reduced={reduced}
-                active={spatialMode === 'time'}
-                onActivate={() => setSpatialMode('time')}
-              />
-            </div>
-            <aside className="analysis-panel">
+
               <section className="station-detail">
                 <h3>
                   日内进出剖面 <small>73 QUARTERS</small>
@@ -439,7 +502,15 @@ export function App({ data }: { data: Dataset }) {
               </section>
               <section className="quadrant-panel">
                 <h3>
-                  早晚潮汐象限 <small>B_am × B_pm</small>
+                  <span>早晚潮汐象限</span>
+                  <span
+                    className="quad-legend"
+                    aria-label="点色表示早潮偏向：红色出站，灰色均衡，蓝色进站"
+                  >
+                    <span>早潮出站</span>
+                    <i className="gradient-key" aria-hidden="true" />
+                    <span>进站</span>
+                  </span>
                 </h3>
                 <div className="quadrant-stage">
                   <Quadrant
@@ -517,6 +588,19 @@ export function App({ data }: { data: Dataset }) {
           </div>
         )}
       </main>
+      <nav className="tabbar glass" aria-label="移动主视图">
+        {views.map((v) => (
+          <button
+            key={v.name}
+            aria-label={v.name}
+            aria-current={view === v.name ? 'page' : undefined}
+            onClick={() => setView(v.name)}
+          >
+            <Icon name={v.icon} />
+            <span>{v.short}</span>
+          </button>
+        ))}
+      </nav>
       <footer className="app-footer">
         <span>HZ / 杭州地铁客流时空可视分析</span>
         <span>源：PVCGN processed fallback · 非原始刷卡事件 · 时段与站名映射待原始记录验证</span>
@@ -531,18 +615,28 @@ function Transparency({ data, onClose }: { data: Dataset; onClose: () => void })
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
+    const trigger = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (trigger instanceof HTMLElement) trigger.focus();
+    };
   }, []);
   return (
-    <dialog ref={ref} className="transparency" onCancel={onClose}>
+    <dialog
+      ref={ref}
+      className="transparency sheet glass"
+      aria-labelledby="transparency-title"
+      onCancel={onClose}
+    >
+      <div className="grabber" aria-hidden="true" />
       <header>
         <div>
           <span className="eyebrow">DATA TRANSPARENCY</span>
-          <h2>来源、边界与质量</h2>
+          <h2 id="transparency-title">来源、边界与质量</h2>
         </div>
         <button autoFocus onClick={onClose} aria-label="关闭透明抽屉">
-          关闭 ×
+          <Icon name="close" />
         </button>
       </header>
       <div className="drawer-body">

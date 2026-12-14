@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate, stagger } from 'animejs';
 import { interpolateRgb } from 'd3';
@@ -51,6 +52,7 @@ export function Map({
     motion,
   );
   const lastFocus = useRef(0);
+  const overview = useRef<{ cx: number; cy: number; z: number } | null>(null);
   const [mode, setMode] = useState('street'),
     [opacity, setOpacity] = useState(0.65),
     [tip, setTip] = useState<number | null>(null);
@@ -68,20 +70,113 @@ export function Map({
       ymax: Math.max(...ys),
     };
   }, [positions]);
-  const fitView = (w: number, h: number) => ({
-    cx: (extent.xmin + extent.xmax) / 2,
-    cy: (extent.ymin + extent.ymax) / 2,
-    z: clamp(
-      Math.log2(
-        Math.min(
-          Math.max(100, w - 100) / (extent.xmax - extent.xmin),
-          Math.max(100, h - 100) / (extent.ymax - extent.ymin),
-        ),
-      ),
+  const fitView = (w: number, h: number) => {
+    const canvas = host.current!;
+    const origin = canvas.getBoundingClientRect();
+    const bounds = (selector: string) => {
+      const r = canvas.querySelector(selector)!.getBoundingClientRect();
+      return {
+        left: r.left - origin.left - 1,
+        top: r.top - origin.top - 1,
+        right: r.right - origin.left + 1,
+        bottom: r.bottom - origin.top + 1,
+      };
+    };
+    const huds = [
+      bounds('.map-coordinate'),
+      bounds('.map-zoom'),
+      bounds('.map-legend'),
+      bounds('.attribution'),
+    ];
+    const cx0 = (extent.xmin + extent.xmax) / 2,
+      cy0 = (extent.ymin + extent.ymax) / 2;
+    // Check 2D clearance against canvas bounds and corner HUD boxes instead of subtracting full bands.
+    const findPan = (z: number) => {
+      const scale = 2 ** z,
+        pad = maxBubbleRadius(z) + 4;
+      let minX = Infinity,
+        maxX = -Infinity,
+        minY = Infinity,
+        maxY = -Infinity;
+      const base = positions.map((p, id) => {
+        const x = (p[0] - cx0) * scale + w / 2 + (id === 10 ? -7 : id === 51 ? 7 : 0),
+          y = (p[1] - cy0) * scale + h / 2;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        return [x, y] as const;
+      });
+      const oxMin = pad - minX,
+        oxMax = w - pad - maxX,
+        oyMin = pad - minY,
+        oyMax = h - pad - maxY;
+      if (oxMin > oxMax || oyMin > oyMax) return null;
+      const clear = (ox: number, oy: number) =>
+        base.every(([bx, by]) => {
+          const sx = bx + ox,
+            sy = by + oy;
+          return huds.every(
+            (hud) =>
+              sx + pad <= hud.left ||
+              sx - pad >= hud.right ||
+              sy + pad <= hud.top ||
+              sy - pad >= hud.bottom,
+          );
+        });
+      const cxShift = clamp(0, oxMin, oxMax),
+        cyShift = clamp(0, oyMin, oyMax);
+      if (clear(cxShift, cyShift)) return { ox: cxShift, oy: cyShift };
+      const candidates: Array<{ ox: number; oy: number; dist: number }> = [];
+      for (let ix = 0; ix <= 12; ix++) {
+        const ox = oxMin + ((oxMax - oxMin) * ix) / 12;
+        for (let iy = 0; iy <= 12; iy++) {
+          const oy = oyMin + ((oyMax - oyMin) * iy) / 12;
+          candidates.push({ ox, oy, dist: ox * ox + oy * oy });
+        }
+      }
+      candidates.sort((a, b) => a.dist - b.dist);
+      for (const c of candidates) {
+        if (clear(c.ox, c.oy)) return { ox: c.ox, oy: c.oy };
+      }
+      return null;
+    };
+    const spanX = Math.max(1e-9, extent.xmax - extent.xmin),
+      spanY = Math.max(1e-9, extent.ymax - extent.ymin);
+    const zUpper = clamp(
+      Math.log2(Math.min(Math.max(1, w - 40) / spanX, Math.max(1, h - 40) / spanY)),
       10,
-      14,
-    ),
-  });
+      11.38,
+    );
+    const minPan = findPan(10);
+    let lo = minPan ? 10 : 9.2,
+      hi = zUpper,
+      bestZ = lo,
+      bestPan = minPan ?? findPan(lo) ?? { ox: 0, oy: 0 };
+    const topPan = findPan(hi);
+    if (topPan) {
+      bestZ = hi;
+      bestPan = topPan;
+    } else {
+      for (let pass = 0; pass < 18; pass++) {
+        const mid = (lo + hi) / 2,
+          pan = findPan(mid);
+        if (pan) {
+          lo = mid;
+          bestZ = mid;
+          bestPan = pan;
+        } else {
+          hi = mid;
+        }
+      }
+    }
+    const scale = 2 ** bestZ;
+    return {
+      cx: cx0 - bestPan.ox / scale,
+      cy: cy0 - bestPan.oy / scale,
+      z: bestZ,
+    };
+  };
   const samplers = useMemo(
     () => slice.in.map((a, i) => [monotone(a), monotone(slice.out[i])]),
     [slice],
@@ -113,7 +208,19 @@ export function Map({
   );
   const tileSet = useMemo(() => new Set(data.manifest.tiles), [data]);
   const geoCandidates = useMemo(
-    () => prepareGeoCandidates(geography, view, size.w, size.h),
+    () =>
+      prepareGeoCandidates(geography, view, size.w, size.h).map((place) => ({
+        ...place,
+        candidates: place.candidates.map((candidate) => {
+          const font = Math.max(11, candidate.font);
+          return {
+            ...candidate,
+            font,
+            w: candidate.w + (font - candidate.font) * candidate.name.length,
+            h: candidate.h + font - candidate.font,
+          };
+        }),
+      })),
     [geography, view, size.w, size.h],
   );
   useLayoutEffect(() => {
@@ -134,6 +241,7 @@ export function Map({
     measure();
     const observer = new ResizeObserver(measure);
     controls.forEach((control) => observer.observe(control));
+    observer.observe(el);
     return () => observer.disconnect();
   }, [size.w, size.h]);
   const tiles = [];
@@ -165,16 +273,31 @@ export function Map({
     if (g.type === 'LineString') return project(g.coordinates as number[][], false);
     return '';
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = host.current!;
-    const observer = new ResizeObserver(([e]) => {
-      const { width: w, height: h } = e.contentRect;
-      setSize({ w, h });
-      if (w > 0 && h > 0) initialize(fitView(w, h));
-    });
+    const measure = () => {
+      const { width: w, height: h } = el.getBoundingClientRect();
+      if (w <= 0 || h <= 0) return;
+      setSize((previous) => (previous.w === w && previous.h === h ? previous : { w, h }));
+      const fitted = fitView(w, h),
+        previous = overview.current;
+      const same = (a: typeof fitted, b: typeof fitted) =>
+        Math.abs(a.cx - b.cx) < 1e-10 &&
+        Math.abs(a.cy - b.cy) < 1e-10 &&
+        Math.abs(a.z - b.z) < 1e-10;
+      if (!previous) {
+        overview.current = fitted;
+        initialize(fitted);
+      } else if (same(current.current, previous) && !same(fitted, previous)) {
+        overview.current = fitted;
+        manual(() => fitted);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [extent, initialize]);
+  }, [extent, initialize, manual, current]);
   useEffect(() => {
     if (!ready || focus === 0 || lastFocus.current === focus) return;
     lastFocus.current = focus;
@@ -205,8 +328,8 @@ export function Map({
     const circles = svg.current!.querySelectorAll<SVGCircleElement>('.flow-dot');
     // Like the heatmap, resolve colors from props: a child's layout effect precedes the parent's theme update.
     const neutral = dark ? '#475569' : '#CBD5E1';
-    const blue = interpolateRgb(neutral, dark ? '#38BDF8' : '#0B4F9C');
-    const red = interpolateRgb(neutral, dark ? '#EF4444' : '#D13B24');
+    const blue = interpolateRgb(neutral, dark ? '#4EA7FF' : '#0062CE');
+    const red = interpolateRgb(neutral, dark ? '#FF645A' : '#C8331D');
     const titles = Array.from(circles, (circle) => circle.querySelector('title')!);
     const geographicText = [...svg.current!.querySelectorAll<SVGTextElement>('.geo-labels text')];
     const draw = () => {
@@ -284,18 +407,22 @@ export function Map({
   const p = points[selected];
   return (
     <section className="map-panel">
-      <div className="spatial-modes" role="group" aria-label="空间客流模式">
+      <div className="spatial-modes glass" role="group" aria-label="空间客流模式">
         {(Object.keys(spatialLabels) as SpatialMode[]).map((value) => (
           <button
             key={value}
+            aria-label={spatialLabels[value]}
             aria-pressed={spatialMode === value}
             onClick={() => onSpatialMode(value)}
           >
-            {spatialLabels[value]}
+            <span className="spatial-label">{spatialLabels[value]}</span>
+            <span className="spatial-short">
+              {value === 'am' ? '早高峰' : value === 'pm' ? '晚高峰' : '时间演进'}
+            </span>
           </button>
         ))}
       </div>
-      <div className="map-toolbar">
+      <div className="map-toolbar glass">
         <div className="segmented">
           <button aria-pressed={mode === 'street'} onClick={() => setMode('street')}>
             真实离线街道
@@ -445,7 +572,7 @@ export function Map({
                 data-name={l.name}
                 x={l.x + 2}
                 y={l.y + l.font + 1}
-                style={{ fontSize: l.font, letterSpacing: l.spacing, display: 'none' }}
+                style={{ fontSize: `${l.font / 16}rem`, letterSpacing: l.spacing, display: 'none' }}
               >
                 {l.name}
               </text>
@@ -490,13 +617,15 @@ export function Map({
             ))}
           </g>
         </svg>
-        <div className="map-coordinate">
+        <div className="map-coordinate glass">
           WGS 84 / WEB MERCATOR
-          <br />
-          HANGZHOU · JAN 2019
+          <span className="coordinate-detail">
+            <br />
+            HANGZHOU · JAN 2019
+          </span>
         </div>
         <div
-          className="map-zoom"
+          className="map-zoom glass"
           onPointerDown={(e) => e.stopPropagation()}
           onPointerUp={(e) => e.stopPropagation()}
         >
@@ -504,23 +633,35 @@ export function Map({
             aria-label="放大"
             onClick={() => manual((v) => ({ ...v, z: clamp(v.z + 0.5, 10, 14) }))}
           >
-            ＋
+            <Icon name="plus" />
           </button>
           <button
             aria-label="缩小"
             onClick={() => manual((v) => ({ ...v, z: clamp(v.z - 0.5, 10, 14) }))}
           >
-            −
+            <Icon name="minus" />
           </button>
           <button
+            aria-label="聚焦主城"
             onClick={() => {
               const [cx, cy] = mercator(120.175, 30.258);
               moveTo({ cx, cy, z: 13 });
             }}
           >
-            聚焦主城
+            <Icon name="focus" />
+            <span>聚焦主城</span>
           </button>
-          <button onClick={() => moveTo(fitView(size.w, size.h))}>全域</button>
+          <button
+            aria-label="全域"
+            onClick={() => {
+              const fitted = fitView(size.w, size.h);
+              overview.current = fitted;
+              moveTo(fitted);
+            }}
+          >
+            <Icon name="globe" />
+            <span>全域</span>
+          </button>
           <span>z {view.z.toFixed(1)}</span>
         </div>
         {tip !== null && (
@@ -529,14 +670,17 @@ export function Map({
             {data.stations[tip].lines_2019.join('/')} 号线
           </div>
         )}
-        <div className="map-legend">
+        <div className="map-legend glass">
           <span>出站偏向</span>
           <i />
           <span>进站偏向</span>
           <small>
-            半径按当前时窗范围归一化 · 空心：零值 · 虚边：缺测
-            <br />
-            拥挤标签避让后隐藏，放大查看 · 凤起路双节点错位 7px
+            <span className="legend-full">
+              半径按当前时窗范围归一化 · 空心：零值 · 虚边：缺测
+              <br />
+              拥挤标签避让后隐藏，放大查看 · 凤起路双节点错位 7px
+            </span>
+            <span className="legend-compact">空心零值 · 虚边缺测 · 分闸错位 7px</span>
           </small>
         </div>
         <div className="attribution">Esri World Gray Base · © Esri, OpenStreetMap contributors</div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from './Icon';
 import { clamp, timeLabel } from './math';
 import { advancePlayback } from './spatial';
 import type { Clock } from './types';
@@ -42,7 +43,7 @@ export function Timeline({
     if (!active) setPlaying(false);
   }, [active]);
   useEffect(() => {
-    if (!playing || !active) return;
+    if (!playing || !active || (reduced && continuous)) return;
     let raf = 0,
       last = 0,
       elapsed = 0;
@@ -65,9 +66,9 @@ export function Timeline({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, continuous, speed, clock, active]);
+  }, [playing, continuous, speed, clock, active, reduced]);
   return (
-    <section className="timeline">
+    <section className="timeline glass">
       <div className="timeline-top">
         <div>
           <span className="eyebrow">
@@ -88,16 +89,18 @@ export function Timeline({
               setContinuous(false);
             }}
           >
-            ‹
+            <Icon name="previous" />
           </button>
           <button
             className="primary"
+            aria-label={playing ? '暂停' : '播放'}
             onClick={() => {
               onActivate();
               setPlaying((p) => !p);
             }}
           >
-            {playing ? '暂停' : '播放'}
+            <Icon name={playing ? 'pause' : 'play'} />
+            <span>{playing ? '暂停' : '播放'}</span>
           </button>
           <button
             aria-label="后一时段"
@@ -111,7 +114,7 @@ export function Timeline({
               setContinuous(false);
             }}
           >
-            ›
+            <Icon name="next" />
           </button>
           <select
             aria-label="演进方式"
@@ -127,7 +130,9 @@ export function Timeline({
               });
             }}
           >
-            <option value="smooth">连续拟合平滑</option>
+            <option value="smooth" disabled={reduced}>
+              连续拟合平滑
+            </option>
             <option value="step">15分钟步进</option>
           </select>
           <select aria-label="播放倍速" value={speed} onChange={(e) => setSpeed(+e.target.value)}>

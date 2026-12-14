@@ -60,7 +60,7 @@ export function Quadrant({
       data-color-period={colorPeriod}
     >
       <svg
-        viewBox="0 0 335 330"
+        viewBox="-12 0 322 345"
         aria-label="早晚潮汐象限图"
         onPointerMove={(e) => {
           if (!large) return;
@@ -71,7 +71,7 @@ export function Quadrant({
         }}
         onPointerLeave={() => setPointer(null)}
       >
-        <rect className="quadrant-bg" x="35" y="35" width="260" height="260" />
+        <rect className="quadrant-bg" x="35" y="35" width="260" height="260" rx="6" />
         {large && (
           <g className="quad-minor-grid" pointerEvents="none">
             {[-0.75, -0.5, -0.25, 0.25, 0.5, 0.75].map((v) => (
@@ -84,32 +84,36 @@ export function Quadrant({
           </g>
         )}
         <path className="grid-line quad-zero-axes" d="M35 165H295 M165 35V295" />
-        <text className="axis" x="39" y="49">
+        <text className="quad-watermark" x="45" y="54">
           早出 / 晚进
         </text>
-        <text className="axis" x="229" y="49">
+        <text className="quad-watermark" x="285" y="54" textAnchor="end">
           早进 / 晚进
         </text>
-        <text className="axis" x="39" y="287">
+        <text className="quad-watermark" x="45" y="283">
           早出 / 晚出
         </text>
-        <text className="axis" x="229" y="287">
+        <text className="quad-watermark" x="285" y="283" textAnchor="end">
           早进 / 晚出
         </text>
-        <text className="axis" x="161" y={large ? 327 : 320}>
-          B_am →
+        <text className="axis quad-axis-title" x="35" y="18" textAnchor="start">
+          ↑ 晚高峰偏向
         </text>
-        <text className="axis" x="5" y="20">
-          B_pm ↑
+        <text className="axis quad-axis-title" x="295" y="337" textAnchor="end">
+          早高峰偏向 →
         </text>
         {(large ? [-1, -0.5, 0, 0.5, 1] : [-1, 0, 1]).map((v) => (
           <g key={v}>
-            <text className="axis" x={x(v)} y="309" textAnchor="middle">
-              {v}
-            </text>
-            <text className="axis" x="29" y={y(v) + 3} textAnchor="end">
-              {v}
-            </text>
+            {(!pointer || Math.abs(x(v) - clamp(x(pointer.am), 35, 295)) > 40) && (
+              <text className="axis quad-tick" x={x(v)} y="313" textAnchor="middle">
+                {v}
+              </text>
+            )}
+            {(!pointer || Math.abs(y(v) - y(pointer.pm)) > 24) && (
+              <text className="axis quad-tick" x="26" y={y(v) + 4} textAnchor="end">
+                {v}
+              </text>
+            )}
           </g>
         ))}
         {analysis.stations
@@ -142,8 +146,7 @@ export function Quadrant({
               }}
             >
               <title>
-                {stations[s.node].name_2019} #{s.node} · B_am {format(s.am, 3)} · B_pm{' '}
-                {format(s.pm, 3)}
+                {stations[s.node].name_2019} #{s.node} · 早 {format(s.am, 3)} · 晚 {format(s.pm, 3)}
               </title>
             </circle>
           ))}
@@ -159,19 +162,19 @@ export function Quadrant({
             <line x1={x(pointer.am)} x2={x(pointer.am)} y1={35} y2={295} />
             <g
               className="quad-x-readout"
-              transform={`translate(${clamp(x(pointer.am) - 21, 14, 274)},298)`}
+              transform={`translate(${clamp(x(pointer.am) - 23, 12, 263)},300)`}
             >
-              <rect width="42" height="16" />
-              <text x="21" y="11" textAnchor="middle">
+              <rect width="46" height="20" rx="5" />
+              <text x="23" y="14" textAnchor="middle">
                 {format(pointer.am, 2)}
               </text>
             </g>
             <g
               className="quad-y-readout"
-              transform={`translate(0,${clamp(y(pointer.pm) - 8, 27, 287)})`}
+              transform={`translate(-11,${clamp(y(pointer.pm) - 10, 25, 285)})`}
             >
-              <rect width="32" height="16" />
-              <text x="16" y="11" textAnchor="middle">
+              <rect width="38" height="20" rx="5" />
+              <text x="19" y="14" textAnchor="middle">
                 {format(pointer.pm, 2)}
               </text>
             </g>
@@ -188,18 +191,6 @@ export function Quadrant({
               r="9"
               opacity="0"
             />
-            <g
-              className="quad-callout"
-              transform={`translate(${clamp(x(stat.am!) + 14, 42, 174)},${clamp(y(stat.pm!) - 42, 56, 252)})`}
-            >
-              <rect width="120" height="32" />
-              <text x="6" y="12">
-                #{active} {stations[active].name_2019}
-              </text>
-              <text x="6" y="25">
-                早 {format(stat.am, 2)} / 晚 {format(stat.pm, 2)}
-              </text>
-            </g>
           </g>
         )}
       </svg>

@@ -144,6 +144,7 @@ export function Chart({
       <svg
         ref={root}
         viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
         role="img"
         aria-label="73 时段进出站曲线"
         onPointerMove={(e) => {
@@ -187,10 +188,10 @@ export function Chart({
             </text>
           </g>
         ))}
-        {[0, 15, 31, 47, 63, 72].map((t) => (
+        {[0, 15, 31, 47, 72].map((t) => (
           <text
             key={t}
-            className="axis"
+            className="axis chart-x-tick"
             x={x(t)}
             y={B + 22}
             textAnchor={t === 72 ? 'end' : 'middle'}

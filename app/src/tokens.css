@@ -1,32 +1,105 @@
 :root {
   color-scheme: light;
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --index: #f8fafc;
-  --line: #d0d7de;
-  --in: #0b4f9c;
+  --bg: #ffffff;
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --bg-elevated: #ffffff;
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --segment-selected: #ffffff;
+  --segment-selected-label: #0062ce;
+  --in: #0062ce;
+  --out: #c8331d;
   --balance: #cbd5e1;
-  --out: #d13b24;
-  --muted: #64748b;
-  --text: #152435;
-  --map: #f4f6f9;
+  --fill-2: #f2f2f7;
+  --separator: rgba(60, 60, 67, 0.22);
+  --glass: rgba(255, 255, 255, 0.95);
+  --glass-edge: rgba(255, 255, 255, 0.8);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --geo-water: #23617d;
+  --geo-district: #4a5965;
+  --map: #f2f2f7;
   --land: #edf1f4;
   --district: #b7c3ce;
   --water: #c9d9e5;
+  --font:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC',
+    'Hiragino Sans GB', sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  /* Preserve the scientific modules' existing semantic variable contract. */
+  --card: var(--bg-cell);
+  --index: var(--bg-grouped);
+  --line: var(--separator);
+  --muted: var(--label-2);
+  --text: var(--label);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.68);
+    --accent-fill: #0974df;
+    --accent-text: #4ea7ff;
+    --segment-selected: #48484a;
+    --segment-selected-label: #ffffff;
+    --in: #4ea7ff;
+    --out: #ff645a;
+    --balance: #475569;
+    --fill-2: #2c2c2e;
+    --separator: rgba(235, 235, 245, 0.26);
+    --glass: rgba(28, 28, 30, 0.94);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    --geo-water: #7ec1dc;
+    --geo-district: #94a3b8;
+    --map: #000000;
+    --land: #151e29;
+    --district: #364455;
+    --water: #24394b;
+  }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0f14;
-  --card: #11161f;
-  --index: #161d29;
-  --line: #1e293b;
-  --in: #38bdf8;
+  --bg: #000000;
+  --bg-grouped: #000000;
+  --bg-cell: #1c1c1e;
+  --bg-elevated: #1c1c1e;
+  --label: #ffffff;
+  --label-2: rgba(235, 235, 245, 0.68);
+  --accent-fill: #0974df;
+  --accent-text: #4ea7ff;
+  --segment-selected: #48484a;
+  --segment-selected-label: #ffffff;
+  --in: #4ea7ff;
+  --out: #ff645a;
   --balance: #475569;
-  --out: #ef4444;
-  --muted: #94a3b8;
-  --text: #e2e8f0;
-  --map: #0b0f14;
+  --fill-2: #2c2c2e;
+  --separator: rgba(235, 235, 245, 0.26);
+  --glass: rgba(28, 28, 30, 0.94);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --geo-water: #7ec1dc;
+  --geo-district: #94a3b8;
+  --map: #000000;
   --land: #151e29;
   --district: #364455;
   --water: #24394b;
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --label-2: var(--label);
+    --separator: var(--label);
+    --glass: var(--bg-elevated);
+  }
 }

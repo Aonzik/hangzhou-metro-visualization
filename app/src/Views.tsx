@@ -55,9 +55,9 @@ export function Heatmap({
     canvas.current!.height = HEAT_HEIGHT * ratio;
     ctx.scale(ratio, ratio);
     ctx.clearRect(0, 0, width, HEAT_HEIGHT);
-    const blue = interpolateRgb(dark ? '#475569' : '#CBD5E1', dark ? '#38BDF8' : '#0B4F9C');
-    const red = interpolateRgb(dark ? '#475569' : '#CBD5E1', dark ? '#EF4444' : '#D13B24');
-    ctx.font = '11px sans-serif';
+    const blue = interpolateRgb(dark ? '#475569' : '#CBD5E1', dark ? '#4EA7FF' : '#0062CE');
+    const red = interpolateRgb(dark ? '#475569' : '#CBD5E1', dark ? '#FF645A' : '#C8331D');
+    ctx.font = '12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
     ctx.textBaseline = 'middle';
     for (let node = 0; node < 80; node++) {
       ctx.fillStyle = dark ? '#BAC6D5' : '#475569';
@@ -86,9 +86,9 @@ export function Heatmap({
     ctx.fillStyle = dark ? '#BAC6D5' : '#475569';
     for (let t = 0; t < 73; t += 8) ctx.fillText(hhmm(315 + t * 15), 130 + t * cellWidth, 22);
     const rowY = HEAT_TOP + selected * ROW_HEIGHT;
-    ctx.fillStyle = dark ? 'rgba(56,189,248,.10)' : 'rgba(11,79,156,.08)';
+    ctx.fillStyle = dark ? 'rgba(78,167,255,.10)' : 'rgba(0,98,206,.08)';
     ctx.fillRect(1, rowY, width - 2, ROW_HEIGHT);
-    ctx.strokeStyle = dark ? '#38BDF8' : '#0B4F9C';
+    ctx.strokeStyle = dark ? '#4EA7FF' : '#0062CE';
     ctx.lineWidth = 2;
     ctx.strokeRect(1, rowY - 1, width - 2, ROW_HEIGHT);
   }, [slice, stations, dark, selected, width, cellWidth]);
@@ -256,9 +256,19 @@ export function Tide({
       <div className="tide-layout">
         <section className="tide-chart">
           <h3>
-            早晚潮汐象限 <small>B_am × B_pm</small>
+            早晚潮汐象限 <small>早高峰 × 晚高峰</small>
           </h3>
-          <p className="color-period">{period === 'am' ? '早潮偏向 B_am' : '晚潮偏向 B_pm'}</p>
+          <div className="tide-chart-meta">
+            <p className="color-period">{period === 'am' ? '设色：早潮偏向' : '设色：晚潮偏向'}</p>
+            <span
+              className="quad-legend"
+              aria-label="散点色带图例：红色出站偏向，灰色均衡，蓝色进站偏向"
+            >
+              <span>出站 −1</span>
+              <i className="gradient-key" aria-hidden="true" />
+              <span>+1 进站</span>
+            </span>
+          </div>
           <Quadrant
             analysis={analysis}
             stations={stations}
@@ -272,18 +282,31 @@ export function Tide({
             locateToken={locateToken}
           />
           <div className="tide-detail" role="status" data-node={active}>
-            <strong>
-              #{active} {stations[active].name_2019}
-            </strong>
-            <span>
-              B_am {format(stat.am, 3)} · B_pm {format(stat.pm, 3)} · ΔB {format(stat.delta, 3)}
-            </span>
-            <span className="station-role">{stationRole(stat.am, stat.pm)}</span>
+            <div className="tide-detail-head">
+              <strong>
+                #{active} {stations[active].name_2019}
+              </strong>
+              <span className="station-role">{stationRole(stat.am, stat.pm)}</span>
+            </div>
+            <div className="tide-detail-metrics">
+              <div>
+                <span>早高峰偏向</span>
+                <b>{format(stat.am, 3)}</b>
+              </div>
+              <div>
+                <span>晚高峰偏向</span>
+                <b>{format(stat.pm, 3)}</b>
+              </div>
+              <div>
+                <span>偏向反转 ΔB</span>
+                <b>{format(stat.delta, 3)}</b>
+              </div>
+            </div>
           </div>
         </section>
         <section ref={ref} className="tide-ranking">
           <h3>
-            偏向反转 ΔB <small>B_pm − B_am</small>
+            偏向反转 ΔB <small>晚潮 − 早潮</small>
           </h3>
           <div ref={list} className="tide-list" tabIndex={0} aria-label="偏向反转站点列表">
             {ranked.map((s) => (
