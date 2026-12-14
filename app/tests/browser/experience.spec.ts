@@ -27,16 +27,16 @@ test('header filters remain usable; wide side panels and compact station band fi
   await expect(page.locator('.topbar').getByRole('combobox', { name: '日期分组' })).toBeVisible();
   await page.getByRole('combobox', { name: '日期分组' }).selectOption('weekend');
   await expect(page.locator('.plate-label')).toContainText('周末');
-  await page.getByRole('button', { name: '来源 / 质量 ↗', exact: true }).click();
+  await page.getByRole('button', { name: '来源与质量…', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   const left = await page.locator('.station-index').boundingBox(),
     right = await page.locator('.analysis-panel').boundingBox(),
     map = await page.getByTestId('map').boundingBox();
-  expect(left!.width).toBeCloseTo(272);
-  expect(right!.width).toBeCloseTo(504);
-  expect(map!.width).toBeGreaterThan(650);
-  expect(map!.width).toBeLessThan(670);
+  expect(left!.width).toBeCloseTo(248);
+  expect(right!.width).toBeCloseTo(400);
+  expect(map!.width).toBeGreaterThan(730);
+  expect(map!.width).toBeLessThan(760);
   expect(map!.height).toBeGreaterThan(530);
   expect(map!.width / map!.height).toBeLessThan(1.3);
   await noPageOverflow(page, 900);
@@ -49,13 +49,14 @@ test('header filters remain usable; wide side panels and compact station band fi
     quadrant = await page.locator('.quadrant-panel').boundingBox();
   expect(last!.y + last!.height).toBeLessThanOrEqual(quadrant!.y);
   expect((await page.locator('.quadrant-panel svg').boundingBox())!.height).toBeGreaterThan(150);
-  for (const width of [1100, 1280, 1320, 1366, 1700]) {
+  for (const width of [900, 1100, 1280, 1320, 1366, 1700]) {
     await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.station-row svg').first()).toBeVisible();
     await noPageOverflow(page, 900);
     expect(
       await page.locator('.station-band').evaluate((n) => n.scrollWidth <= n.clientWidth + 1),
     ).toBe(true);
-    expect((await page.locator('.station-band').boundingBox())!.height).toBeLessThanOrEqual(74);
+    expect((await page.locator('.station-band').boundingBox())!.height).toBeLessThanOrEqual(220);
     expect(
       await page.locator('.analysis-panel').evaluate((n) => n.scrollHeight <= n.clientHeight + 1),
     ).toBe(true);
@@ -64,7 +65,7 @@ test('header filters remain usable; wide side panels and compact station band fi
   await noPageOverflow(page);
   await page.getByRole('combobox', { name: '日期分组' }).selectOption('holiday');
   await expect(page.locator('.plate-label')).toContainText('元旦');
-  await page.getByRole('button', { name: '来源 / 质量 ↗', exact: true }).click();
+  await page.getByRole('button', { name: '来源与质量…', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   // Let the decorative 650ms stroke entrance settle for the review screenshot.
@@ -123,7 +124,7 @@ test('heatmap stays in place, scrolls to indexed rows and draws the selected row
         return Array.from(c.getContext('2d')!.getImageData(5 * r, y * r, 1, 1).data).slice(0, 3);
       }),
     )
-    .toEqual([11, 79, 156]);
+    .toEqual([0, 98, 206]);
   // Pick an actually visible row using canvas coordinates, without navigation.
   const rect = await canvas.boundingBox(),
     cell = Number(await canvas.getAttribute('data-cell-width'));
@@ -166,7 +167,7 @@ test('tide colors follow the period, the ranking scrolls independently and hover
     cy: n.getAttribute('cy'),
   }));
   await page.getByRole('button', { name: '晚潮 17–19', exact: true }).click();
-  await expect(page.locator('.color-period')).toHaveText('晚潮偏向 B_pm');
+  await expect(page.locator('.color-period')).toHaveText('设色：晚潮偏向');
   expect(await point.evaluate((n) => getComputedStyle(n).fill)).not.toBe(before.fill);
   await expect(point).toHaveAttribute('cx', before.cx!);
   await expect(point).toHaveAttribute('cy', before.cy!);
@@ -249,11 +250,23 @@ test('tide index selection stays in view; detailed grid and axis crosshair track
       .evaluate((n) => getComputedStyle(n).strokeDasharray),
   ).toMatch(/3.*3/);
   expect(await cross.evaluate((n) => getComputedStyle(n).pointerEvents)).toBe('none');
-  const callout = await page.locator('.quad-callout').boundingBox();
-  const xb = await page.locator('.quad-x-readout').boundingBox(),
-    yb = await page.locator('.quad-y-readout').boundingBox();
-  expect(xb!.y).toBeGreaterThan(callout!.y + callout!.height);
-  expect(yb!.x + yb!.width).toBeLessThan(callout!.x);
+  await expect(page.locator('.quad-callout')).toHaveCount(0);
+  await expect(page.locator('.tide-detail-head')).toContainText('#79');
+  await expect(page.locator('.tide-detail-metrics span')).toHaveText([
+    '早高峰偏向',
+    '晚高峰偏向',
+    '偏向反转 ΔB',
+  ]);
+  const selected = page.locator('.tide-chart circle[data-node="79"]');
+  const biases = await selected.evaluate((n) => {
+    const am = (Number(n.getAttribute('cx')) - 35) / 130 - 1;
+    const pm = (295 - Number(n.getAttribute('cy'))) / 130 - 1;
+    return [am, pm, pm - am];
+  });
+  const metrics = await page.locator('.tide-detail-metrics b').allTextContents();
+  expect(metrics).toHaveLength(3);
+  metrics.forEach((value, i) => expect(Number(value)).toBeCloseTo(biases[i], 3));
+  await expect(page.locator('.tide-detail')).not.toContainText(/B_am|B_pm/);
   await noPageOverflow(page, 900);
   await page.screenshot({ path: 'test-results/tide-detail.png' });
   await page.mouse.move(10, 10);
@@ -308,6 +321,10 @@ test('reduced-motion missing points and dark zero/missing marks remain explicit'
   await expect(missing).toHaveAttribute('stroke-dasharray', '2 2');
   await page.getByRole('button', { name: '切换深浅色' }).click();
   expect(await zero.evaluate((n) => getComputedStyle(n).strokeWidth)).toBe('1.5px');
+  for (const dot of [zero, missing]) {
+    await expect(dot).toHaveCSS('fill-opacity', '0');
+    await expect(dot).toHaveCSS('stroke', 'rgba(60, 60, 67, 0.73)');
+  }
   expect(
     await page
       .locator('.station-labels text')

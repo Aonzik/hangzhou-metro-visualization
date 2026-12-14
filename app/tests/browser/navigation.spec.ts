@@ -42,10 +42,10 @@ test('workspace quadrant uses a tall plot with notes and vertical group switches
   await settled(page);
   const svg = await page.locator('.quadrant-panel svg').boundingBox();
   const sidebar = await page.locator('.quadrant-sidebar').boundingBox();
-  expect(svg!.width).toBeGreaterThanOrEqual(320);
-  expect(svg!.width).toBeLessThanOrEqual(350);
-  expect(svg!.height).toBeGreaterThanOrEqual(300);
-  expect(sidebar!.width).toBe(124);
+  expect(svg!.width).toBeGreaterThanOrEqual(250);
+  expect(svg!.width).toBeLessThanOrEqual(270);
+  expect(svg!.height).toBeGreaterThanOrEqual(180);
+  expect(sidebar!.width).toBe(100);
   expect(svg!.x + svg!.width).toBeLessThanOrEqual(sidebar!.x);
   await expect(page.locator('.quadrant-stage .quadrant > .micro')).toHaveCount(0);
   await expect(page.locator('.quadrant-sidebar')).toContainText('零值与缺测不入象限');
@@ -65,7 +65,7 @@ test('workspace quadrant uses a tall plot with notes and vertical group switches
   await page.screenshot({ path: 'test-results/desktop-1440.png' });
   await control(page, '并列对比 10 / 51').click();
   await control(page, '相似节律').click();
-  expect((await page.locator('.quadrant-panel svg').boundingBox())!.height).toBeGreaterThan(220);
+  expect((await page.locator('.quadrant-panel svg').boundingBox())!.height).toBeGreaterThan(170);
   expect(
     await page.locator('.analysis-panel').evaluate((n) => n.scrollHeight <= n.clientHeight),
   ).toBe(true);
@@ -83,17 +83,42 @@ test('camera flights have intermediate frames, exact endpoints and a long-distan
   await page.goto('/');
   await settled(page);
   const overview = await pose(page);
+  const captureFrames = () =>
+    page.evaluate(
+      () =>
+        new Promise<{ started: boolean; frames: number[] }>((resolve) => {
+          const frames: number[] = [];
+          let started = false;
+          const start = performance.now();
+          const tick = () => {
+            const el = document.querySelector('[data-testid="map"]')!;
+            const animating = el.getAttribute('data-animating') === 'true';
+            if (animating) {
+              started = true;
+              frames.push(Number(el.getAttribute('data-zoom')));
+            }
+            if ((started && !animating) || performance.now() - start > 1500) {
+              resolve({ started, frames });
+            } else {
+              requestAnimationFrame(tick);
+            }
+          };
+          requestAnimationFrame(tick);
+        }),
+    );
+  const focusRun = captureFrames();
   await control(page, '聚焦主城').click();
-  await expect(map(page)).toHaveAttribute('data-animating', 'true');
-  const middle = await pose(page);
-  expect(middle.z).toBeGreaterThan(overview.z);
-  expect(middle.z).toBeLessThan(13);
+  const focusResult = await focusRun;
+  expect(focusResult.started).toBe(true);
+  expect(focusResult.frames.some((z) => z > overview.z && z < 13)).toBe(true);
   await settled(page);
   const [cx, cy] = mercator(120.175, 30.258);
   expect(await pose(page)).toEqual({ cx, cy, z: 13 });
+  const returnRun = captureFrames();
   await control(page, '全域').click();
-  await expect(map(page)).toHaveAttribute('data-animating', 'true');
-  expect((await pose(page)).z).toBeGreaterThan(overview.z);
+  const returnResult = await returnRun;
+  expect(returnResult.started).toBe(true);
+  expect(returnResult.frames.some((z) => z > overview.z && z < 13)).toBe(true);
   await settled(page);
   expect(await pose(page)).toEqual(overview);
   await (await index(page, 0)).click();

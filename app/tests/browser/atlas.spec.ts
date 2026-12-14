@@ -166,7 +166,7 @@ test('offline atlas: map, curves, playback, themes and alternate views', async (
   await page.locator('.day.holiday').click();
   await expect(page.getByRole('combobox', { name: '日期分组' })).toContainText('2019-01-01');
   await expect(page.locator('.loading-strip')).toHaveCount(0);
-  await page.getByRole('button', { name: '来源 / 质量 ↗', exact: true }).click();
+  await page.getByRole('button', { name: '来源与质量…', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('dialog')).toContainText('1192 / 1192');
   await page.keyboard.press('Escape');

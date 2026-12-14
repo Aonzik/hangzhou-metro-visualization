@@ -70,7 +70,7 @@ test('map controls change the actual viewport; dragging never selects labels', a
         map: root.getPropertyValue('--map').trim(),
       };
     });
-  expect(halo.fill).toBe('rgb(226, 232, 240)');
+  expect(halo.fill).toBe('rgb(255, 255, 255)');
   expect(halo.stroke).toBe('none');
   const darkStyle = await page
     .locator('.station-labels text')
@@ -99,7 +99,7 @@ test('map controls change the actual viewport; dragging never selects labels', a
         b = Number(n.getAttribute('data-out'));
       const bias = (a - b) / (a + b),
         balance = [71, 85, 105],
-        end = bias >= 0 ? [56, 189, 248] : [239, 68, 68];
+        end = bias >= 0 ? [78, 167, 255] : [255, 100, 90];
       const expected = `rgb(${balance.map((v, i) => Math.round(v + (end[i] - v) * Math.abs(bias))).join(', ')})`;
       return { actual: getComputedStyle(n).fill, expected };
     });
@@ -230,8 +230,8 @@ test('1440×900 shows both analysis panels without scrolling and chart uses full
   await expect(page.locator('.canvas-heading')).toHaveCount(0);
   await expect(page.locator('.station-band .station-role')).toBeVisible();
   const band = await page.locator('.station-band').boundingBox();
-  expect(band!.height).toBeGreaterThanOrEqual(56);
-  expect(band!.height).toBeLessThanOrEqual(70.1);
+  expect(band!.height).toBeGreaterThanOrEqual(160);
+  expect(band!.height).toBeLessThanOrEqual(220);
   expect(
     await page.evaluate(() => ({
       height: document.documentElement.scrollHeight,

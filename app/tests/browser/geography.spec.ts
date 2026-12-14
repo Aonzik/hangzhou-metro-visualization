@@ -16,7 +16,7 @@ async function noCollisions(page: Page) {
         .filter((n) => n.box.width > 0 && n.box.height > 0);
     const labels = get('.geo-labels text'),
       obstacles = get(
-        '.station-labels text, .flow-dot, .map-coordinate, .map-zoom, .map-legend, .attribution',
+        '.station-labels text, .flow-dot, .map-coordinate, .map-zoom, .map-legend, .attribution, .spatial-modes, .map-toolbar, .timeline',
       );
     const collides = (a: DOMRect, b: DOMRect) =>
       a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -73,7 +73,7 @@ test('offline overview and city show layered geography without covering stations
             .filter(({ r }) => r.width && r.height);
           const obstacles = [
             ...document.querySelectorAll(
-              '.station-labels text, .flow-dot, .map-coordinate, .map-zoom, .map-legend',
+              '.station-labels text, .flow-dot, .map-coordinate, .map-zoom, .map-legend, .attribution, .spatial-modes, .map-toolbar, .timeline',
             ),
           ].map((n) => n.getBoundingClientRect());
           labels.forEach(({ name, r }, i) => {
