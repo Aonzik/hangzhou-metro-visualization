@@ -2060,3 +2060,7 @@ svg,
     line-height: 1.2;
   }
 }
+
+.geo-labels text:not([data-placed='true']) {
+  display: none;
+}

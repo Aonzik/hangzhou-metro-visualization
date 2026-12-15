@@ -46,11 +46,33 @@ export function Map({
     drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null);
   const [size, setSize] = useState({ w: 700, h: 600 });
   const [controlBoxes, setControlBoxes] = useState<Box[]>([]);
+  const projectedGeometry = useMemo(() => {
+    const result = new globalThis.Map<Geometry, { points: number[][]; closed: boolean }[]>();
+    for (const { geometry: g } of data.geo.features) {
+      const rings =
+        g.type === 'Polygon'
+          ? (g.coordinates as number[][][])
+          : g.type === 'MultiPolygon'
+            ? (g.coordinates as number[][][][]).flat()
+            : g.type === 'LineString'
+              ? [g.coordinates as number[][]]
+              : [];
+      result.set(
+        g,
+        rings.map((ring) => ({
+          points: ring.map(([lng, lat]) => mercator(lng, lat)),
+          closed: g.type !== 'LineString',
+        })),
+      );
+    }
+    return result;
+  }, [data.geo]);
   const geography = useMemo(() => prepareGeography(data.geo), [data.geo]);
   const { view, current, ready, animating, initialize, moveTo, manual, interrupt } = useMapCamera(
     { cx: CENTER[0], cy: CENTER[1], z: 11.2 },
     motion,
   );
+  const hoverAfter = useRef(0);
   const lastFocus = useRef(0);
   const overview = useRef<{ cx: number; cy: number; z: number } | null>(null);
   const [mode, setMode] = useState('street'),
@@ -244,34 +266,96 @@ export function Map({
     observer.observe(el);
     return () => observer.disconnect();
   }, [size.w, size.h]);
-  const tiles = [];
-  const z = clamp(Math.floor(view.z + 0.3), 10, 14),
-    factor = 2 ** (view.z - z),
-    tileSize = 256 * factor;
-  const left = view.cx * 2 ** z - size.w / (2 * factor),
-    top = view.cy * 2 ** z - size.h / (2 * factor);
-  for (let x = Math.floor(left / 256); x <= Math.floor((left + size.w / factor) / 256); x++)
-    for (let y = Math.floor(top / 256); y <= Math.floor((top + size.h / factor) / 256); y++) {
-      const key = `${dark ? 'dark' : 'light'}/${z}/${x}/${y}`;
-      if (tileSet.has(key))
-        tiles.push({ key, x: x * tileSize - left * factor, y: y * tileSize - top * factor });
+  // Keep decoded Image objects alive across zoom thresholds; a theme change starts a new cache.
+  const tileCache = useMemo(
+    () =>
+      new globalThis.Map<
+        string,
+        {
+          image: HTMLImageElement;
+          status: 'loading' | 'decoded' | 'failed';
+        }
+      >(),
+    [dark, tileSet],
+  );
+  const [, refreshTiles] = useState(0);
+  const z = clamp(Math.floor(view.z + 0.3), 10, 14);
+  const visibleTiles = (level: number) => {
+    const factor = 2 ** (view.z - level),
+      tileSize = 256 * factor;
+    const left = view.cx * 2 ** level - size.w / (2 * factor);
+    const top = view.cy * 2 ** level - size.h / (2 * factor);
+    const result = [];
+    for (let x = Math.floor(left / 256); x <= Math.floor((left + size.w / factor) / 256); x++)
+      for (let y = Math.floor(top / 256); y <= Math.floor((top + size.h / factor) / 256); y++) {
+        const key = `${dark ? 'dark' : 'light'}/${level}/${x}/${y}`;
+        if (tileSet.has(key))
+          result.push({
+            key,
+            level,
+            size: tileSize,
+            x: x * tileSize - left * factor,
+            y: y * tileSize - top * factor,
+          });
+      }
+    return result;
+  };
+  const targets = ready ? visibleTiles(z) : [];
+  const pending = targets.some((tile) => {
+    const status = tileCache.get(tile.key)?.status;
+    return status !== 'decoded' && status !== 'failed';
+  });
+  const fallback = pending
+    ? Array.from({ length: 5 }, (_, i) => i + 10)
+        .filter((level) => level !== z)
+        .flatMap(visibleTiles)
+        .filter((tile) => levelNeeded(tile.key))
+    : [];
+  function levelNeeded(key: string) {
+    return tileCache.get(key)?.status === 'decoded';
+  }
+  const tiles = [...fallback, ...targets];
+  const requestedKeys = tiles.map((tile) => tile.key).join('|');
+  useLayoutEffect(() => {
+    if (mode !== 'street') return;
+    let active = true;
+    for (const key of requestedKeys.split('|').filter(Boolean)) {
+      let entry = tileCache.get(key);
+      if (!entry) {
+        const image = new Image();
+        entry = { image, status: 'loading' };
+        tileCache.set(key, entry);
+        image.src = `${import.meta.env.BASE_URL}tiles/${key}.jpg`;
+      }
+      if (entry.status !== 'loading') continue;
+      const tile = entry;
+      tile.image.decode().then(
+        () => {
+          if (tile.status !== 'failed') tile.status = 'decoded';
+          if (active) refreshTiles((n) => n + 1);
+        },
+        () => {
+          tile.status = 'failed';
+          if (active) refreshTiles((n) => n + 1);
+        },
+      );
     }
+    return () => {
+      active = false;
+    };
+  }, [tileCache, requestedKeys, mode]);
   function geometryPath(g: Geometry) {
-    const project = (coords: number[][], closed: boolean) =>
-      coords
-        .map((p, i) => {
-          const [x, y] = screen(mercator(p[0], p[1]));
-          return `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`;
-        })
-        .join('') + (closed ? 'Z' : '');
-    if (g.type === 'Polygon')
-      return (g.coordinates as number[][][]).map((c) => project(c, true)).join('');
-    if (g.type === 'MultiPolygon')
-      return (g.coordinates as number[][][][])
-        .flatMap((c) => c.map((r) => project(r, true)))
-        .join('');
-    if (g.type === 'LineString') return project(g.coordinates as number[][], false);
-    return '';
+    return (projectedGeometry.get(g) ?? [])
+      .map(
+        ({ points, closed }) =>
+          points
+            .map((p, i) => {
+              const [x, y] = screen(p);
+              return `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`;
+            })
+            .join('') + (closed ? 'Z' : ''),
+      )
+      .join('');
   }
   useLayoutEffect(() => {
     const el = host.current!;
@@ -308,6 +392,8 @@ export function Map({
     const el = host.current!;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
+      hoverAfter.current = performance.now() + 180;
+      setTip(null);
       const r = el.getBoundingClientRect();
       const ox = e.clientX - r.left - r.width / 2,
         oy = e.clientY - r.top - r.height / 2;
@@ -380,7 +466,7 @@ export function Map({
       );
       for (const text of geographicText) {
         const label = placed.get(`${text.dataset.geoKind}:${text.dataset.name}`);
-        text.style.display = label ? '' : 'none';
+        text.dataset.placed = String(Boolean(label));
         if (label) {
           text.setAttribute('x', String(label.x + 2));
           text.setAttribute('y', String(label.y + label.font + 1));
@@ -457,6 +543,7 @@ export function Map({
         onPointerDown={(e) => {
           if (e.button !== 0) return;
           e.preventDefault();
+          setTip(null);
           interrupt();
           drag.current = {
             x: e.clientX,
@@ -498,7 +585,11 @@ export function Map({
         <svg ref={svg} width={size.w} height={size.h} aria-label="杭州地铁潮汐地图">
           <g opacity={opacity}>
             {data.geo.features
-              .filter((f) => geographyPathKind(f.properties.kind, f.geometry))
+              .filter(
+                (f) =>
+                  geographyPathKind(f.properties.kind, f.geometry) &&
+                  (mode !== 'street' || f.properties.kind !== 'district'),
+              )
               .map((f, i) => (
                 <path
                   key={i}
@@ -523,19 +614,35 @@ export function Map({
           </g>
           {mode === 'street' && (
             <g opacity={opacity} data-testid="tiles">
-              {tiles.map((t) => (
-                <image
-                  key={t.key}
-                  href={`${import.meta.env.BASE_URL}tiles/${t.key}.jpg`}
-                  x={t.x}
-                  y={t.y}
-                  width={tileSize + 0.5}
-                  height={tileSize + 0.5}
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = 'hidden';
-                  }}
-                />
-              ))}
+              {tiles
+                .filter((t) => t.level === z || tileCache.get(t.key)?.status === 'decoded')
+                .map((t) => (
+                  <image
+                    key={t.key}
+                    href={`${import.meta.env.BASE_URL}tiles/${t.key}.jpg`}
+                    x={t.x}
+                    y={t.y}
+                    width={t.size + 0.5}
+                    height={t.size + 0.5}
+                    data-tile-level={t.level}
+                    data-tile-role={t.level === z ? 'target' : 'fallback'}
+                    data-decoded={tileCache.get(t.key)?.status === 'decoded'}
+                    visibility={tileCache.get(t.key)?.status === 'decoded' ? 'visible' : 'hidden'}
+                    onLoad={() => {
+                      // SVG load alone does not imply decode completion.
+                      const entry = tileCache.get(t.key);
+                      if (entry?.status === 'decoded') refreshTiles((n) => n + 1);
+                    }}
+                    onError={(e) => {
+                      e.currentTarget.style.visibility = 'hidden';
+                      const entry = tileCache.get(t.key);
+                      if (entry && entry.status !== 'failed') {
+                        entry.status = 'failed';
+                        refreshTiles((n) => n + 1);
+                      }
+                    }}
+                  />
+                ))}
             </g>
           )}
           {mode === 'street' && (
@@ -572,7 +679,7 @@ export function Map({
                 data-name={l.name}
                 x={l.x + 2}
                 y={l.y + l.font + 1}
-                style={{ fontSize: `${l.font / 16}rem`, letterSpacing: l.spacing, display: 'none' }}
+                style={{ fontSize: `${l.font / 16}rem`, letterSpacing: l.spacing }}
               >
                 {l.name}
               </text>
@@ -594,8 +701,13 @@ export function Map({
                     onSelect(q.id);
                   }
                 }}
-                onPointerEnter={() => setTip(q.id)}
-                onPointerLeave={() => setTip(null)}
+                onPointerEnter={() => {
+                  if (!drag.current && !animating && performance.now() > hoverAfter.current)
+                    setTip(q.id);
+                }}
+                onPointerLeave={() => {
+                  if (!drag.current && !animating) setTip(null);
+                }}
               >
                 <title />
               </circle>
@@ -664,7 +776,7 @@ export function Map({
           </button>
           <span>z {view.z.toFixed(1)}</span>
         </div>
-        {tip !== null && (
+        {tip !== null && !animating && !drag.current && (
           <div className="map-tooltip">
             {data.stations[tip].name_2019} · #{tip.toString().padStart(2, '0')} ·{' '}
             {data.stations[tip].lines_2019.join('/')} 号线
